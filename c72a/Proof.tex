@@ -145,7 +145,7 @@ primitive nonprincipal characters $\xi$ of conductor $D$ satisfy
        \abs{\sum_{n\le y}\xi(n)}=o_\eta(1)\qquad(D\to\infty)
 \end{equation}
 uniformly in $\xi$. In \cite{bmb}, take $\theta=15/16$ in
-\texttt{Vinogradov.CharSum.character\_sum\_le\_rpow}. The ratio is then
+\href{https://github.com/anaxia-research/Breakthrough-problems-3/blob/33170ae4cbb98667344ddfac65ec95aca77f8cd8/lean/Vinogradov/CharacterSums.lean\#L650}{\texttt{Vinogradov.CharSum.character\_sum\_le\_rpow}}. The ratio is then
 $O_\eta(y^{-1/16})$. Under Dirichlet GRH this was already known \cite{gs}.
 Fix $0<\delta<1$ and $P$. I first show
 $B_\chi(X,P)=o_{\delta,P}(1)$ uniformly for $q^\delta\le X\le q$.
@@ -208,14 +208,13 @@ upper limit is at most $2\delta/\pi$. Letting $\delta\downarrow0$
 gives the required uniform little-oh estimate.
 
 \paragraph{Priority and acknowledgments.}
-Montgomery and Vaughan already obtained \eqref{eq:bmb} under Dirichlet
-GRH in 1977 \cite{mv}. The finite prime-dilation argument uses Kátai's
-method \cite{katai}. Granville and Mangerel studied the relation between
-short sums and maximal sums in greater generality \cite{gm}.
-I used DeepSeek V4.1 Flash 1017 for some prompts and Codex for
-assistance with the proof and Lean code.
+Montgomery and Vaughan proved \eqref{eq:bmb} under Dirichlet GRH in
+1977 \cite{mv}. Proposition~\ref{prop:finite} uses Kátai's method
+\cite{katai}. Granville and Mangerel relate short and maximal character sums
+in greater generality \cite{gm}.
+I used DeepSeek V4.1 Flash 1017 to prepare some of my prompts, and gpt-6.2-astra assisted with the proof and Lean code.
 
-\begin{thebibliography}{5}\small
+\begin{thebibliography}{5}\small\setlength{\itemsep}{2pt}
 \bibitem{bmb} D. Bhattacharjee, P. Mandal and U. Bhattacharya,
 \emph{The Pólya--Vinogradov inequality with log log q for every character},
 Theorem 1.5, version 4 (2026).
@@ -223,7 +222,7 @@ Theorem 1.5, version 4 (2026).
 \bibitem{gs} A. Granville and K. Soundararajan, \emph{Large character sums}.
 \href{https://arxiv.org/abs/math/9903196}{arXiv:math/9903196}.
 See also their \href{https://arxiv.org/abs/1501.01804}{account of the fixed-power implication}.
-\bibitem{katai} I. Kátai, \emph{A remark on a theorem of H. Daboussi},
+\bibitem{katai} I. Kátai, \href{https://doi.org/10.1007/BF01949145}{\emph{A remark on a theorem of H. Daboussi}},
 Acta Math. Hungar. \textbf{47} (1986), 223--225.
 \bibitem{gm} A. Granville and A. P. Mangerel, \emph{Three conjectures about character sums}.
 \href{https://arxiv.org/abs/2112.12339}{arXiv:2112.12339}.

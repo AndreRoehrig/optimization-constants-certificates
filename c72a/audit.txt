@@ -1,0 +1,23 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Analytic dependency 33170ae4cbb98667344ddfac65ec95aca77f8cd8
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Build completed successfully (11902 jobs).
+
+$ lake env lean -DwarningAsError=true Audit.lean
+C72a.exact_value :
+  C72a.parityConstant C72a.Parity.even = 0 ∧ C72a.parityConstant C72a.Parity.odd = 0 ∧ C72a.constant = 0
+'C72a.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C72a.parity_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C72a.zero_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C72a.exact_value_of_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C72a.prime_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C72a.prime_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C72a.finite_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vinogradov.PV.polya_vinogradov_loglog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C72a.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env leanchecker -v C72a
+replaying C72a.PrimeVariance
+replaying C72a.Catalogue
+replaying C72a.Dilation
+replaying C72a
