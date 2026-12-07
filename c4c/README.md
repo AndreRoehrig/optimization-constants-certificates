@@ -18,7 +18,7 @@ $$
 
 where $P=b$ below $1/4$ and $P=f$ above it. The three cuts in order are $(-2383/10000,181/125)$, $(-413/2000,343/250)$ and $(-1249/10000,5827/5000)$. Let $N(b)$ be the added notch volume at the final cut. All these operators preserve order and are homogeneous in their inputs. The high and low slices and the added notch are disjoint up to sets of measure zero.
 
-For a trial rate $\lambda$, a positive bounded step profile $b$ with positive minimum, and $f>0$, put $h=A_1(b,f)$. To get an upper volume bound it suffices to prove
+For a trial rate $\lambda$, a positive bounded step profile $b$ with positive minimum, and $f\gt 0$, put $h=A_1(b,f)$. To get an upper volume bound it suffices to prove
 
 $$
 A_0(b,f)\le\lambda b,\qquad
