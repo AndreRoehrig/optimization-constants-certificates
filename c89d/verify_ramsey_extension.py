@@ -19,25 +19,8 @@ the independent-five-set density is zero. This checker verifies that
 By the same flag averaging, every graphon then satisfies R_5+99 B_7 >= L.
 The published inequalities on the original 12,338 hosts are inputs.
 
-For the deduction using published inputs, sample an ordered
-edge xy and its colour. Let d be the mass of vertices joined to both x
-and y in this colour, with weight w(z)=W_colour(x,z)*W_colour(y,z).
-For d>0 apply the new inequality in the space with measure w(z)dz/d,
-using the edge colour for the five-clique. Multiply by d**7. The first
-term is d**2 times the unnormalised mass of five-cliques completing xy
-to a seven-clique. The second is bounded by 99 times the global
-opposite-colour seven-clique density since w<=1. The inequality after
-multiplication also holds for d=0. Average over xy and its colour:
-the first term is at most C=R_7+B_7 and the second at most 99*C.
-Goodman's inequality E[d]=R_3+B_3>=1/4 and Jensen give
-100*C >= L*E[d**7] >= L/4**7. Goodman's inequality follows from
-R_3+B_3=1-3*E[p(x)*(1-p(x))] for red degree p(x).
-
-For the optional stronger deduction use the neighbourhood dichotomy
-proved in README.md. The (5,7) split uses R_5+99 B_7>=L.
-The (6,6) split uses Pinho's November 2026 bound for R_6+B_6. One
-application gives a (6,7) pair, and colour symmetry supplies (7,6).
-One final equal split gives the (7,7) claim.
+The two-colour neighbourhood argument and the two sets of inputs for C89d
+are given in README.md. rooted_bounds.py checks all subsequent arithmetic.
 """
 
 from collections import Counter
@@ -51,6 +34,8 @@ from math import comb
 from pathlib import Path
 import sys
 from zipfile import ZipFile
+
+from rooted_bounds import rooted_bounds
 
 ARCHIVE_HASH = "5d7b64c668e4be26bfeb54d7ce4899466435c3e748a5c8384a400a049b62b7ba"
 
@@ -145,36 +130,9 @@ def check_extended_certificate(data):
     return Fraction(1978, 10**7)  # Round downward from the archived rational.
 
 
-def extend(k, l, red_child, blue_child, p, s):
-    a, b = red_child
-    c, d = blue_child
-    return (min(s * p**(k-1) * a, (1-p)**k * c),
-            min(p**l * b, (1-s) * (1-p)**(l-1) * d))
-
-
-def bounds_from_extension(lower):
-    half = Fraction(1, 2)
-    published = lower / (100 * 4**7)
-    c6 = Fraction(8280981029, 250000000000000)
-    p, s = Fraction(607, 1000), Fraction(88, 1000)
-    a5 = Fraction(8026, 10**9)
-    pair57 = (a5, (lower-a5)/99)
-    red6 = c6 * (1-s) / (2-s)
-    pair66 = (red6, c6-red6)
-    pair67 = extend(6, 7, pair57, pair66, p, s)
-    red, blue = extend(7, 7, pair67, pair67[::-1], half, half)
-    assert red == blue
-    assert published == Fraction(989, 8192000000000)
-    assert red == Fraction(320099535580902610483249, 704000000000000000000000000000000)
-    incumbent = Fraction(1, comb(491, 6))
-    for label, result in (("Published inputs", published), ("With the November K6 input", red)):
-        print(f"{label}: C89d >= {result} ({float(result):.12g}), "
-              f"{float(result/incumbent):.2f} times the listed lower bound.")
-
-
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so that all exact checks are active.")
     default = Path(__file__).with_name("ppss_g57.json.gz")
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else default
-    bounds_from_extension(check_extended_certificate(load_certificate(path)))
+    rooted_bounds(check_extended_certificate(load_certificate(path)))

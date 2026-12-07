@@ -1,59 +1,63 @@
-# Lower bounds for the Ramsey multiplicity of the seven-clique
+# A lower bound for the Ramsey multiplicity of the seven-clique
 
 **André Röhrig · 7 December 2026**
 
-I extend the published Parczyk–Pokutta–Spiegel–Szabó flag certificate to graphs with blue seven-cliques. The extension and two short counting arguments give the following lower bounds on the density of monochromatic seven-cliques.
+Every two-colouring of a large complete graph contains monochromatic seven-cliques. I obtain the following lower bounds for their limiting minimum density, denoted by $C_{89d}$.
 
-| Hypotheses | Exact lower bound | Factor over the previous catalogue lower bound |
-| --- | --- | ---: |
-| Published mathematical inputs | 989 / 8192000000000 | 2,278.48 |
-| Also using Pinho’s November six-clique certificate | 320099535580902610483249 / 704000000000000000000000000000000 | 8,581.27 |
+| Mathematical inputs | Certified lower bound | Factor over the catalogue |
+| --- | ---: | ---: |
+| Published flag algebra results | $1.8577\times 10^{-10}$ | $3{,}506.02$ |
+| Also using Pinho’s six-clique certificate | $1.6877\times 10^{-9}$ | $31{,}851.82$ |
 
-Both comparisons use the stronger of the previous catalogue entries, 1 / 18872915147478. The same new eight-host calculation is used in both rows. [Previous catalogue bounds](https://github.com/teorth/optimizationproblems/blob/04e4ee6a1893dcc363a922bdc8156509935b7d9e/constants/89d.md)
+The benchmark is the stronger listed lower bound, $1/\binom{491}{6}=1/18872915147478$. My argument first extends a published inequality to all two-colourings. It then counts the two colours together inside the neighbourhood of a vertex. [Catalogue entry](https://github.com/teorth/optimizationproblems/blob/82efea5/constants/89d.md)
 
-## Extending the off-diagonal certificate
+## Extending the flag certificate
 
-Write Rⱼ and Bⱼ for the probabilities that independent sampled vertices form a red or blue j-clique in a graphon. Put L = 1978 / 10000000. Give an edge of the graph in the published certificate the colour blue. On all 12,338 isomorphism classes of blue-seven-clique-free eight-vertex hosts, the certificate bounds the independent-five-set density minus its flag expression from below by at least L. The original rational bound is slightly larger. I retain all its positive semidefinite forms, extending them by zero on missing flag rows and columns. Positivity of their averages now applies to every graphon. [Parczyk, Pokutta, Spiegel and Szabó, Proposition 4.2, equation (11) and §4.3](https://arxiv.org/abs/2206.04036) · [Original data](https://zenodo.org/records/6602512)
+In a two-colour graphon let $R_j$ and $B_j$ denote the probabilities that $j$ independent vertices form a red or blue clique. Write $L=1978/10^7$. Interpret an edge in the Parczyk–Pokutta–Spiegel–Szabó certificate for $g_{5,7}$ as blue. On all 12,338 eight-vertex hosts without a blue seven-clique their certificate shows that the independent-five-set density minus its flag expression is at least $L$. The archived rational bound is slightly stronger. Extend each positive semidefinite form by zero on any missing flag rows and columns. Each form still has nonnegative expectation on arbitrary graphons. [Paper, Proposition 4.2, equation (11) and §4.3](https://arxiv.org/abs/2206.04036) · [Original certificate](https://zenodo.org/records/6602512)
 
-Exactly eight further host types need an inequality. A host containing a blue seven-clique consists of that clique and an eighth vertex of degree 0 through 7. Its independent-five-set density vanishes. The checker averages each padded flag product over the labelled placements of the apex and its neighbours. It tests, in each case, that 99 times the blue seven-clique density minus the flag expression is at least the original archived rational bound. The largest required coefficient is between 98.25 and 98.26 and occurs at degree zero. Together the host inequalities give
+There are eight further hosts. Each consists of a blue seven-clique and one vertex of degree zero through seven. The independent-five-set density vanishes on all eight. I averaged the padded flag expression over the placements of the last vertex and its neighbours. On each host, 99 times its blue seven-clique density minus the flag expression exceeds the archived rational bound. Degree zero requires the largest coefficient, between 98.25 and 98.26. Averaging the host inequalities now gives
 
-~~~math
-R_5+99 B_7\ \geq\ L
-~~~
+$$
+R_5+99 B_7 \ge L.
+$$
 
-in every graphon, also with colours interchanged. The weighting for each rooted type is the one in the archived certificate. The checker compares exact integers and fractions before printing decimal summaries.
+In particular $R_5+B_7\ge L/99$. The eight additional inequalities use exact rational arithmetic. The original 12,338 are inputs from the published proof. [Extension checker](verify_ramsey_extension.py)
 
-## A bound using published inputs
+## Counting both colours at a root
 
-Sample a pair of vertices, sample its edge colour, and call that colour red temporarily. Let d be the mass of its common red neighbourhood. In a fractional graphon the neighbourhood measure has density equal to the product of the two red edge weights. For d positive, apply the displayed inequality on that neighbourhood with its measure divided by d, and multiply by the seventh power of d. For d zero the resulting inequality also holds.
+Let $F_{k,l}$ denote the infimum of $R_k+B_l$ over graphons. If $F_{k-1,l}\ge a>0$ and $F_{k,l-1}\ge b>0$, put $m=\max(k,l)$. I claim
 
-The five-clique term is the unnormalized probability of five red vertices completing the sampled edge to a red seven-clique, times the square of d. After averaging it is at most the total monochromatic seven-clique density C. The seven-clique term for the opposite colour is bounded by its unweighted global density, since all weights are at most one. Its average is at most C. Goodman’s identity gives an average common-neighbour mass of at least one quarter. Indeed the monochromatic triangle density is one minus three times the average of p(1−p), where p is a vertex’s red degree. Jensen's inequality gives
+$$
+F_{k,l}\ge \min_{0\le t\le1}\bigl(a t^m+b(1-t)^m\bigr)
+=\left(a^{-1/(m-1)}+b^{-1/(m-1)}\right)^{-(m-1)}.
+$$
 
-~~~math
-100C\ \geq\ L\,\mathbf E[d^7]\ \geq\ L/4^7.
-~~~
+To see this, let $W(x,y)$ be the red edge weight and $p(x)=\int W(x,y)\,dy$. At root $x$, apply the first hypothesis with vertex measure $W(x,y)\,dy/p(x)$ and multiply by $p(x)^m$. Apply the second hypothesis with blue-neighbour measure $(1-W(x,y))\,dy/(1-p(x))$ and multiply by $(1-p(x))^m$. A term of zero total weight contributes zero. Add the two inequalities and integrate over $x$.
 
-This is the first row in the table.
+Consider their red terms. In the first, $x$ is one of the $k$ vertices of the red clique. Its extra factor is $p(x)^{m-k+1}\le p(x)$. By symmetry the integrated term is bounded by the red-clique integral weighted by $k^{-1}\sum_i p(v_i)$. In the second, the $k$ vertices form a red clique and $x$ lies outside it. Drop the factor $(1-p(x))^{m-k}\le1$. The remaining factor integrated over $x$ is at most
 
-## A stronger bound using the six-clique certificate
+$$
+\int \prod_{i=1}^k (1-W(x,v_i))\,dx
+\le \frac1k\sum_{i=1}^k\int (1-W(x,v_i))\,dx
+=1-\frac1k\sum_{i=1}^k p(v_i).
+$$
 
-A pair (a,b) at (k,l) means every graphon has red k-clique density at least a or blue l-clique density at least b. Suppose (a,b) works at (k−1,l) and (u,v) at (k,l−1). Choose p and s strictly between zero and one. If at least mass s of the vertices have red degree at least p, apply the first pair in each of their red neighbourhoods. A blue alternative gives a global blue density of at least the local one times the l-th power of p. If the global blue density is below that threshold, integrating the red alternative gives the red conclusion. In the other case at least mass 1−s has blue degree at least 1−p. Reversing colours there gives the pair
+The two red terms therefore sum to at most $R_k$. The same argument with the colours interchanged bounds the two blue terms by $B_l$. The sum of the right sides is at least the stated minimum. Differentiation gives its closed form, with $a t^{m-1}=b(1-t)^{m-1}$ at the minimizer. At equal inputs the result is $2^{1-m}a$. One-vertex neighbourhood arguments for this problem go back at least to Conlon. [Conlon, Theorem 3](https://arxiv.org/abs/0711.4999)
 
-~~~math
-\left(\min\{s p^{k-1}a,(1-p)^k u\},\,
-      \min\{p^l b,(1-s)(1-p)^{l-1}v\}\right).
-~~~
+## Substitution for the seven-clique
 
-This is a two-parameter version of Conlon’s neighbourhood argument. Use the extended certificate to start at (5,7) with a = 8026 / 1000000000 and b = (L−a)/99. At (6,6) use Pinho’s lower bound D = 8280981029 / 250000000000000 for the sum of the two densities, split as D(1−s)/(2−s) and D/(2−s). Take p = 607/1000 and s = 88/1000 at (6,7). The colour reversal gives (7,6). At (7,7) take both parameters equal to one half. The two resulting coordinates agree with the second row of the table. The probability of a repeated vertex in seven draws from a finite n-vertex graph tends to zero, so these graphon bounds apply to the catalogue’s injective density. [Conlon, Theorem 3](https://arxiv.org/abs/0711.4999) · [Pinho’s six-clique certificate](https://github.com/rpinho/math-certificates/tree/603b40c6fee0f0c8a5b6cfa2b07f6f96545fb857/c89c/round3) · [Reported replay](https://github.com/teorth/optimizationproblems/pull/308#issuecomment-6724784525)
+For the first row start with $F_{2,6}\ge1/15$. Indeed, the union bound on the fifteen edges gives $B_6\ge1-15R_2$, and $R_2\ge1/15$ itself suffices in the other case. The published bounds are $F_{3,5}=24011/3^{12}$, $F_{4,5}\ge0.007688$ and $F_{5,5}\ge0.001524$. The recurrence gives lower bounds successively for $(3,6)$, $(4,6)$, $(5,6)$ and $(6,6)$. For the second row substitute $F_{6,6}\ge8280981029/250000000000000$ directly. This last input is Pinho’s unrefereed certificate, for which a separate replay has been reported. [Published bounds, Theorems 1.2 and 1.4](https://arxiv.org/abs/2206.04036) · [Pinho’s certificate](https://github.com/rpinho/math-certificates/tree/603b40c6fee0f0c8a5b6cfa2b07f6f96545fb857/c89c/round3) · [Reported replay](https://github.com/teorth/optimizationproblems/pull/308#issuecomment-6724784525)
+
+In both cases combine the resulting $(6,6)$ bound with $F_{5,7}\ge L/99$ to get $F_{6,7}$. By colour symmetry $F_{7,6}=F_{6,7}$. The diagonal step gives $F_{7,7}\ge F_{6,7}/64$. Sampling with replacement from a finite graph gives a repeated vertex with probability at most $21/n$, so the conclusion transfers to the limiting injective density in the catalogue. [Rational deduction](rooted_bounds.py)
 
 ## Replay
 
-From this directory, run
+Run the following command from this directory.
 
 ~~~sh
 uv run --no-project python -B verify_ramsey_extension.py
 ~~~
 
-The included gzip contains the original JSON bytes of the PPSS file *certificates/g_57.json*, distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its uncompressed SHA-256 is 5d7b64c668e4be26bfeb54d7ce4899466435c3e748a5c8384a400a049b62b7ba. The calculation checks the eight new hosts and both rational deductions. It uses the published inequalities on the original admissible hosts and uses the six-clique result only for the second deduction.
+The bundled gzip preserves the original JSON bytes of the PPSS file `certificates/g_57.json`, distributed under CC BY 4.0. Its uncompressed SHA-256 is `5d7b64c668e4be26bfeb54d7ce4899466435c3e748a5c8384a400a049b62b7ba`. The checker reconstructs the eight host inequalities and checks both rows above. Integer powers bracket every root in the new deduction. [Licence](https://creativecommons.org/licenses/by/4.0/)
 
-I used DeepSeek V4.1 Flash 1017 for some prompts, with additional assistance from Codex.
+I used DeepSeek V4.1 Flash 1017 to prepare some of my prompts, and gpt-6.2-astra assisted with the proof and verification code.
