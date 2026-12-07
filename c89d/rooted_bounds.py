@@ -32,7 +32,7 @@ def rooted_sum(red, blue, order):
     return Fraction((lower * 10**18).__floor__(), 10**18)
 
 
-def rooted_bounds(extension):
+def rooted_bounds(c57, published_floor, pinho_floor):
     # Theorem 1.4 and Theorem 1.2 of Parczyk–Pokutta–Spiegel–Szabó.
     c35 = Fraction(24011, 3**12)
     c45 = Fraction(7688, 10**6)
@@ -42,11 +42,10 @@ def rooted_bounds(extension):
     c46 = rooted_sum(c36, c45, 6)
     c56 = rooted_sum(c46, c55, 6)
     c66 = rooted_sum(c56, c56, 6)
-    c57 = extension / 99
     pinho = Fraction(8280981029, 250000000000000)
     for name, child, target in (
-        ("Published inputs", c66, Fraction(18577, 10**14)),
-        ("With the six-clique certificate", pinho, Fraction(16877, 10**13)),
+        ("Published inputs", c66, published_floor),
+        ("With the six-clique certificate", pinho, pinho_floor),
     ):
         c67 = rooted_sum(c57, child, 7)
         result = rooted_sum(c67, c67, 7)
@@ -58,4 +57,4 @@ def rooted_bounds(extension):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable all checks.")
-    rooted_bounds(Fraction(1978, 10**7))
+    rooted_bounds(Fraction(1978, 99*10**7), Fraction(18577, 10**14), Fraction(16877, 10**13))

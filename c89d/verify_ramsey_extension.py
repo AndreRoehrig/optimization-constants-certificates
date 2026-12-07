@@ -135,4 +135,5 @@ if __name__ == "__main__":
         raise SystemExit("Run without -O so that all exact checks are active.")
     default = Path(__file__).with_name("ppss_g57.json.gz")
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else default
-    rooted_bounds(check_extended_certificate(load_certificate(path)))
+    lower = check_extended_certificate(load_certificate(path))
+    rooted_bounds(lower/99, Fraction(18577, 10**14), Fraction(16877, 10**13))
