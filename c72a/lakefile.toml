@@ -1,0 +1,11 @@
+name = "squarefreePV"
+defaultTargets = ["C72a"]
+
+[[require]]
+name = "VinogradovPrimitiveRoot"
+git = "https://github.com/anaxia-research/Breakthrough-problems-3"
+rev = "33170ae4cbb98667344ddfac65ec95aca77f8cd8"
+subDir = "lean"
+
+[[lean_lib]]
+name = "C72a"

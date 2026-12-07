@@ -1,0 +1,235 @@
+\documentclass[11pt,letterpaper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[letterpaper,hmargin=0.88in,vmargin=0.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\setlength{\parindent}{1.1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\DeclareMathOperator{\lcm}{lcm}
+\title{\bfseries The squarefree Pólya--Vinogradov constant}
+\author{André Röhrig}
+\date{7 December 2026}
+\hypersetup{pdftitle={The squarefree Pólya--Vinogradov constant},pdfauthor={André Röhrig}}
+\begin{document}
+\maketitle
+\begin{abstract}
+I give an explicit conductor threshold for which the normalized maximum of
+a primitive character sum is at most any prescribed positive error. It
+identifies both parity constants in catalogue problem C72a as zero. The
+analytic estimate is due to Bhattacharjee, Mandal and Bhattacharya. I also
+give a second derivation from short character sums, with a finite inequality
+that reduces arbitrary additive frequencies to rational frequencies of
+bounded denominator.
+\end{abstract}
+
+\section{The catalogue value}
+For a primitive Dirichlet character $\chi$ of conductor $q$, put
+\[
+ S(\chi)=\max_{1\le N\le q}\abs{\sum_{n=1}^N\chi(n)}.
+\]
+For each parity let $C^{\pm}$ be the infimum of the \emph{real} numbers $c$
+such that, for every $\epsilon>0$ and all sufficiently large squarefree $q$,
+every primitive character of the chosen parity satisfies
+$S(\chi)\le(c+\epsilon)\sqrt q\log q$. The catalogue constant is
+$C_{72}=\max(C^+,C^-)$.
+
+\begin{theorem}\label{thm:main}
+$C^+=C^-=C_{72}=0$.
+More precisely, let $A>0$ be an absolute constant in the
+Bhattacharjee--Mandal--Bhattacharya estimate \eqref{eq:bmb}. For
+$\epsilon>0$, every primitive character with conductor
+\[
+ q\ \ge\ Q(A,\epsilon)
+   :=\max\!\left(3,\left\lceil\exp\big((2A/\epsilon)^2\big)\right\rceil\right)
+\]
+satisfies $S(\chi)\le\epsilon\sqrt q\log q$.
+\end{theorem}
+
+\begin{proof}
+The analytic input is the following estimate for \emph{all} primitive
+characters of conductor $q\ge3$ and all integer endpoints $T$:
+\begin{equation}\label{eq:bmb}
+ \abs{\sum_{1\le n\le T}\chi(n)}
+       \le A\sqrt q\log\log q .
+\end{equation}
+The source theorem is \texttt{Vinogradov.PV.polya\_vinogradov\_loglog}
+in the pinned development of Bhattacharjee, Mandal and Bhattacharya
+\cite{bmb}. Write $L=\log q>0$. The inequality
+$\log\sqrt L\le\sqrt L-1$ gives $\log L\le2\sqrt L$. At the displayed
+threshold $2A\le\epsilon\sqrt L$, so $A\log L\le\epsilon L$. Apply this
+to \eqref{eq:bmb} and take the maximum over the endpoints. The threshold
+is independent of $\chi$, its parity, and its squarefree factorization.
+
+To rule out negative coefficients for each parity, fix $c<0$ and take
+$\epsilon=-c/2$. There are arbitrarily large primes in both residue
+classes $1,3\bmod4$. At such an odd prime $p$ the quadratic character
+is nonprincipal and hence primitive. Its value at $-1$ is respectively
+$1$ or $-1$. Since the proposed upper bound
+$(c/2)\sqrt p\log p$ is negative, it cannot bound $S(\chi)$. This proves
+that zero is the least admissible real coefficient in both definitions.
+\end{proof}
+
+The Lean statement \texttt{C72a.exact\_value} gives the two infima and their
+maximum. Its proof imports \eqref{eq:bmb}. Its lower-bound argument constructs
+both prime-conductor families. The next two sections give a separate
+route to the upper bound.
+
+\section{A finite estimate for additive twists}
+Write $\e(t)=\exp(2\pi i t)$ and
+$A_f(X,\alpha)=\sum_{n\le X}f(n)\e(n\alpha)$. Let $P\ge3$ be an
+integer, $J=\pi(P)$ and $H=\sum_{p\le P}1/p$, a sum over primes. For
+positive integral $X$, define
+\[
+ B_f(X,P)=\frac1X\max_{\substack{1\le b\le P,\ 0\le a<b\\
+                                 0\le Y\le X,\ Y\in\mathbb Z}}
+                   |A_f(Y,a/b)|.
+\]
+
+\begin{proposition}\label{prop:finite}
+If $f$ is completely multiplicative with $|f|\le1$, then for every
+$K>0$ and $\alpha\in\R$,
+\begin{equation}\label{eq:finite}
+ \frac{|A_f(X,\alpha)|}{X}\le
+ \max\left\{(1+2\pi K) B_f(X,P),\
+ \frac{\sqrt{H+2HJ/X}+
+       \sqrt{\tfrac12(H+J(J-1)/(2K))}}{H}\right\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+If distinct primes $p,r\le P$ satisfy $\|(p-r)\alpha\|\le K/X$, where
+$\|\cdot\|$ denotes distance to the nearest integer, then
+$\alpha=a/b+\beta$ modulo $1$ with $b\le|p-r|\le P$ and
+$|\beta|\le K/X$. Summation by parts costs at most one endpoint plus the
+total variation of $\e(\beta t)$ on $[0,X]$, giving the first term.
+
+In the other case put $\omega(n)=\sum_{p\le P}1_{p\mid n}$.
+Counting multiples gives $\sum_{n\le X}\omega(n)\ge XH-J$.
+In the second moment, replacing the diagonal and off-diagonal floors
+by their arguments gives
+\[
+ \sum_{n\le X}(\omega(n)-H)^2
+ \le X\left(H-\sum_{p\le P}p^{-2}\right)+2HJ.
+\]
+Thus multiplying the original sum by $H$ and replacing $H$ by
+$\omega(n)$ inside costs at most $X\sqrt{H+2HJ/X}$ by Cauchy--Schwarz.
+The weighted sum is exactly
+\[
+ T=\sum_{m\le X/2} f(m)
+        \sum_{\substack{p\le P\\pm\le X}} f(p)\e(pm\alpha).
+\]
+Apply Cauchy--Schwarz in $m$ and expand the inner square. Its diagonal
+contributes at most $XH$. Each of the $J(J-1)$ ordered off-diagonal
+terms has absolute value at most
+\[
+ \abs{\sum_{m\le X/\max(p,r)}\e((p-r)m\alpha)}
+ \le (2\|(p-r)\alpha\|)^{-1}\le X/(2K).
+\]
+The outside Cauchy--Schwarz factor in $|T|^2$ is at most $X/2$.
+Dividing by $HX$ gives the second term of \eqref{eq:finite}. The Lean
+theorem \texttt{C72a.finite\_dilation} proves this prime-pair estimate
+for any bounded test sequence with a given off-diagonal correlation bound.
+\end{proof}
+
+\section{From short sums to the same zero}
+This route uses the following statement. For every fixed $\eta>0$,
+primitive nonprincipal characters $\xi$ of conductor $D$ satisfy
+\begin{equation}\label{eq:short}
+ \sup_{y\ge D^\eta}\frac{1}{y}
+       \abs{\sum_{n\le y}\xi(n)}=o_\eta(1)\qquad(D\to\infty)
+\end{equation}
+uniformly in $\xi$. In \cite{bmb}, take $\theta=15/16$ in
+\texttt{Vinogradov.CharSum.character\_sum\_le\_rpow}. The ratio is then
+$O_\eta(y^{-1/16})$. Under Dirichlet GRH this was already known \cite{gs}.
+Fix $0<\delta<1$ and $P$. I first show
+$B_\chi(X,P)=o_{\delta,P}(1)$ uniformly for $q^\delta\le X\le q$.
+
+At a frequency $a/b$, group the terms by $g=(n,b)$ and write $n=gm$,
+$b'=b/g$. Expand $\e(am/b')$, restricted to the units modulo $b'$, in
+the multiplicative characters $\psi$ of that finite group. The case
+$b'=1$ is included. Each product $\chi\psi$ has a primitive inducing
+character $\xi$ with conductor $D$. Every prime dividing $q$ but not
+$b'$ survives in $D$ because $\chi$ is primitive and $q$ is squarefree.
+Consequently $q/P\le q/(q,b')\le D\le qP$. Let $d_0$ be the product of
+the primes of $\lcm(q,b')$ missing from $D$. Then $d_0\mid b'$ and
+\[
+ \sum_{m\le Y/g}\chi(m)\psi(m)
+    =\sum_{d\mid d_0}\mu(d)\xi(d)\sum_{k\le Y/(gd)}\xi(k).
+\]
+If $Y<q^{\delta/2}$, bound the original sum by $Y=o(X)$. Otherwise
+$gd\le b\le P$ gives $Y/(gd)\ge q^{\delta/2}/P\ge D^{\delta/3}$ for
+all sufficiently large $q$. Apply \eqref{eq:short} to the boundedly
+many resulting sums. This proves the claim about $B_\chi$.
+
+Set $K=J(J-1)/(2H)$ in \eqref{eq:finite}. For fixed $P$ the first
+term tends uniformly to zero as $q\to\infty$, and the second has
+upper limit $2/\sqrt H$. The prime reciprocal sum diverges. Let $P$
+tend to infinity to obtain
+\begin{equation}\label{eq:uniform}
+ \sup_{\substack{q^\delta\le X\le q\\\alpha\in\R}}
+       |A_\chi(X,\alpha)|/X=o_\delta(1).
+\end{equation}
+
+\begin{proposition}\label{prop:fourier}
+Put $M=\floor{(q-1)/2}$, take $1\le U\le M$ and set
+$h_U=\sum_{j=1}^U1/j$ and
+$E=\sup_{U\le X\le M,\,\alpha\in\R}|A_{\bar\chi}(X,\alpha)|/X$.
+For every primitive character of conductor $q\ge3$,
+\begin{equation}\label{eq:fourier}
+ S(\chi)/\sqrt q\le
+ 2+\frac2\pi\left[h_U+(2+\log(M/U))E\right].
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the finite identity
+$\chi(n)=\tau(\bar\chi)^{-1}\sum_{h\bmod q}\bar\chi(h)\e(hn/q)$,
+with $|\tau(\bar\chi)|=\sqrt q$. The coefficients at $0$ and, for
+even $q\ge4$, at $q/2$ vanish. Set $w=\e(h/q)$ for $0<|h|\le M$.
+Summing in $n$ gives $(1-w^N)w/(1-w)$. Since
+$w/(1-w)=-1/2+(i/2)\cot(\pi h/q)$, one has
+$|w/(1-w)+q/(2\pi i h)|\le1$. Indeed $1/u-\cot u$ increases
+from zero to $2/\pi$ on $(0,\pi/2]$, as follows by differentiation.
+The errors contribute at most $2$ to $S(\chi)/\sqrt q$.
+Splitting the two signs of $h$ and expanding $1-w^N$ leaves four
+harmonic sums, each with coefficient of modulus $1/(2\pi)$.
+The first $U$ terms of each cost at most $h_U$. Summation by parts
+on $(U,M]$ bounds each tail by $E(2+\log(M/U))$, counting both
+endpoints. This gives \eqref{eq:fourier}.
+\end{proof}
+Take $U=\lceil q^\delta\rceil$ in \eqref{eq:fourier} and use
+\eqref{eq:uniform} for $\bar\chi$. After division by $\log q$, the
+upper limit is at most $2\delta/\pi$. Letting $\delta\downarrow0$
+gives the required uniform little-oh estimate.
+
+\paragraph{Priority and acknowledgments.}
+Montgomery and Vaughan already obtained \eqref{eq:bmb} under Dirichlet
+GRH in 1977 \cite{mv}. The finite prime-dilation argument uses Kátai's
+method \cite{katai}. Granville and Mangerel studied the relation between
+short sums and maximal sums in greater generality \cite{gm}.
+I used DeepSeek V4.1 Flash 1017 for some prompts and Codex for
+assistance with the proof and Lean code.
+
+\begin{thebibliography}{5}\small
+\bibitem{bmb} D. Bhattacharjee, P. Mandal and U. Bhattacharya,
+\emph{The Pólya--Vinogradov inequality with log log q for every character},
+Theorem 1.5, version 4 (2026).
+\href{https://github.com/anaxia-research/Breakthrough-problems-3/tree/33170ae4cbb98667344ddfac65ec95aca77f8cd8}{Manuscript and Lean development, v4.1.0}.
+\bibitem{gs} A. Granville and K. Soundararajan, \emph{Large character sums}.
+\href{https://arxiv.org/abs/math/9903196}{arXiv:math/9903196}.
+See also their \href{https://arxiv.org/abs/1501.01804}{account of the fixed-power implication}.
+\bibitem{katai} I. Kátai, \emph{A remark on a theorem of H. Daboussi},
+Acta Math. Hungar. \textbf{47} (1986), 223--225.
+\bibitem{gm} A. Granville and A. P. Mangerel, \emph{Three conjectures about character sums}.
+\href{https://arxiv.org/abs/2112.12339}{arXiv:2112.12339}.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan,
+\emph{Exponential sums with multiplicative coefficients},
+Invent. Math. \textbf{43} (1977), 69--82, Theorem 2.
+\href{https://doi.org/10.1007/BF01390204}{doi:10.1007/BF01390204}.
+\end{thebibliography}
+\end{document}
