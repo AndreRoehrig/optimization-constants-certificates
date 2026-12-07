@@ -19,8 +19,8 @@ the independent-five-set density is zero. This checker verifies that
 By the same flag averaging, every graphon then satisfies R_5+99 B_7 >= L.
 The published inequalities on the original 12,338 hosts are inputs.
 
-The two-colour neighbourhood argument and the two sets of inputs for C89d
-are given in README.md. rooted_bounds.py checks all subsequent arithmetic.
+The stronger unrestricted certificate used in the seven-clique proof is
+checked on every host by verify_all_hosts.py.
 """
 
 from collections import Counter
@@ -35,7 +35,6 @@ from pathlib import Path
 import sys
 from zipfile import ZipFile
 
-from rooted_bounds import rooted_bounds
 
 ARCHIVE_HASH = "5d7b64c668e4be26bfeb54d7ce4899466435c3e748a5c8384a400a049b62b7ba"
 
@@ -136,4 +135,4 @@ if __name__ == "__main__":
     default = Path(__file__).with_name("ppss_g57.json.gz")
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else default
     lower = check_extended_certificate(load_certificate(path))
-    rooted_bounds(lower/99, Fraction(18577, 10**14), Fraction(16877, 10**13))
+    print(f"Restricted-certificate extension: R5 + 99 B7 >= {lower}.")

@@ -32,29 +32,17 @@ def rooted_sum(red, blue, order):
     return Fraction((lower * 10**18).__floor__(), 10**18)
 
 
-def rooted_bounds(c57, published_floor, pinho_floor):
-    # Theorem 1.4 and Theorem 1.2 of Parczyk–Pokutta–Spiegel–Szabó.
-    c35 = Fraction(24011, 3**12)
-    c45 = Fraction(7688, 10**6)
-    c55 = Fraction(1524, 10**6)
-    c26 = Fraction(1, comb(6, 2))
-    c36 = rooted_sum(c26, c35, 6)
-    c46 = rooted_sum(c36, c45, 6)
-    c56 = rooted_sum(c46, c55, 6)
-    c66 = rooted_sum(c56, c56, 6)
-    pinho = Fraction(8280981029, 250000000000000)
-    for name, child, target in (
-        ("Published inputs", c66, published_floor),
-        ("With the six-clique certificate", pinho, pinho_floor),
-    ):
-        c67 = rooted_sum(c57, child, 7)
-        result = rooted_sum(c67, c67, 7)
-        assert result >= target
-        print(f"{name}: C89d >= {target} = {float(target):.12g} "
-              f"({float(target * comb(491, 6)):,.2f} times the catalogue).")
+def check_record(c57, target):
+    six = Fraction(8280981029, 250000000000000)
+    c67 = rooted_sum(c57, six, 7)
+    result = rooted_sum(c67, c67, 7)
+    assert result >= target
+    print(f"F(6,7) >= {c67}")
+    print(f"C89d >= {target} = {float(target):.12g} "
+          f"({float(target * comb(491, 6)):,.2f} times the catalogue).")
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable all checks.")
-    rooted_bounds(Fraction(1978, 99*10**7), Fraction(18577, 10**14), Fraction(16877, 10**13))
+    check_record(Fraction(19779979, 9825630000000), Fraction(42389, 25000000000000))

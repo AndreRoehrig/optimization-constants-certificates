@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from rooted_bounds import rooted_bounds
+from rooted_bounds import check_record
 from verify_ramsey_extension import load_certificate
 
 HERE = Path(__file__).resolve().parent
@@ -66,8 +66,8 @@ def main():
                         str(HERE/"all_hosts.cpp"), "-o", exe], check=True)
         with (folder/"input").open() as stream:
             subprocess.run([exe], stdin=stream, check=True)
-    rooted_bounds(Fraction(19779979, 10**11) / Fraction(982563, 10**4),
-                  Fraction(186372, 10**15), Fraction(169556, 10**14))
+    check_record(Fraction(19779979, 10**11) / Fraction(982563, 10**4),
+                 Fraction(42389, 25000000000000))
 
 
 if __name__ == "__main__":
