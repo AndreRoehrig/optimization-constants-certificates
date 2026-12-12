@@ -1,0 +1,23 @@
+name = "c100a"
+version = "0.1.0"
+defaultTargets = ["C100a"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "C100a"
+
+[[lean_lib]]
+name = "C100aNative"
+precompileModules = true
+
+[[lean_exe]]
+name = "testFinite"
+root = "TestFinite"
+
+[[lean_exe]]
+name = "testRadial"
+root = "TestRadial"

@@ -1,0 +1,13 @@
+C100a.triangle_density_le_of_check {cert : Cert} (ok : cert.ok = true) (radial : Radial.verify cert = true) :
+  triangleDensity ≤ cutoff
+C100a.triangle_density_le_root : triangleDensity ≤ cutoff
+C100a.triangle_density_strict : triangleDensity < 549921200356064 / 10 ^ 15
+C100a.triangle_density_le : triangleDensity ≤ 549923 / 1000000
+C100a.triangle_density_lt : triangleDensity < 55 / 100
+'C100a.triangle_density_le_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C100a.triangle_density_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.C100a.Checked.0.C100a.checked._native.native_decide.ax_1_1,
+ _private.C100a.CheckedAxis.0.C100a.checkedAxis._native.native_decide.ax_1_1]
+All nine axiom checks passed.
