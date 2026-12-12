@@ -31,7 +31,7 @@ theorem exists_giraudin_configuration_of_small_budget
     (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r b))
     (hC : 0 ≤ 33 * (slabCountConstant / (21 / 64 : ℝ)^2))
     (hsmall :
-      16 * Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / ((r : ℝ) * b) +
+      64000 * Real.sqrt 3 * (r : ℝ)^γ / (r : ℝ) +
         4 * (33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
           (Real.log (2 * (liftBoxSize r b q : ℝ)))^2 *
           ((r : ℝ)^(2 * γ) / (r : ℝ)^2) < 1) :
@@ -43,11 +43,11 @@ theorem exists_giraudin_configuration_of_small_budget
   have hm : 0 < m := sampleCount_pos
     (realSampleSize_ge_one (by omega) (by omega) (by omega) hγ)
   have htotal := giraudin_floor_total_deletion_scale (r := r) (b := b) (q := q)
-    hr (by omega) (by omega) hγ hC
+    hr (by omega) (by omega) hparam hγ hC
   let pairTerm : ℝ :=
     (Nat.choose (2 * m) 2 : ℝ) / m *
-      (8 * ((giraudinMainModulus r b : ℝ) * q)^6 /
-        (liftBoxSize r b q : ℝ)^3)
+      (32000 * (giraudinMainModulus r b : ℝ)^2 /
+        ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2))
   let tripleTerm : ℝ :=
     (Nat.choose (2 * m) 3 : ℝ) / m *
       ((33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
@@ -60,8 +60,8 @@ theorem exists_giraudin_configuration_of_small_budget
   have hmR : (0 : ℝ) < m := by exact_mod_cast hm
   have hbudget :
       (Nat.choose (2 * m) 2 : ℝ) *
-          (8 * (((giraudinMainModulus r b * q : ℕ) : ℝ)^6 /
-            (liftBoxSize r b q : ℝ)^3)) +
+          (32000 * (giraudinMainModulus r b : ℝ)^2 /
+            ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2)) +
         (Nat.choose (2 * m) 3 : ℝ) *
           ((33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
             (Real.log (2 * (liftBoxSize r b q : ℝ)))^2 *
@@ -70,27 +70,22 @@ theorem exists_giraudin_configuration_of_small_budget
         ((2 * m - m + 1 : ℕ) : ℝ) := by
     have hmul : (m : ℝ) * (pairTerm + tripleTerm) < m := by
       simpa using (mul_lt_mul_of_pos_left hnorm hmR)
-    have hNnat : 0 < liftBoxSize r b q := by
-      have hrpos : 0 < r := by omega
-      have hbpos : 0 < b := by omega
-      have hqpos : 0 < q := by omega
-      unfold liftBoxSize liftMultiplicity giraudinMainModulus
-      positivity
-    have hNpos : (0 : ℝ) < (liftBoxSize r b q : ℝ) := by
-      exact_mod_cast hNnat
     have hcalc :
         (Nat.choose (2 * m) 2 : ℝ) *
-            (8 * (((giraudinMainModulus r b * q : ℕ) : ℝ)^6 /
-              (liftBoxSize r b q : ℝ)^3)) +
+            (32000 * (giraudinMainModulus r b : ℝ)^2 /
+              ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2)) +
           (Nat.choose (2 * m) 3 : ℝ) *
             ((33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
               (Real.log (2 * (liftBoxSize r b q : ℝ)))^2 *
               (giraudinMainModulus r b : ℝ) /
               ((liftBoxSize r b q : ℝ)^3 * (r : ℝ)^3)) =
           (m : ℝ) * (pairTerm + tripleTerm) := by
-      dsimp [pairTerm, tripleTerm]
-      push_cast
-      field_simp [hmR.ne', hNpos.ne']
+      have key : ∀ A X C Y : ℝ,
+          A * X + C * Y = (m : ℝ) * (A / m * X + C / m * Y) := by
+        intro A X C Y
+        field_simp [hmR.ne']
+      dsimp only [pairTerm, tripleTerm]
+      exact key _ _ _ _
     rw [hcalc]
     have hmcast : (m : ℝ) < ((2 * m - m + 1 : ℕ) : ℝ) := by
       exact_mod_cast (by omega : m < 2 * m - m + 1)

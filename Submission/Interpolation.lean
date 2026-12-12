@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Max Petersen (@mvp593). Apache-2.0; see LICENSE and NOTICE. -/
+/- Modified 2026: exponents retuned for the ray-partner pair-collision bound; see NOTICE. -/
 import Submission.HeilbronnStatement
 
 namespace Heilbronn.Interpolation
@@ -84,11 +85,15 @@ theorem from_prime_family (η : ℚ) (hη : (η : ℝ) ≤ 2)
         unfold C
         ring
 
-/-- The size exponent for a sample-scale multiplier `r ^ γ`. -/
-def giraudinAlpha (γ : ℝ) : ℝ := γ + 42 + 249 * (1260 - 1) - 9 * 419 - 9/2
+/-- The size exponent for a sample-scale multiplier `r ^ γ`. With
+`B = r b ≍ r^6`, `h = r B^1259 ≍ r^7555`, `q ≍ h^6`, cutoff `τ ≍ B^1259 ≍ r^7554`
+and lift multiplicity `L = r^3`, the lift box is `N = L h q`
+and the sample size is `r^γ √(N³/τ) ≍ r^γ · r^((3·3 + 21·7555 − 7554)/2)`. -/
+def giraudinAlpha (γ : ℝ) : ℝ :=
+  γ + (3 * 3 + 21 * (1 + 6 * 1259) - 6 * 1259) / 2
 
 /-- The parameter exponents simplify to the exact sample-size growth exponent. -/
-theorem giraudinAlpha_eq (γ : ℝ) : giraudinAlpha γ = γ + 619515/2 := by
+theorem giraudinAlpha_eq (γ : ℝ) : giraudinAlpha γ = γ + 75555 := by
   unfold giraudinAlpha
   ring
 
@@ -162,11 +167,12 @@ theorem bound_of_giraudin_prime_configurations
 #print axioms Heilbronn.Interpolation.giraudin_area_conversion
 #print axioms Heilbronn.Interpolation.bound_of_giraudin_prime_configurations
 
-/-- Exact arithmetic for §6.3 of the composite-modulus preprint. -/
+/-- Exact exponent arithmetic for the ray-partner pair bound: at
+`γ = 75555/75557` the saving `2γ/α` is `1/37779`. -/
 theorem giraudin_exponent :
-    let γ : ℚ := 619515 / 619517
-    let α : ℚ := γ + 42 + 249 * (1260 - 1) - 9 * 419 - 9/2
-    2 * γ / α = 4 / 619519 ∧ (2 : ℚ) / 100866719 < 2 * γ / α := by
+    let γ : ℚ := 75555 / 75557
+    let α : ℚ := γ + (3 * 3 + 21 * (1 + 6 * 1259) - 6 * 1259) / 2
+    2 * γ / α = 1 / 37779 ∧ (2 : ℚ) / 100866719 < 2 * γ / α := by
   norm_num
 
 /-- The Chen record constant is the stated rational, without rounding. -/

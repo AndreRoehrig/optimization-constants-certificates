@@ -5,6 +5,7 @@ import Submission.GiraudinMomentApplication
 import Submission.GridBridge
 import Submission.GiraudinAlteration
 import Submission.AreaSymmetry
+import Submission.GiraudinRayPartners
 
 /-! The actual §6.1 probability law: shared environments and independent labels, digits and lifts. -/
 namespace Heilbronn.Giraudin
@@ -133,6 +134,69 @@ theorem sampleColumnMass_le {r b q L : ℕ} [Fact r.Prime] [Fact q.Prime]
   exact OAI.Problem355.IntegerSamplingPairs.conditionalColumnMass_le
     (residue (giraudinMainModulus r b)) (residue q)
     (θ.1 • sourceColumn b d) (aux.sets θ.2) aux.size L aux.size_pos x
+
+/-- Sharper sup-mass: the mixture keeps the exact factor `1 / aux.size`. -/
+theorem sampleColumnMass_le_size {r b q L : ℕ} [Fact r.Prime] [Fact q.Prime]
+    (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r b))
+    (θ : Environment aux) (z : SampleBox (L * (giraudinMainModulus r b * q))) :
+    sampleColumnMass aux θ z ≤ 1 / ((aux.size : ℝ) * (L : ℝ) ^ 3) := by
+  unfold sampleColumnMass
+  apply OAI.Problem355.IntegerSamplingPairs.mixture_mass_le
+    (latentWeight r) _ _ (latentWeight_nonneg r) (latentWeight_sum r)
+  intro d x
+  change LiftingProbability.conditionalColumnMass
+    (residue (giraudinMainModulus r b)) (residue q)
+    (θ.1 • sourceColumn b d) (aux.sets θ.2) aux.size L x ≤ _
+  exact OAI.Problem355.IntegerSamplingPairs.conditionalColumnMass_le_size
+    (residue (giraudinMainModulus r b)) (residue q)
+    (θ.1 • sourceColumn b d) (aux.sets θ.2) aux.size L x
+
+/-- Pair collision bound keeping the slab size, converted with `aux.size_lower`. -/
+theorem sampleColumn_pair_collision_bound_size {r b q L : ℕ}
+    [Fact r.Prime] [Fact q.Prime] [NeZero (giraudinMainModulus r b)]
+    (hL : 0 < L) (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r b))
+    (θ : Environment aux) :
+    (∑ z : Fin 2 → SampleBox (L * (giraudinMainModulus r b * q)),
+      productWeight (sampleColumnMass aux θ) z *
+        (if project (z 0) = project (z 1) then 1 else 0)) ≤
+      512000000 * (giraudinMainModulus r b : ℝ)^10 * (q : ℝ)^2 /
+        ((L * (giraudinMainModulus r b * q) : ℕ) : ℝ)^3 := by
+  have hh : 0 < giraudinMainModulus r b := NeZero.pos _
+  have hq : 0 < q := (Fact.out : q.Prime).pos
+  have hN : 0 < L * (giraudinMainModulus r b * q) :=
+    Nat.mul_pos hL (Nat.mul_pos hh hq)
+  refine le_trans ?_ (OAI.Problem355.IntegerSamplingPairs.pair_mass_size_conversion
+    (giraudinMainModulus r b) q L aux.size hh hq hL aux.size_pos aux.size_lower)
+  exact OAI.Problem355.IntegerSamplingPairs.box_finTwo_collision_le_of_mass_le
+    (L * (giraudinMainModulus r b * q)) hN
+    (sampleColumnMass aux θ)
+    (fun z => sampleColumnMass_nonneg aux θ z)
+    (1 / ((aux.size : ℝ) * (L : ℝ) ^ 3)) (by positivity)
+    (fun z => sampleColumnMass_le_size aux θ z)
+
+theorem shared_pair_projection_collision_bound_size {r b q L : ℕ}
+    [Fact r.Prime] [Fact q.Prime] [NeZero (giraudinMainModulus r b)]
+    (hL : 0 < L) (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r b)) :
+    let h := giraudinMainModulus r b
+    let N := L * (h * q)
+    ∑ θ : Environment aux, sharedSlabWeight aux θ *
+      ∑ z : Fin 2 → SampleBox N,
+        productWeight (sampleColumnMass aux θ) z *
+          (if project (z 0) = project (z 1) then 1 else 0) ≤
+      512000000 * (h : ℝ)^10 * (q : ℝ)^2 / (N : ℝ)^3 := by
+  classical
+  dsimp only
+  let h := giraudinMainModulus r b
+  let N := L * (h * q)
+  apply OAI.Problem355.ConditionalSamples.shared_environment_average_le
+    (ρ := sharedSlabWeight aux) (μ := sampleColumnMass aux)
+    (F := fun z : Fin 2 → SampleBox N =>
+      if project (z 0) = project (z 1) then 1 else 0)
+    (B := 512000000 * (h : ℝ)^10 * (q : ℝ)^2 / (N : ℝ)^3)
+    (sharedSlabWeight_nonneg aux) (sharedSlabWeight_sum aux)
+  intro θ
+  simpa only [mul_ite, mul_one, mul_zero] using
+    (sampleColumn_pair_collision_bound_size hL aux θ)
 
 theorem sampleColumn_pair_collision_bound {r b q L : ℕ}
     [Fact r.Prime] [Fact q.Prime] [NeZero (giraudinMainModulus r b)]
@@ -280,6 +344,223 @@ theorem sample_law_collision_edge_bound {r b q L : ℕ}
   intro i hi j hj hij
   simpa only [mul_ite, mul_one, mul_zero] using
     (arbitrary_pair_collision_bound hc hL aux i j hij)
+
+theorem arbitrary_pair_collision_bound_size {r b q L : ℕ} [Fact r.Prime] [Fact q.Prime]
+    [NeZero (giraudinMainModulus r b)] (hc : (giraudinMainModulus r b).Coprime q)
+    (hL : 0 < L) (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r b))
+    {I : Type*} [Fintype I] [DecidableEq I] (i j : I) (hij : i ≠ j) :
+    let h := giraudinMainModulus r b
+    let N := L * (h * q)
+    (∑ z : Environment aux × (I → SampleBox N),
+      sharedWeight (sharedSlabWeight aux) (sampleColumnMass aux) z *
+        (if project (z.2 i) = project (z.2 j) then 1 else 0)) ≤
+      512000000 * (h : ℝ)^10 * (q : ℝ)^2 / (N : ℝ)^3 := by
+  classical
+  dsimp only
+  let h := giraudinMainModulus r b
+  let N := L * (h * q)
+  have hμ : ∀ θ : Environment aux,
+      ∑ z : SampleBox N, sampleColumnMass aux θ z = 1 :=
+    fun θ => sampleColumnMass_sum hc hL aux θ
+  have hmarg := OAI.Problem355.ConditionalSamples.shared_pair_marginal
+    (sharedSlabWeight aux) (sampleColumnMass aux) hμ hij
+    (fun _ x y => if project x = project y then 1 else 0)
+  have hbridge :
+      (∑ z : Environment aux × (Fin 2 → SampleBox N),
+        sharedWeight (sharedSlabWeight aux) (sampleColumnMass aux) z *
+          (if project (z.2 0) = project (z.2 1) then 1 else 0)) =
+      ∑ θ : Environment aux, sharedSlabWeight aux θ *
+        ∑ z : Fin 2 → SampleBox N,
+          productWeight (sampleColumnMass aux θ) z *
+            (if project (z 0) = project (z 1) then 1 else 0) := by
+    simp only [sharedWeight, Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro θ _
+    apply Finset.sum_congr rfl
+    intro y _
+    calc
+      (∑ x : Fin 2 → SampleBox N,
+          (sharedSlabWeight aux (θ, y) * productWeight (sampleColumnMass aux (θ, y)) x) *
+          (if project (x 0) = project (x 1) then 1 else 0)) =
+        ∑ x : Fin 2 → SampleBox N, sharedSlabWeight aux (θ, y) *
+          (productWeight (sampleColumnMass aux (θ, y)) x *
+            (if project (x 0) = project (x 1) then 1 else 0)) := by
+          apply Finset.sum_congr rfl
+          intro x _
+          ring
+      _ = sharedSlabWeight aux (θ, y) *
+          ∑ z : Fin 2 → SampleBox N, productWeight (sampleColumnMass aux (θ, y)) z *
+            (if project (z 0) = project (z 1) then 1 else 0) := by
+          rw [← Finset.mul_sum]
+  calc
+    _ = ∑ z : Environment aux × (Fin 2 → SampleBox N),
+        sharedWeight (sharedSlabWeight aux) (sampleColumnMass aux) z *
+          (if project (z.2 0) = project (z.2 1) then 1 else 0) := hmarg
+    _ = _ := hbridge
+    _ ≤ 512000000 * (h : ℝ)^10 * (q : ℝ)^2 / (N : ℝ)^3 :=
+      shared_pair_projection_collision_bound_size hL aux
+
+/-- (Sharpened version.) The coordinate pair bounds imply the exact edge-marginal hypothesis of
+finite alteration for every two-element subset. -/
+theorem sample_law_collision_edge_bound_size {r b q L : ℕ}
+    [Fact r.Prime] [Fact q.Prime] [NeZero (giraudinMainModulus r b)]
+    (hc : (giraudinMainModulus r b).Coprime q) (hL : 0 < L)
+    (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r b))
+    {I : Type*} [Fintype I] [DecidableEq I] (S e : Finset I)
+    (he : e ∈ S.powersetCard 2) :
+    let h := giraudinMainModulus r b
+    let N := L * (h * q)
+    (∑ z : Environment aux × (I → SampleBox N),
+      if e ∈ Heilbronn.Giraudin.Alteration.collisionEdges S
+        (fun i => project (z.2 i)) then
+        sharedWeight (sharedSlabWeight aux) (sampleColumnMass aux) z else 0) ≤
+      512000000 * (h : ℝ)^10 * (q : ℝ)^2 / (N : ℝ)^3 := by
+  classical
+  dsimp only
+  refine Heilbronn.Giraudin.Alteration.collision_edge_probability_le
+    Finset.univ (sharedWeight (sharedSlabWeight aux) (sampleColumnMass aux))
+    S (fun z i => project (z.2 i)) e
+    (512000000 * (giraudinMainModulus r b : ℝ)^10 * (q : ℝ)^2 /
+      (((L * (giraudinMainModulus r b * q) : ℕ) : ℝ)^3)) he ?_
+  intro i hi j hj hij
+  simpa only [mul_ite, mul_one, mul_zero] using
+    (arbitrary_pair_collision_bound_size hc hL aux i j hij)
+
+/-- Ray mass of the sample column law: for a fixed environment, the points on any ray
+through the origin carry total mass at most `2 (L + 1) / (s L^3)` (ray-partner count). -/
+theorem sampleColumnMass_ray_le {r b q L : ℕ} [Fact r.Prime] [Fact q.Prime]
+    [NeZero (giraudinMainModulus r b)] (hc : (giraudinMainModulus r b).Coprime q) (hL : 0 < L)
+    (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r b)) (θ : Environment aux)
+    (z : SampleBox (L * (giraudinMainModulus r b * q))) :
+    (∑ z' ∈ Finset.univ.filter (fun z' : SampleBox (L * (giraudinMainModulus r b * q)) =>
+        project z' = project z), sampleColumnMass aux θ z') ≤
+      2 * ((L : ℝ) + 1) / ((aux.size : ℝ) * (L : ℝ) ^ 3) := by
+  unfold sampleColumnMass
+  exact RayPartners.ray_mixture_mass_le (NeZero.pos _) hL hc (latentWeight r)
+    (latentWeight_nonneg r) (latentWeight_sum r) (fun d => θ.1 • sourceColumn b d)
+    (aux.sets θ.2) (aux.isCap θ.2) aux.size z
+
+/-- Pair collision bound from the ray mass, converted with `aux.size_lower`. -/
+theorem sampleColumn_pair_collision_bound_ray {r b q L : ℕ}
+    [Fact r.Prime] [Fact q.Prime] [NeZero (giraudinMainModulus r b)]
+    (hc : (giraudinMainModulus r b).Coprime q)
+    (hL : 0 < L) (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r b))
+    (θ : Environment aux) :
+    (∑ z : Fin 2 → SampleBox (L * (giraudinMainModulus r b * q)),
+      productWeight (sampleColumnMass aux θ) z *
+        (if project (z 0) = project (z 1) then 1 else 0)) ≤
+      32000 * (giraudinMainModulus r b : ℝ)^2 / ((q : ℝ)^2 * (L : ℝ)^2) := by
+  have hq : 0 < q := (Fact.out : q.Prime).pos
+  refine le_trans ?_ (RayPartners.ray_mass_size_conversion (giraudinMainModulus r b) q L
+    aux.size hq hL aux.size_pos aux.size_lower)
+  exact RayPartners.finTwo_collision_le_of_ray_mass (sampleColumnMass aux θ)
+    (fun z => sampleColumnMass_nonneg aux θ z) (sampleColumnMass_sum hc hL aux θ) _
+    (fun z => sampleColumnMass_ray_le hc hL aux θ z)
+
+theorem shared_pair_projection_collision_bound_ray {r b q L : ℕ}
+    [Fact r.Prime] [Fact q.Prime] [NeZero (giraudinMainModulus r b)]
+    (hc : (giraudinMainModulus r b).Coprime q)
+    (hL : 0 < L) (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r b)) :
+    let h := giraudinMainModulus r b
+    let N := L * (h * q)
+    ∑ θ : Environment aux, sharedSlabWeight aux θ *
+      ∑ z : Fin 2 → SampleBox N,
+        productWeight (sampleColumnMass aux θ) z *
+          (if project (z 0) = project (z 1) then 1 else 0) ≤
+      32000 * (h : ℝ)^2 / ((q : ℝ)^2 * (L : ℝ)^2) := by
+  classical
+  dsimp only
+  let h := giraudinMainModulus r b
+  let N := L * (h * q)
+  apply OAI.Problem355.ConditionalSamples.shared_environment_average_le
+    (ρ := sharedSlabWeight aux) (μ := sampleColumnMass aux)
+    (F := fun z : Fin 2 → SampleBox N =>
+      if project (z 0) = project (z 1) then 1 else 0)
+    (B := 32000 * (h : ℝ)^2 / ((q : ℝ)^2 * (L : ℝ)^2))
+    (sharedSlabWeight_nonneg aux) (sharedSlabWeight_sum aux)
+  intro θ
+  simpa only [mul_ite, mul_one, mul_zero] using
+    (sampleColumn_pair_collision_bound_ray hc hL aux θ)
+
+theorem arbitrary_pair_collision_bound_ray {r b q L : ℕ} [Fact r.Prime] [Fact q.Prime]
+    [NeZero (giraudinMainModulus r b)] (hc : (giraudinMainModulus r b).Coprime q)
+    (hL : 0 < L) (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r b))
+    {I : Type*} [Fintype I] [DecidableEq I] (i j : I) (hij : i ≠ j) :
+    let h := giraudinMainModulus r b
+    let N := L * (h * q)
+    (∑ z : Environment aux × (I → SampleBox N),
+      sharedWeight (sharedSlabWeight aux) (sampleColumnMass aux) z *
+        (if project (z.2 i) = project (z.2 j) then 1 else 0)) ≤
+      32000 * (h : ℝ)^2 / ((q : ℝ)^2 * (L : ℝ)^2) := by
+  classical
+  dsimp only
+  let h := giraudinMainModulus r b
+  let N := L * (h * q)
+  have hμ : ∀ θ : Environment aux,
+      ∑ z : SampleBox N, sampleColumnMass aux θ z = 1 :=
+    fun θ => sampleColumnMass_sum hc hL aux θ
+  have hmarg := OAI.Problem355.ConditionalSamples.shared_pair_marginal
+    (sharedSlabWeight aux) (sampleColumnMass aux) hμ hij
+    (fun _ x y => if project x = project y then 1 else 0)
+  have hbridge :
+      (∑ z : Environment aux × (Fin 2 → SampleBox N),
+        sharedWeight (sharedSlabWeight aux) (sampleColumnMass aux) z *
+          (if project (z.2 0) = project (z.2 1) then 1 else 0)) =
+      ∑ θ : Environment aux, sharedSlabWeight aux θ *
+        ∑ z : Fin 2 → SampleBox N,
+          productWeight (sampleColumnMass aux θ) z *
+            (if project (z 0) = project (z 1) then 1 else 0) := by
+    simp only [sharedWeight, Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro θ _
+    apply Finset.sum_congr rfl
+    intro y _
+    calc
+      (∑ x : Fin 2 → SampleBox N,
+          (sharedSlabWeight aux (θ, y) * productWeight (sampleColumnMass aux (θ, y)) x) *
+          (if project (x 0) = project (x 1) then 1 else 0)) =
+        ∑ x : Fin 2 → SampleBox N, sharedSlabWeight aux (θ, y) *
+          (productWeight (sampleColumnMass aux (θ, y)) x *
+            (if project (x 0) = project (x 1) then 1 else 0)) := by
+          apply Finset.sum_congr rfl
+          intro x _
+          ring
+      _ = sharedSlabWeight aux (θ, y) *
+          ∑ z : Fin 2 → SampleBox N, productWeight (sampleColumnMass aux (θ, y)) z *
+            (if project (z 0) = project (z 1) then 1 else 0) := by
+          rw [← Finset.mul_sum]
+  calc
+    _ = ∑ z : Environment aux × (Fin 2 → SampleBox N),
+        sharedWeight (sharedSlabWeight aux) (sampleColumnMass aux) z *
+          (if project (z.2 0) = project (z.2 1) then 1 else 0) := hmarg
+    _ = _ := hbridge
+    _ ≤ 32000 * (h : ℝ)^2 / ((q : ℝ)^2 * (L : ℝ)^2) :=
+      shared_pair_projection_collision_bound_ray hc hL aux
+
+/-- (Ray-partner version.) The coordinate pair bounds imply the exact edge-marginal hypothesis of
+finite alteration for every two-element subset. -/
+theorem sample_law_collision_edge_bound_ray {r b q L : ℕ}
+    [Fact r.Prime] [Fact q.Prime] [NeZero (giraudinMainModulus r b)]
+    (hc : (giraudinMainModulus r b).Coprime q) (hL : 0 < L)
+    (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r b))
+    {I : Type*} [Fintype I] [DecidableEq I] (S e : Finset I)
+    (he : e ∈ S.powersetCard 2) :
+    let h := giraudinMainModulus r b
+    let N := L * (h * q)
+    (∑ z : Environment aux × (I → SampleBox N),
+      if e ∈ Heilbronn.Giraudin.Alteration.collisionEdges S
+        (fun i => project (z.2 i)) then
+        sharedWeight (sharedSlabWeight aux) (sampleColumnMass aux) z else 0) ≤
+      32000 * (h : ℝ)^2 / ((q : ℝ)^2 * (L : ℝ)^2) := by
+  classical
+  dsimp only
+  refine Heilbronn.Giraudin.Alteration.collision_edge_probability_le
+    Finset.univ (sharedWeight (sharedSlabWeight aux) (sampleColumnMass aux))
+    S (fun z i => project (z.2 i)) e
+    (32000 * (giraudinMainModulus r b : ℝ)^2 / ((q : ℝ)^2 * (L : ℝ)^2)) he ?_
+  intro i hi j hj hij
+  simpa only [mul_ite, mul_one, mul_zero] using
+    (arbitrary_pair_collision_bound_ray hc hL aux i j hij)
 
 /-- Gluing separate digit and label draws into the three independent latent draws. -/
 private def splitLabels (r : ℕ) [Fact r.Prime] : (Fin 3 → SampleLabel r) ≃
@@ -914,8 +1195,7 @@ theorem exists_sample_point_set_of_budget {r b q L : ℕ}
     {I : Type*} [Fintype I] [DecidableEq I]
     (S : Finset I) (n : ℕ) (hn : n ≤ S.card)
     (hbudget : (Nat.choose S.card 2 : ℝ) *
-        (8 * ((giraudinMainModulus r b * q : ℕ) : ℝ)^6 /
-          ((L * (giraudinMainModulus r b * q) : ℕ) : ℝ)^3) +
+        (32000 * (giraudinMainModulus r b : ℝ)^2 / ((q : ℝ)^2 * (L : ℝ)^2)) +
       (Nat.choose S.card 3 : ℝ) *
         ((33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
           (Real.log (2 * ((L * (giraudinMainModulus r b * q) : ℕ) : ℝ)))^2 *
@@ -937,7 +1217,7 @@ theorem exists_sample_point_set_of_budget {r b q L : ℕ}
     sharedWeight (sharedSlabWeight aux) (sampleColumnMass aux)
   let f : (Environment aux × (I → SampleBox N)) → I → OAI.Problem355.Point :=
     fun z i => project (z.2 i)
-  let p : ℝ := 8 * ((h * q : ℕ) : ℝ)^6 / (N : ℝ)^3
+  let p : ℝ := 32000 * (h : ℝ)^2 / ((q : ℝ)^2 * (L : ℝ)^2)
   let t : ℝ :=
     (33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
       (Real.log (2 * (N : ℝ)))^2 * (h : ℝ) / ((N : ℝ)^3 * (r : ℝ)^3)
@@ -969,7 +1249,7 @@ theorem exists_sample_point_set_of_budget {r b q L : ℕ}
         then weight z else 0) ≤ p := by
     intro e he
     simpa [outcomes, weight, f, p, h, N] using
-      (sample_law_collision_edge_bound hc hL aux S e he)
+      (sample_law_collision_edge_bound_ray hc hL aux S e he)
   have htriple : ∀ e ∈ S.powersetCard 3,
       (∑ z ∈ outcomes, if e ∈ Heilbronn.Giraudin.Alteration.badTripleEdges S (f z)
         (fun x y z => OAI.Problem355.triangleArea x y z <
@@ -989,6 +1269,16 @@ theorem exists_sample_point_set_of_budget {r b q L : ℕ}
 
 #print axioms exists_sample_point_set_of_budget
 #print axioms sampleColumnMass_le
+#print axioms sampleColumnMass_le_size
+#print axioms sampleColumn_pair_collision_bound_size
+#print axioms shared_pair_projection_collision_bound_size
+#print axioms arbitrary_pair_collision_bound_size
+#print axioms sample_law_collision_edge_bound_size
+#print axioms sampleColumnMass_ray_le
+#print axioms sampleColumn_pair_collision_bound_ray
+#print axioms shared_pair_projection_collision_bound_ray
+#print axioms arbitrary_pair_collision_bound_ray
+#print axioms sample_law_collision_edge_bound_ray
 #print axioms sampleColumn_pair_collision_bound
 #print axioms shared_pair_projection_collision_bound
 #print axioms arbitrary_pair_collision_bound

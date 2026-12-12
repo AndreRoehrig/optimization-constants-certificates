@@ -17,7 +17,10 @@ set_option exponentiation.threshold 1000000
 set_option maxRecDepth 6000
 set_option maxHeartbeats 1000000
 
-def liftMultiplicity (r b q : ℕ) : ℕ := r ^ 3358 * b ^ 3358 * q^3
+/-- Lift multiplicity `L = r^3`. The ray-partner count bounds the pair
+probability by `2(L+1)/(s L^3)`, which no longer constrains `L` beyond
+absorbing the factor `h^7/(q τ) ≤ 3 r`; `L = r^3` leaves `r^(2γ-2)`. -/
+def liftMultiplicity (r _b _q : ℕ) : ℕ := r ^ 3
 
 def liftBoxSize (r b q : ℕ) : ℕ := liftMultiplicity r b q * (giraudinMainModulus r b * q)
 
@@ -33,7 +36,7 @@ variable {γ : ℝ}
 /-- Expanded lift volume: the fixed powers expose the degree used in the
 prime-parameter cardinality exponent calculation. -/
 theorem liftBoxSize_expanded (r b q : ℕ) :
-    liftBoxSize r b q = r^4618 * b^4617 * q^4 := by
+    liftBoxSize r b q = r^1263 * b^1259 * q := by
   simp [liftBoxSize, liftMultiplicity, giraudinMainModulus]
   ring
 
@@ -356,144 +359,107 @@ theorem base_bounds {r b : ℕ} (hlo : giraudinPrimeSearchBound r < b)
       _ ≤ (r : ℝ) * (2 * (baseConstant * (r : ℝ)^5)) := by gcongr
       _ = _ := by ring
 
-/-- The lift-size identity avoids division in `ℕ`. The lift box is the
-paper's `(h q)^4 / B^419`, here divided once more by `r^3` (the unit excess
-integers in the exponent grid leave exactly this slack). -/
+/-- The lift multiplicity as a real number. -/
+theorem liftMultiplicity_cast (r b q : ℕ) :
+    (liftMultiplicity r b q : ℝ) = (r : ℝ)^3 := by
+  simp [liftMultiplicity]
+
+/-- The lift-size identity avoids division in `ℕ`: `N = L h q = r^3 h q`. -/
 theorem scale_identity (r b q : ℕ) :
-    (liftBoxSize r b q : ℝ) * ((r : ℝ) * b)^419 * (r : ℝ)^3 =
-      ((giraudinMainModulus r b : ℝ) * q)^4 := by
-  simp only [liftBoxSize, liftMultiplicity, giraudinMainModulus, Nat.cast_mul, Nat.cast_pow]
+    (liftBoxSize r b q : ℝ) =
+      (r : ℝ)^3 * (giraudinMainModulus r b : ℝ) * (q : ℝ) := by
+  simp only [liftBoxSize, liftMultiplicity, Nat.cast_mul, Nat.cast_pow]
   ring
 
-/-- Cubing the exact lift-size identity gives the exponent combination
-that cancels the pair-collision denominator. -/
-theorem scale_identity_cube (r b q : ℕ) :
-    (liftBoxSize r b q : ℝ)^3 * ((r : ℝ) * b)^1257 * (r : ℝ)^9 =
-      ((giraudinMainModulus r b : ℝ) * q)^12 := by
-  have h := scale_identity r b q
-  calc
-    _ = ((liftBoxSize r b q : ℝ) * ((r : ℝ) * b)^419 * (r : ℝ)^3)^3 := by ring
-    _ = (((giraudinMainModulus r b : ℝ) * q)^4)^3 := by rw [h]
-    _ = _ := by rw [← pow_mul]
-
-set_option maxRecDepth 30000
-/-- The square of the normalized pair-collision scale is at most
-`3/(r b)^2`, using the cutoff's floor-safe lower bound. -/
-theorem pair_collision_scale_square_le {r b q : ℕ}
-    (hr : 2 ≤ r) (hb : 1 ≤ b) :
-    ((giraudinMainModulus r b : ℝ) * q)^12 * ((r : ℝ) * b)^2 ≤
-      3 * (r : ℝ)^9 * (liftBoxSize r b q : ℝ)^3 * (cutoff r b : ℝ) := by
-  have hscale := scale_identity_cube r b q
-  have hcut := (cutoff_bounds hr hb).1
-  have hnonneg : 0 ≤ 3 * (r : ℝ)^9 * (liftBoxSize r b q : ℝ)^3 := by positivity
-  calc
-    _ = ((liftBoxSize r b q : ℝ)^3 * ((r : ℝ) * b)^1257 * (r : ℝ)^9) *
-        ((r : ℝ) * b)^2 := by rw [hscale]
-    _ = (3 * (r : ℝ)^9 * (liftBoxSize r b q : ℝ)^3) *
-        (((r : ℝ) * b)^1257 * ((r : ℝ) * b)^2) / 3 := by ring
-    _ ≤ (3 * (r : ℝ)^9 * (liftBoxSize r b q : ℝ)^3) * (cutoff r b : ℝ) := by
-      have hmul := mul_le_mul_of_nonneg_left hcut
-        (show 0 ≤ 3 * (r : ℝ)^9 * (liftBoxSize r b q : ℝ)^3 by positivity)
-      nlinarith [hmul]
-    _ = 3 * (r : ℝ)^9 * (liftBoxSize r b q : ℝ)^3 * (cutoff r b : ℝ) := by ring
-
-/-- The pair-collision probability, multiplied by the real sample size, is
-controlled by the reciprocal base scale. This is the first deletion term in
-Giraudin's asymptotic estimate. -/
-theorem sample_pair_loss_square_le {r b q : ℕ} (hr : 2 ≤ r) (hb : 1 ≤ b)
-    (hq : 0 < q) :
-    (realSampleSize γ r b q *
-      ((giraudinMainModulus r b : ℝ) * q)^6 /
-        (liftBoxSize r b q : ℝ)^3)^2 ≤
-      3 * (r : ℝ)^9 * ((r : ℝ)^γ)^2 / ((r : ℝ) * b)^2 := by
-  let R : ℝ := (r : ℝ)^γ
-  let X : ℝ := ((giraudinMainModulus r b : ℝ) * q)^6
-  let Y : ℝ := (liftBoxSize r b q : ℝ)^3
-  let B : ℝ := (r : ℝ) * b
-  have hcutlb := (cutoff_bounds hr hb).1
-  have hrpos : 0 < (r : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by decide : 0 < 2) hr)
-  have hbpos : 0 < (b : ℝ) := by exact_mod_cast (by omega : 0 < b)
-  have hbase : 0 < (r : ℝ) * b := mul_pos hrpos hbpos
-  have hqR : (0 : ℝ) < q := by exact_mod_cast hq
-  have hτ : 0 < (cutoff r b : ℝ) :=
-    lt_of_lt_of_le (by positivity : (0 : ℝ) < ((r : ℝ) * b)^1259 / 3) hcutlb
-  have hY : 0 < Y := by
-    dsimp [Y, liftBoxSize, liftMultiplicity, giraudinMainModulus]
-    positivity
-  have hB : 0 < B := by dsimp [B]; exact mul_pos hrpos hbpos
-  have hpair := pair_collision_scale_square_le (q := q) hr hb
-  have hcross :
-      (realSampleSize γ r b q * X)^2 * B^2 ≤ 3 * (r : ℝ)^9 * R^2 * Y^2 := by
-    have hpair' : X^2 * B^2 ≤ 3 * (r : ℝ)^9 * Y * (cutoff r b : ℝ) := by
-      dsimp [X, B, Y]
-      convert hpair using 1; ring_nf
-    have hfactor : 0 ≤ R^2 * Y / (cutoff r b : ℝ) := by positivity
-    have hmul := mul_le_mul_of_nonneg_left hpair' hfactor
+/-- Abstract form of the ray-partner pair-loss estimate. With `N = r^3 H Q`,
+`S^2 = R^2 N^3/τ`, one has `(S H^2/(Q^2 (r^3)^2))^2 = R^2 H^7/(τ Q r^3)`,
+and `H^6 ≤ Q`, `H ≤ 3 r τ` bound this by `3 R^2/r^2`. -/
+theorem ray_pair_core {S R r H Q τ : ℝ} (hr : 0 < r) (hQ : 0 < Q)
+    (hτ : 0 < τ) (hS : S^2 = R^2 * (r^3 * H * Q)^3 / τ) (hq : H^6 ≤ Q)
+    (hcut : H ≤ 3 * r * τ) :
+    (S * (H^2 / (Q^2 * (r^3)^2)))^2 ≤ 3 * R^2 / r^2 := by
+  have h1 : (S * (H^2 / (Q^2 * (r^3)^2)))^2 = R^2 * H^7 / (τ * Q * r^3) := by
+    rw [mul_pow, hS]
+    field_simp
+  rw [h1, div_le_div_iff₀ (by positivity) (by positivity)]
+  have hH7 : H^7 ≤ 3 * r * τ * Q := by
     calc
-      (realSampleSize γ r b q * X)^2 * B^2 =
-          (realSampleSize γ r b q)^2 * (X^2 * B^2) := by ring
-      _ = (R^2 * Y / (cutoff r b : ℝ)) * (X^2 * B^2) := by
-        rw [realSampleSize_sq hr hb]
-      _ ≤ (R^2 * Y / (cutoff r b : ℝ)) *
-          (3 * (r : ℝ)^9 * Y * (cutoff r b : ℝ)) := hmul
-      _ = 3 * (r : ℝ)^9 * R^2 * Y^2 := by field_simp
-  rw [div_pow]
-  rw [div_le_div_iff₀ (sq_pos_of_pos hY) (sq_pos_of_pos hB)]
-  exact hcross
+      H^7 = H * H^6 := by ring
+      _ ≤ (3 * r * τ) * Q := mul_le_mul hcut hq (by positivity) (by positivity)
+  calc
+    R^2 * H^7 * r^2 = (R^2 * r^2) * H^7 := by ring
+    _ ≤ (R^2 * r^2) * (3 * r * τ * Q) :=
+      mul_le_mul_of_nonneg_left hH7 (by positivity)
+    _ = 3 * R^2 * (τ * Q * r^3) := by ring
+
+/-- The ray-partner pair probability `h^2/(q^2 L^2)`, multiplied by the real
+sample size, is at most `√3 r^γ / r`; only `h^6 < q` and the cutoff bound
+`h/τ ≤ 3r` are used. -/
+theorem sample_pair_loss_square_le {r b q : ℕ} (hr : 2 ≤ r) (hb : 1 ≤ b)
+    (hq : 0 < q) (hparam : giraudinMainModulus r b ^ 6 < q) :
+    (realSampleSize γ r b q *
+      ((giraudinMainModulus r b : ℝ)^2 /
+        ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2)))^2 ≤
+      3 * ((r : ℝ)^γ)^2 / (r : ℝ)^2 := by
+  have hrpos : 0 < (r : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by decide : 0 < 2) hr)
+  have hτ : 0 < (cutoff r b : ℝ) :=
+    lt_of_lt_of_le (by positivity) (cutoff_bounds hr hb).1
+  have hqR : (0 : ℝ) < q := by exact_mod_cast hq
+  have hS : realSampleSize γ r b q ^ 2 = ((r : ℝ)^γ)^2 *
+      ((r : ℝ)^3 * (giraudinMainModulus r b : ℝ) * (q : ℝ))^3 / (cutoff r b : ℝ) := by
+    rw [realSampleSize_sq hr hb, scale_identity]
+  have hq6 : (giraudinMainModulus r b : ℝ)^6 ≤ (q : ℝ) := by
+    exact_mod_cast hparam.le
+  have hcut : (giraudinMainModulus r b : ℝ) ≤ 3 * (r : ℝ) * (cutoff r b : ℝ) := by
+    have h3 := modulus_div_cutoff_le_three_mul_r hr hb
+    rwa [div_le_iff₀ hτ] at h3
+  rw [liftMultiplicity_cast]
+  exact ray_pair_core hrpos hqR hτ hS hq6 hcut
+
+/-- Abstract square-root step for the per-point pair estimate. -/
+theorem pair_point_core {m S X R r : ℝ} (hm : m ≤ S) (hS : 0 ≤ S) (hX : 0 ≤ X)
+    (hR : 0 ≤ R) (hr : 0 < r)
+    (h : (S * X)^2 ≤ 3 * R^2 / r^2) :
+    m * X ≤ Real.sqrt 3 * R / r := by
+  have hT : (Real.sqrt 3 * R / r)^2 = 3 * R^2 / r^2 := by
+    rw [div_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+  have hT0 : 0 ≤ Real.sqrt 3 * R / r := by positivity
+  have hSX0 : 0 ≤ S * X := mul_nonneg hS hX
+  have hSX : S * X ≤ Real.sqrt 3 * R / r := by
+    rw [← hT] at h
+    nlinarith
+  calc
+    m * X ≤ S * X := mul_le_mul_of_nonneg_right hm hX
+    _ ≤ _ := hSX
 
 /-- The pair-deletion contribution per retained point is at most a constant
-multiple of `r^γ/(r b)`, provided the retained size is no larger than the real
-sample scale. This turns the squared pair-collision scale estimate into the
-first term of the asymptotic alteration budget. -/
+multiple of `r^γ / r`, provided the retained size is no larger than the
+real sample scale. -/
 theorem pair_loss_per_point_bound {r b q : ℕ} {m : ℝ}
     (hr : 2 ≤ r) (hb : 1 ≤ b) (hq : 0 < q)
+    (hparam : giraudinMainModulus r b ^ 6 < q)
     (hm : m ≤ realSampleSize γ r b q) :
-    16 * m * (((giraudinMainModulus r b : ℝ) * q)^6 /
-      (liftBoxSize r b q : ℝ)^3) ≤
-      16 * Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / ((r : ℝ) * b) := by
-  let S := realSampleSize γ r b q
-  let X := ((giraudinMainModulus r b : ℝ) * q)^6 /
-    (liftBoxSize r b q : ℝ)^3
-  let R := (r : ℝ)^γ
-  let B := (r : ℝ) * b
-  have hpair := sample_pair_loss_square_le (γ := γ) hr hb hq
-  have hX : 0 ≤ X := by dsimp [X]; positivity
-  have hS : 0 ≤ S := by
-    dsimp [S, realSampleSize]
+    64000 * m * ((giraudinMainModulus r b : ℝ)^2 /
+      ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2)) ≤
+      64000 * Real.sqrt 3 * (r : ℝ)^γ / (r : ℝ) := by
+  have hsq := sample_pair_loss_square_le (γ := γ) hr hb hq hparam
+  have hS : 0 ≤ realSampleSize γ r b q := by
+    unfold realSampleSize
     have hτ : 0 < (cutoff r b : ℝ) :=
-      lt_of_lt_of_le (by positivity) (cutoff_bounds hr (by omega)).1
+      lt_of_lt_of_le (by positivity) (cutoff_bounds hr hb).1
     positivity
-  have hR : 0 < R := by dsimp [R]; positivity
-  have hB : 0 < B := by
-    dsimp [B]
-    exact mul_pos (by positivity : (0 : ℝ) < (r : ℝ)) (by exact_mod_cast (by omega : 0 < b))
-  have hsqrt : 0 ≤ Real.sqrt 3 := Real.sqrt_nonneg _
-  have hroot : (Real.sqrt 3 * R * (r : ℝ)^(9/2 : ℝ) / B)^2 = 3 * (r : ℝ)^9 * R^2 / B^2 := by
-    have hrpos : (0 : ℝ) < (r : ℝ) := by exact_mod_cast (by omega : 0 < r)
-    have hpow : ((r : ℝ)^(9/2 : ℝ))^2 = (r : ℝ)^9 := by
-      rw [← Real.rpow_natCast, ← Real.rpow_mul hrpos.le]
-      norm_num
-    field_simp
-    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), hpow]
-  have hupper : S * X ≤ Real.sqrt 3 * R * (r : ℝ)^(9/2 : ℝ) / B := by
-    have hpair' : (S * X)^2 ≤ (Real.sqrt 3 * R * (r : ℝ)^(9/2 : ℝ) / B)^2 := by
-      have hpair'' : (S * X)^2 ≤ 3 * (r : ℝ)^9 * R^2 / B^2 := by
-        simpa [S, X, R, B, mul_div_assoc] using hpair
-      calc
-        (S * X)^2 ≤ 3 * (r : ℝ)^9 * R^2 / B^2 := hpair''
-        _ = (Real.sqrt 3 * R * (r : ℝ)^(9/2 : ℝ) / B)^2 := hroot.symm
-    have hleft : 0 ≤ S * X := mul_nonneg hS hX
-    have hright : 0 ≤ Real.sqrt 3 * R * (r : ℝ)^(9/2 : ℝ) / B := by positivity
-    nlinarith
-  have hmul : m * X ≤ S * X := mul_le_mul_of_nonneg_right hm hX
-  dsimp [S, X, R, B] at hupper hmul ⊢
+  have hrpos : 0 < (r : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by decide : 0 < 2) hr)
+  have hX : 0 ≤ (giraudinMainModulus r b : ℝ)^2 /
+      ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2) := by positivity
+  have hcore := pair_point_core hm hS hX (Real.rpow_nonneg hrpos.le γ) hrpos hsq
   calc
-    16 * m * (((giraudinMainModulus r b : ℝ) * q)^6 /
-        (liftBoxSize r b q : ℝ)^3) = 16 * (m * X) := by ring
-    _ ≤ 16 * (S * X) := mul_le_mul_of_nonneg_left hmul (by norm_num)
-    _ ≤ 16 * (Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / ((r : ℝ) * b)) := by
-      exact mul_le_mul_of_nonneg_left hupper (by norm_num)
-    _ = 16 * Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / ((r : ℝ) * b) := by ring
+    64000 * m * ((giraudinMainModulus r b : ℝ)^2 /
+        ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2)) =
+        64000 * (m * ((giraudinMainModulus r b : ℝ)^2 /
+          ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2))) := by ring
+    _ ≤ 64000 * (Real.sqrt 3 * (r : ℝ)^γ / (r : ℝ)) :=
+      mul_le_mul_of_nonneg_left hcore (by norm_num)
+    _ = _ := by ring
 
 /-- The number of pairs among `2m` sampled indices, normalized by `m`,
 is at most `2m`. -/
@@ -523,24 +489,25 @@ theorem choose_two_mul_three_div_le (m : ℕ) (hm : 0 < m) :
 /-- The actual pair-collision contribution from the `choose(2m,2)` sampled
 pairs, divided by the retained size, is controlled by the scale estimate. -/
 theorem pair_deletion_budget_per_point_bound {r b q m : ℕ}
-    (hr : 2 ≤ r) (hb : 1 ≤ b) (hq : 0 < q) (hm : 0 < m)
+    (hr : 2 ≤ r) (hb : 1 ≤ b) (hq : 0 < q)
+    (hparam : giraudinMainModulus r b ^ 6 < q) (hm : 0 < m)
     (hsize : (m : ℝ) ≤ realSampleSize γ r b q) :
     (Nat.choose (2 * m) 2 : ℝ) / m *
-        (8 * ((giraudinMainModulus r b : ℝ) * q)^6 /
-          (liftBoxSize r b q : ℝ)^3) ≤
-      16 * Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / ((r : ℝ) * b) := by
+        (32000 * (giraudinMainModulus r b : ℝ)^2 /
+          ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2)) ≤
+      64000 * Real.sqrt 3 * (r : ℝ)^γ / (r : ℝ) := by
   have hc := choose_two_mul_two_div_le m hm
-  have hX : 0 ≤ 8 * ((giraudinMainModulus r b : ℝ) * q)^6 /
-      (liftBoxSize r b q : ℝ)^3 := by positivity
+  have hX : 0 ≤ 32000 * (giraudinMainModulus r b : ℝ)^2 /
+      ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2) := by positivity
   calc
     _ ≤ (2 * (m : ℝ)) *
-        (8 * ((giraudinMainModulus r b : ℝ) * q)^6 /
-          (liftBoxSize r b q : ℝ)^3) :=
+        (32000 * (giraudinMainModulus r b : ℝ)^2 /
+          ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2)) :=
       mul_le_mul_of_nonneg_right hc hX
-    _ = 16 * (m : ℝ) *
-        (((giraudinMainModulus r b : ℝ) * q)^6 /
-          (liftBoxSize r b q : ℝ)^3) := by ring
-    _ ≤ _ := pair_loss_per_point_bound hr hb hq hsize
+    _ = 64000 * (m : ℝ) *
+        ((giraudinMainModulus r b : ℝ)^2 /
+          ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2)) := by ring
+    _ ≤ _ := pair_loss_per_point_bound hr hb hq hparam hsize
 
 /-- Normalize the triple-deletion term by the number of retained points. The
 sample-scale square and the rounded-cutoff estimate cancel the lift volume,
@@ -634,13 +601,14 @@ theorem giraudin_triple_deletion_scale {r b q m : ℕ}
 /-- Apply the pair budget estimate to the actual floor sample count. -/
 theorem giraudin_floor_pair_deletion_scale {r b q : ℕ}
     (hr : 5 ≤ r) (hb : 1 ≤ b) (hq : 0 < q)
+    (hparam : giraudinMainModulus r b ^ 6 < q)
     (hlarge : 1 ≤ realSampleSize γ r b q) :
     (Nat.choose (2 * sampleCount γ r b q) 2 : ℝ) / sampleCount γ r b q *
-        (8 * ((giraudinMainModulus r b : ℝ) * q)^6 /
-          (liftBoxSize r b q : ℝ)^3) ≤
-      16 * Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / ((r : ℝ) * b) := by
+        (32000 * (giraudinMainModulus r b : ℝ)^2 /
+          ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2)) ≤
+      64000 * Real.sqrt 3 * (r : ℝ)^γ / (r : ℝ) := by
   have hr2 : 2 ≤ r := by omega
-  exact pair_deletion_budget_per_point_bound hr2 hb hq
+  exact pair_deletion_budget_per_point_bound hr2 hb hq hparam
     (sampleCount_pos hlarge) (sampleCount_floor_bounds hr2 hb).1
 
 /-- Apply the triple budget estimate to the actual floor sample count. -/
@@ -661,26 +629,28 @@ theorem giraudin_floor_triple_deletion_scale {r b q : ℕ}
     (sampleCount_floor_bounds hr2 hb).1 hC
 
 /-- The actual floored sample count obeys the complete pair-plus-triple
-alteration estimate. This is the single estimate whose right-hand side must
-later be shown strictly below the available deletion budget. -/
+alteration estimate, with the ray-partner pair probability
+`32000 h^2 / (q^2 L^2)`. This is the single estimate whose right-hand side
+must later be shown strictly below the available deletion budget. -/
 theorem giraudin_floor_total_deletion_scale {r b q : ℕ}
-    (hr : 5 ≤ r) (hb : 1 ≤ b) (hq : 0 < q) (hγ : 0 ≤ γ)
+    (hr : 5 ≤ r) (hb : 1 ≤ b) (hq : 0 < q)
+    (hparam : giraudinMainModulus r b ^ 6 < q) (hγ : 0 ≤ γ)
     (hC : 0 ≤ 33 * (slabCountConstant / (21 / 64 : ℝ)^2)) :
     (Nat.choose (2 * sampleCount γ r b q) 2 : ℝ) / sampleCount γ r b q *
-        (8 * ((giraudinMainModulus r b : ℝ) * q)^6 /
-          (liftBoxSize r b q : ℝ)^3) +
+        (32000 * (giraudinMainModulus r b : ℝ)^2 /
+          ((q : ℝ)^2 * (liftMultiplicity r b q : ℝ)^2)) +
       (Nat.choose (2 * sampleCount γ r b q) 3 : ℝ) / sampleCount γ r b q *
         ((33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
           (Real.log (2 * (liftBoxSize r b q : ℝ)))^2 *
           (giraudinMainModulus r b : ℝ) /
           ((liftBoxSize r b q : ℝ)^3 * (r : ℝ)^3)) ≤
-      16 * Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / ((r : ℝ) * b) +
+      64000 * Real.sqrt 3 * (r : ℝ)^γ / (r : ℝ) +
       4 * (33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
         (Real.log (2 * (liftBoxSize r b q : ℝ)))^2 *
         ((r : ℝ)^(2 * γ) / (r : ℝ)^2) := by
   have hlarge : 1 ≤ realSampleSize γ r b q := realSampleSize_ge_one
     (by omega) hb (by omega) hγ
-  have hp := giraudin_floor_pair_deletion_scale hr hb hq hlarge
+  have hp := giraudin_floor_pair_deletion_scale hr hb hq hparam hlarge
   have ht := giraudin_floor_triple_deletion_scale hr hb hq hlarge hC
   linarith
 
@@ -691,10 +661,9 @@ theorem box_polynomial_bound {r b q : ℕ} (hr : 2 ≤ r) (hb : 1 ≤ b)
     (liftBoxSize r b q : ℝ) ≤ (r : ℝ)^3200000 := by
   let B := (r : ℝ) * b
   let h := (giraudinMainModulus r b : ℝ)
-  let N := (liftBoxSize r b q : ℝ)
   have hr' : (2 : ℝ) ≤ r := by exact_mod_cast hr
-  have hb' : (1 : ℝ) ≤ b := by exact_mod_cast hb
-  have hB : 1 ≤ B := by dsimp [B]; nlinarith [mul_nonneg (sub_nonneg.mpr hb') (show 0 ≤ (r : ℝ) from by positivity)]
+  have hB0 : 0 ≤ B := by dsimp [B]; positivity
+  have hh0 : 0 ≤ h := by dsimp [h]; positivity
   have hc : (2 * baseConstant) ≤ (r : ℝ)^70 := by
     exact (show 2 * baseConstant ≤ (2 : ℝ)^70 by norm_num [baseConstant]).trans (by gcongr)
   have hB' : B ≤ (r : ℝ)^76 := calc
@@ -709,47 +678,23 @@ theorem box_polynomial_bound {r b q : ℕ} (hr : 2 ≤ r) (hb : 1 ≤ b)
   have hq' : (q : ℝ) ≤ 2 * h^6 := by
     have hhq : (q : ℝ) ≤ ((2 * giraudinMainModulus r b ^ 6 : ℕ) : ℝ) := Nat.cast_le.mpr hqi
     simpa only [h, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using hhq
-  have hNN : N ≤ (h * (q : ℝ))^4 := calc
-    N = N * 1 := by ring
-    _ ≤ N * B^419 * (r : ℝ)^3 := by
-      have h1 : (1 : ℝ) ≤ B^419 * (r : ℝ)^3 :=
-        one_le_mul_of_one_le_of_one_le (one_le_pow₀ hB) (one_le_pow₀ (by linarith [hr'] : (1:ℝ) ≤ (r : ℝ)))
-      have hNnn : (0:ℝ) ≤ N := by positivity
-      nlinarith [hNnn, h1]
-    _ = _ := scale_identity r b q
+  have hNid : (liftBoxSize r b q : ℝ) = (r : ℝ)^3 * h * (q : ℝ) := scale_identity r b q
   calc
-    _ ≤ (h * (q : ℝ))^4 := hNN
-    _ ≤ (h * (2 * h^6))^4 := by gcongr
-    _ = 16 * h^28 := by ring
-    _ ≤ (r : ℝ)^4 * ((r : ℝ)^95685)^28 := by
-      gcongr
-      exact (show (2 : ℝ)^4 = 16 by norm_num) ▸ (pow_le_pow_left₀ (by norm_num) hr' 4)
-    _ = (r : ℝ)^2679184 := by ring
+    (liftBoxSize r b q : ℝ) = (r : ℝ)^3 * h * (q : ℝ) := hNid
+    _ ≤ (r : ℝ)^3 * h * (2 * h^6) := by gcongr
+    _ = 2 * (r : ℝ)^3 * h^7 := by ring
+    _ ≤ (r : ℝ) * (r : ℝ)^3 * ((r : ℝ)^95685)^7 := by gcongr
+    _ = (r : ℝ)^669799 := by ring
     _ ≤ _ := pow_le_pow_right₀ (by linarith) (by decide)
 
-/-- The pair-deletion contribution has a uniform polynomial-decay majorant
-throughout the chosen Bertrand interval for `b`. -/
-theorem pair_budget_polynomial_bound {r b : ℕ}
-    (hr : 5 ≤ r) (hlo : giraudinPrimeSearchBound r < b)
-    (hhi : b ≤ 2 * giraudinPrimeSearchBound r) :
-    16 * Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / ((r : ℝ) * b) ≤
-      16 * Real.sqrt 3 * (r : ℝ)^(γ - 3/2) := by
-  have hbounds := base_bounds hlo hhi
+/-- The pair-deletion contribution is the polynomial-decay term `r^(γ-1)`. -/
+theorem pair_budget_polynomial_bound {r : ℕ} (hr : 2 ≤ r) :
+    64000 * Real.sqrt 3 * (r : ℝ)^γ / (r : ℝ) ≤
+      64000 * Real.sqrt 3 * (r : ℝ)^(γ - 1) := by
   have hrpos : (0 : ℝ) < r := by exact_mod_cast (by omega : 0 < r)
-  have hden : (r : ℝ)^6 ≤ (r : ℝ) * b := hbounds.1
-  have hdenpos : 0 < (r : ℝ)^6 := pow_pos hrpos _
-  have hnum : 0 ≤ 16 * Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) := by positivity
-  calc
-    16 * Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / ((r : ℝ) * b) ≤
-      16 * Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / (r : ℝ)^6 :=
-        div_le_div_of_nonneg_left hnum hdenpos hden
-    _ = 16 * Real.sqrt 3 * ((r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / (r : ℝ)^(6 : ℝ)) := by
-      rw [show ((r : ℝ)^(6 : ℝ)) = (r : ℝ)^6 by norm_num [Real.rpow_natCast]]
-      ring
-    _ = 16 * Real.sqrt 3 * (r : ℝ)^(γ - 3/2) := by
-      rw [← Real.rpow_add hrpos, ← Real.rpow_sub hrpos]
-      congr 2
-      ring
+  rw [Real.rpow_sub hrpos, Real.rpow_one]
+  apply le_of_eq
+  ring
 
 /-- The logarithmic factor in the triple-loss estimate is bounded by the
 polynomial majorant, once the auxiliary prime is in its Bertrand interval. -/
@@ -811,20 +756,20 @@ strictly below one; this supplies a parameter-free threshold for the later
 prime-family construction. -/
 theorem eventually_giraudin_budget_majorant_lt_one (hγ : γ < 1) :
     ∃ R : ℝ, ∀ x : ℝ, R ≤ x →
-      16 * Real.sqrt 3 * x^(γ - 3/2) +
+      64000 * Real.sqrt 3 * x^(γ - 1) +
         4 * (33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
           Real.log (2 * x^3200000)^2 * x^(2 * γ - 2) < 1 := by
-  have hε : 0 < 3/2 - γ := by linarith
+  have hε : 0 < 1 - γ := by linarith
   have hK : 0 < (3200000 : ℝ) := by norm_num
-  have hpair0 : Tendsto (fun x : ℝ => x^(-(3/2 - γ))) atTop (𝓝 0) :=
+  have hpair0 : Tendsto (fun x : ℝ => x^(-(1 - γ))) atTop (𝓝 0) :=
     tendsto_rpow_neg_atTop hε
-  have hexp : γ - 3/2 = -(3/2 - γ) := by ring
-  have hpair' : Tendsto (fun x : ℝ => x^(γ - 3/2)) atTop (𝓝 0) := by
+  have hexp : γ - 1 = -(1 - γ) := by ring
+  have hpair' : Tendsto (fun x : ℝ => x^(γ - 1)) atTop (𝓝 0) := by
     convert hpair0 using 1
     funext x
     rw [hexp]
-  have hconstPair : Tendsto (fun _ : ℝ => 16 * Real.sqrt 3) atTop
-      (𝓝 (16 * Real.sqrt 3)) := tendsto_const_nhds
+  have hconstPair : Tendsto (fun _ : ℝ => 64000 * Real.sqrt 3) atTop
+      (𝓝 (64000 * Real.sqrt 3)) := tendsto_const_nhds
   have hpair := hconstPair.mul hpair'
   have htriple0 := log_poly_sq_times_gamma_loss_tendsto_zero hK hγ
   have hconst : Tendsto (fun _ : ℝ =>
@@ -833,12 +778,12 @@ theorem eventually_giraudin_budget_majorant_lt_one (hγ : γ < 1) :
   have htriple := hconst.mul htriple0
   have hsum := hpair.add htriple
   have hsum' : Tendsto (fun x : ℝ =>
-      16 * Real.sqrt 3 * x^(γ - 3/2) +
+      64000 * Real.sqrt 3 * x^(γ - 1) +
         4 * (33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
           Real.log (2 * x^3200000)^2 * x^(2 * γ - 2)) atTop (𝓝 0) := by
     simpa [mul_assoc] using hsum
   have hevent : ∀ᶠ x : ℝ in atTop,
-      16 * Real.sqrt 3 * x^(γ - 3/2) +
+      64000 * Real.sqrt 3 * x^(γ - 1) +
         4 * (33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
           Real.log (2 * x^3200000)^2 * x^(2 * γ - 2) < 1 :=
     hsum'.eventually (eventually_lt_nhds (by norm_num : (0 : ℝ) < 1))
@@ -853,7 +798,7 @@ theorem exists_uniform_giraudin_budget_threshold (hγ : γ < 1)
     ∃ R : ℕ, 5 ≤ R ∧ ∀ r b q : ℕ, R ≤ r →
       giraudinPrimeSearchBound r < b → b ≤ 2 * giraudinPrimeSearchBound r →
       0 < q → q ≤ 2 * giraudinMainModulus r b ^ 6 →
-      16 * Real.sqrt 3 * (r : ℝ)^γ * (r : ℝ)^(9/2 : ℝ) / ((r : ℝ) * b) +
+      64000 * Real.sqrt 3 * (r : ℝ)^γ / (r : ℝ) +
         4 * (33 * (slabCountConstant / (21 / 64 : ℝ)^2)) *
           (Real.log (2 * (liftBoxSize r b q : ℝ)))^2 *
           ((r : ℝ)^(2 * γ) / (r : ℝ)^2) < 1 := by
@@ -868,11 +813,10 @@ theorem exists_uniform_giraudin_budget_threshold (hγ : γ < 1)
       _ ≤ r := by exact_mod_cast hR
   have hmajor := hR₀ (r : ℝ) hreal
   have hr5 : 5 ≤ r := by omega
-  have hpair := pair_budget_polynomial_bound (γ := γ) hr5 hlo hhi
+  have hpair := pair_budget_polynomial_bound (γ := γ) (r := r) (le_trans (by norm_num) hr5)
   have htriple := triple_budget_polynomial_bound (γ := γ) (by omega) (by omega)
     hlo hhi hqi hq hC
   exact (add_le_add hpair htriple).trans_lt (by simpa using hmajor)
-
 
 end
 end Heilbronn.Giraudin
@@ -903,8 +847,8 @@ end Heilbronn.Giraudin
 #print axioms Heilbronn.Giraudin.giraudin_triple_deletion_scale
 #print axioms Heilbronn.Giraudin.lift_log_sq_le_polynomial_log
 #print axioms Heilbronn.Giraudin.modulus_div_cutoff_le_three_mul_r
-#print axioms Heilbronn.Giraudin.scale_identity_cube
-#print axioms Heilbronn.Giraudin.pair_collision_scale_square_le
+#print axioms Heilbronn.Giraudin.scale_identity
+#print axioms Heilbronn.Giraudin.ray_pair_core
 #print axioms Heilbronn.Giraudin.pair_budget_polynomial_bound
 #print axioms Heilbronn.Giraudin.triple_budget_polynomial_bound
 #print axioms Heilbronn.Giraudin.eventually_giraudin_budget_majorant_lt_one

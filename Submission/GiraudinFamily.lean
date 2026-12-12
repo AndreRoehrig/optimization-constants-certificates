@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Max Petersen (@mvp593). Apache-2.0; see LICENSE and NOTICE. -/
+/- Modified 2026: exponents retuned for the ray-partner pair-collision bound; see NOTICE. -/
 import Submission.GiraudinConfiguration
 import Submission.GiraudinCardinality
 import Submission.Interpolation
@@ -12,15 +13,15 @@ open Heilbronn.Interpolation OAI.Problem355 BigOSpeedrun.HeilbronnTriangle
 
 /-- Any nonnegative rational saving strictly below the limiting exponent
 is attained by Giraudin's construction. -/
-theorem giraudin_bound_of_lt (η : ℚ) (hη : 0 ≤ η) (hηlim : η < 4 / 619517) :
+theorem giraudin_bound_of_lt (η : ℚ) (hη : 0 ≤ η) (hηlim : η < 2 / 75556) :
     Bound η := by
   have hηR : 0 ≤ (η : ℝ) := by exact_mod_cast hη
-  have hlim : (η : ℝ) < 4 / 619517 := by
+  have hlim : (η : ℝ) < 2 / 75556 := by
     have hh := (Rat.cast_lt (K := ℝ)).mpr hηlim
     simpa using hh
-  have hmul : (η : ℝ) * 619517 < 4 := (lt_div_iff₀ (by norm_num)).mp hlim
-  let γ : ℝ := 619515 * (η : ℝ) / (4 - 2 * (η : ℝ))
-  have hden : 0 < 4 - 2 * (η : ℝ) := by linarith
+  have hmul : (η : ℝ) * 75556 < 2 := (lt_div_iff₀ (by norm_num)).mp hlim
+  let γ : ℝ := 75555 * (η : ℝ) / (2 - (η : ℝ))
+  have hden : 0 < 2 - (η : ℝ) := by linarith
   have hγ : 0 ≤ γ := by dsimp [γ]; positivity
   have hγ₁ : γ < 1 := by
     dsimp [γ]
@@ -28,11 +29,11 @@ theorem giraudin_bound_of_lt (η : ℚ) (hη : 0 ≤ η) (hηlim : η < 4 / 6195
     linarith
   have hprod : giraudinAlpha γ * (η : ℝ) = 2 * γ := by
     rw [giraudinAlpha_eq]
-    have hne : (4 : ℝ) - 2 * (η : ℝ) ≠ 0 := ne_of_gt hden
-    have hγdef : γ = 619515 * (η : ℝ) / (4 - 2 * (η : ℝ)) := rfl
+    have hne : (2 : ℝ) - (η : ℝ) ≠ 0 := ne_of_gt hden
+    have hγdef : γ = 75555 * (η : ℝ) / (2 - (η : ℝ)) := rfl
     rw [hγdef]
-    have hgoal : ((619515 : ℝ) / 2 + 619515 * (η : ℝ) / (4 - 2 * (η : ℝ))) * (η : ℝ) =
-        2 * (619515 * (η : ℝ) / (4 - 2 * (η : ℝ))) := by
+    have hgoal : (75555 * (η : ℝ) / (2 - (η : ℝ)) + 75555) * (η : ℝ) =
+        2 * (75555 * (η : ℝ) / (2 - (η : ℝ))) := by
       field_simp
       ring
     linarith [hgoal]
@@ -43,13 +44,13 @@ theorem giraudin_bound_of_lt (η : ℚ) (hη : 0 ≤ η) (hηlim : η < 4 / 6195
   let R := max 5 Rc
   have hpc : (0 : ℝ) < giraudinPrimeConstant := by
     norm_num [giraudinPrimeConstant]
-  have ha : 0 < (giraudinPrimeConstant : ℝ)^51620 / 2 := by positivity
-  have hb : 0 < Real.sqrt (3 * 2^12 * (2 * (giraudinPrimeConstant : ℝ))^103240) := by
+  have ha : 0 < (giraudinPrimeConstant : ℝ)^12590 / 2 := by positivity
+  have hb : 0 < Real.sqrt (24 * (2 * (giraudinPrimeConstant : ℝ))^25180) := by
     apply Real.sqrt_pos.2
     positivity
   apply bound_of_giraudin_prime_configurations R
-    ((giraudinPrimeConstant : ℝ)^51620 / 2)
-    (Real.sqrt (3 * 2^12 * (2 * (giraudinPrimeConstant : ℝ))^103240)) ha hb hγ η hηR hprod
+    ((giraudinPrimeConstant : ℝ)^12590 / 2)
+    (Real.sqrt (24 * (2 * (giraudinPrimeConstant : ℝ))^25180)) ha hb hγ η hηR hprod
   intro r hr hprime
   have hrc : Rc ≤ r := le_trans (Nat.le_max_right 5 Rc) hr
   obtain ⟨b, q, hbprime, hqprime, hbl, hbu, hqlo, hqhi,
@@ -63,7 +64,7 @@ theorem giraudin_bound_of_lt (η : ℚ) (hη : 0 ≤ η) (hηlim : η < 4 / 6195
   · simpa [hcard] using hsize.2
   · simpa [hcard] using harea
 
-theorem giraudin_bound : Bound ((4 : ℚ) / 619519) :=
+theorem giraudin_bound : Bound ((1 : ℚ) / 37779) :=
   giraudin_bound_of_lt _ (by norm_num) (by norm_num)
 
 #print axioms giraudin_bound_of_lt

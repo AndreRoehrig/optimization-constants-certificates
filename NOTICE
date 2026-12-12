@@ -24,3 +24,19 @@ Blinov-NOTICE.
 
 The mathematical construction and exponent are due to David Niedbala
 Giraudin, https://hexagonmath.org/pdf/2611.00095v1.
+
+----------------------------------------------------------------------
+Addition (December 2026): ray-partner pair-collision counting.
+
+The pair-collision estimate in GiraudinPairCount/GiraudinSampleLaw/
+GiraudinScales was sharpened following the improvement introduced by
+pompompur-in (github.com/pompompur-in/heilbronn-lean, commit
+e07d0c84a2182dc6a0146a272970716b7da43f21, verifier issue #350):
+(1) the slab-cap factor 1/s is kept in the conditional point mass
+(each lift has mass 1/(s L^3)), and (2) ray partners are counted by
+residue classes (new file Submission/GiraudinRayPartners.lean):
+for a fixed sample point, at most 2L other lifts lie on its ray
+with a given latent label, giving pair probability at most
+32000 h^2/(q^2 L^2) with L = r^3. This counting idea is theirs;
+the surrounding formalization and all other parts are as credited
+above. The limiting saving becomes 2/75556 = 1/37778.

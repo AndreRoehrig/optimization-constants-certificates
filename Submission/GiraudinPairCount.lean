@@ -478,6 +478,104 @@ theorem collisionMass_le {X : Type*} [Fintype X]
       push_cast
       field_simp
 
+/-- Generalized collision bound: any sup-mass `c` gives at most `8 N^3 c^2`. -/
+theorem collisionMass_le_of_mass_le {X : Type*} [Fintype X]
+    (col : X → Column) (hcol : Function.Injective col)
+    (N : ℕ) (hNpos : 0 < N)
+    (hbox : ∀ x, InBox N (col x)) (p q : X → ℝ) (c : ℝ) (hc : 0 ≤ c)
+    (hq0 : ∀ x, 0 ≤ q x)
+    (hp : ∀ x, p x ≤ c)
+    (hq : ∀ x, q x ≤ c) :
+    collisionMass col p q ≤ 8 * (N : ℝ) ^ 3 * c ^ 2 := by
+  classical
+  let U := Finset.univ.image col
+  let S : Finset (X × X) := Finset.univ.filter
+    (fun z => project (col z.1) = project (col z.2))
+  let T := (U ×ˢ U).filter (fun z => project z.1 = project z.2)
+  let f : X × X → Column × Column := fun z => (col z.1, col z.2)
+  have hf : Set.MapsTo f ↑S ↑T := by
+    intro z hz
+    exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr
+      ⟨Finset.mem_image.mpr ⟨z.1, Finset.mem_univ _, rfl⟩,
+       Finset.mem_image.mpr ⟨z.2, Finset.mem_univ _, rfl⟩⟩,
+      (Finset.mem_filter.mp hz).2⟩
+  have hi : Set.InjOn f ↑S := by
+    intro a ha b hb hab
+    exact Prod.ext (hcol (congrArg Prod.fst hab)) (hcol (congrArg Prod.snd hab))
+  have hU : ∀ u ∈ U, InBox N u := by
+    intro u hu
+    obtain ⟨x, _, rfl⟩ := Finset.mem_image.mp hu
+    exact hbox x
+  have hcount : (S.card : ℝ) ≤ 8 * (N : ℝ) ^ 3 := by
+    exact_mod_cast (Finset.card_le_card_of_injOn f hf hi).trans
+      (card_equal_projection_pairs_le N hNpos U U hU hU)
+  have hsum : collisionMass col p q = ∑ z ∈ S, p z.1 * q z.2 := by
+    simp only [collisionMass, S, Finset.sum_filter, Fintype.sum_prod_type]
+  rw [hsum]
+  calc
+    (∑ z ∈ S, p z.1 * q z.2) ≤ ∑ _z ∈ S, c * c := by
+      apply Finset.sum_le_sum
+      intro z hz
+      exact mul_le_mul (hp z.1) (hq z.2) (hq0 z.2) hc
+    _ = (S.card : ℝ) * (c * c) := by simp
+    _ ≤ (8 * (N : ℝ) ^ 3) * (c * c) :=
+      mul_le_mul_of_nonneg_right hcount (mul_nonneg hc hc)
+    _ = 8 * (N : ℝ) ^ 3 * c ^ 2 := by ring
+
+/-- The conditional column law is exactly `1 / (s L^3)` on its support. -/
+theorem conditionalColumnMass_le_size {X A B : Type*}
+    (f : X → A) (g : X → B) (a : A) (V : Finset B)
+    (s L : ℕ) (x : X) :
+    LiftingProbability.conditionalColumnMass f g a V s L x ≤
+      1 / ((s : ℝ) * (L : ℝ) ^ 3) := by
+  classical
+  unfold LiftingProbability.conditionalColumnMass
+  split_ifs
+  · exact le_refl _
+  · positivity
+
+/-- Convert the sharpened pair mass `8 N^3 (1/(s L^3))^2` into the explicit
+`512000000 h^10 q^2 / N^3` form using the slab-size lower bound. -/
+theorem pair_mass_size_conversion (h q L s : ℕ)
+    (hh : 0 < h) (hq : 0 < q) (hL : 0 < L) (hs : 0 < s)
+    (hsize : q ^ 2 ≤ 2000 * (2 * h) ^ 2 * s) :
+    8 * ((L * (h * q) : ℕ) : ℝ) ^ 3 * (1 / ((s : ℝ) * (L : ℝ) ^ 3)) ^ 2 ≤
+      512000000 * (h : ℝ) ^ 10 * (q : ℝ) ^ 2 / ((L * (h * q) : ℕ) : ℝ) ^ 3 := by
+  have hhR : (0 : ℝ) < h := by exact_mod_cast hh
+  have hqR : (0 : ℝ) < q := by exact_mod_cast hq
+  have hLR : (0 : ℝ) < L := by exact_mod_cast hL
+  have hsR : (0 : ℝ) < s := by exact_mod_cast hs
+  have hsizeR : (q : ℝ) ^ 2 ≤ 8000 * (h : ℝ) ^ 2 * (s : ℝ) := by
+    have H : ((q ^ 2 : ℕ) : ℝ) ≤ ((2000 * (2 * h) ^ 2 * s : ℕ) : ℝ) :=
+      Nat.cast_le.mpr hsize
+    push_cast at H
+    nlinarith [H]
+  have hsq : (q : ℝ) ^ 4 ≤ 64000000 * (h : ℝ) ^ 4 * (s : ℝ) ^ 2 := by
+    calc
+      (q : ℝ) ^ 4 = ((q : ℝ) ^ 2) ^ 2 := by ring
+      _ ≤ (8000 * (h : ℝ) ^ 2 * (s : ℝ)) ^ 2 :=
+        pow_le_pow_left₀ (by positivity) hsizeR 2
+      _ = 64000000 * (h : ℝ) ^ 4 * (s : ℝ) ^ 2 := by ring
+  have hX : ((L * (h * q) : ℕ) : ℝ) = (L : ℝ) * ((h : ℝ) * (q : ℝ)) := by
+    rw [Nat.cast_mul, Nat.cast_mul]
+  have key : 8 * ((L : ℝ) * ((h : ℝ) * (q : ℝ))) ^ 3 / ((s : ℝ) ^ 2 * ((L : ℝ) ^ 3) ^ 2) ≤
+      512000000 * (h : ℝ) ^ 10 * (q : ℝ) ^ 2 / ((L : ℝ) * ((h : ℝ) * (q : ℝ))) ^ 3 := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    calc
+      8 * ((L : ℝ) * ((h : ℝ) * (q : ℝ))) ^ 3 * ((L : ℝ) * ((h : ℝ) * (q : ℝ))) ^ 3 =
+          (8 * (L : ℝ) ^ 6 * (h : ℝ) ^ 6 * (q : ℝ) ^ 2) * (q : ℝ) ^ 4 := by ring
+      _ ≤ (8 * (L : ℝ) ^ 6 * (h : ℝ) ^ 6 * (q : ℝ) ^ 2) *
+          (64000000 * (h : ℝ) ^ 4 * (s : ℝ) ^ 2) :=
+        mul_le_mul_of_nonneg_left hsq (by positivity)
+      _ = 512000000 * (h : ℝ) ^ 10 * (q : ℝ) ^ 2 *
+          ((s : ℝ) ^ 2 * ((L : ℝ) ^ 3) ^ 2) := by ring
+  rw [hX]
+  calc
+    8 * ((L : ℝ) * ((h : ℝ) * (q : ℝ))) ^ 3 * (1 / ((s : ℝ) * (L : ℝ) ^ 3)) ^ 2 =
+        8 * ((L : ℝ) * ((h : ℝ) * (q : ℝ))) ^ 3 / ((s : ℝ) ^ 2 * ((L : ℝ) ^ 3) ^ 2) := by
+      ring
+    _ ≤ _ := key
+
 theorem conditionalColumnMass_le {X A B : Type*}
     (f : X → A) (g : X → B) (a : A) (V : Finset B)
     (s L : ℕ) (hs : 0 < s) (x : X) :
@@ -610,6 +708,21 @@ theorem box_finTwo_collision_le (N Q L : ℕ)
   convert H using 1
   congr 1
 
+/-- Finite two-point collision bound for an arbitrary sup-mass `c`. -/
+theorem box_finTwo_collision_le_of_mass_le (N : ℕ) (hNpos : 0 < N)
+    (p : IntegerSampling.Box N 3 (IntegerSampling.samplingShift N) → ℝ)
+    (hp0 : ∀ x, 0 ≤ p x) (c : ℝ) (hc : 0 ≤ c) (hp : ∀ x, p x ≤ c) :
+    (∑ x : Fin 2 → IntegerSampling.Box N 3 (IntegerSampling.samplingShift N),
+      (∏ i, p (x i)) *
+        (if IntegerSampling.project (x 0) = IntegerSampling.project (x 1) then 1 else 0)) ≤
+      8 * (N : ℝ) ^ 3 * c ^ 2 := by
+  have H := collisionMass_le_of_mass_le boxColumn (boxColumn_injective N)
+    N hNpos boxColumn_inBox p p c hc hp0 hp hp
+  rw [collisionMass_eq_finTwo] at H
+  simp only [project_boxColumn] at H
+  convert H using 1
+  congr 1
+
 theorem mixture_columnLaw_finTwo_collision_le {I : Type*} [Fintype I]
     (h q L : ℕ) (hh : 0 < h) (hq : 0 < q) (hL : 0 < L)
     (w : I → ℝ) (hw0 : ∀ i, 0 ≤ w i) (hw : ∑ i, w i = 1)
@@ -641,3 +754,5 @@ end
 
 end OAI
 #print axioms OAI.Problem355.IntegerSamplingPairs.mixture_columnLaw_finTwo_collision_le
+#print axioms OAI.Problem355.IntegerSamplingPairs.box_finTwo_collision_le_of_mass_le
+#print axioms OAI.Problem355.IntegerSamplingPairs.pair_mass_size_conversion
