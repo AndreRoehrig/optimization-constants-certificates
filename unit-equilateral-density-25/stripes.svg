@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="548" viewBox="0 0 960 548" role="img" aria-labelledby="title desc">
+<title id="title">Alternating horizontal strips of height √3/2</title>
+<desc id="desc">The teal and cream regions each cover half the plane. The unit triangles at left all meet both colors. At right the same 25-site graph has 13 dark markers in teal and 12 white markers in cream. All 25 triangles meet both colors.</desc>
+<!-- C100a/certificate.txt SHA-256 2ca5b2c46b48336643f49db558099dd7dab5ac260b6116fc89e403aab4d6f6e6 -->
+<rect width="960" height="548" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="31" y="43" text-anchor="start" font-size="29" font-weight="700" fill="#112f40">A plane coloring of density ½</text>
+<text x="929" y="43" text-anchor="end" font-size="21" font-weight="400" fill="#456272">Strip height   h = √3 / 2</text>
+<rect x="24" y="69" width="912" height="104" fill="#9ed9d4"/>
+<rect x="24" y="173" width="912" height="104" fill="#ffebc2"/>
+<rect x="24" y="277" width="912" height="104" fill="#9ed9d4"/>
+<rect x="24" y="381" width="912" height="104" fill="#ffebc2"/>
+<path d="M49,71 L49,171" stroke="#112f40" stroke-width="2.2" fill="none"/>
+<path d="M42,71 L56,71" stroke="#112f40" stroke-width="2.2" fill="none"/>
+<path d="M42,171 L56,171" stroke="#112f40" stroke-width="2.2" fill="none"/>
+<text x="66" y="128" text-anchor="middle" font-size="21" font-weight="700" fill="#112f40">h</text>
+<polygon points="159,112.68 219.044,216.68 98.956,216.68" stroke="#173649" stroke-width="3.1" fill="none"/>
+<polygon points="291.713,321.048 312.567,439.312 199.72,398.24" stroke="#173649" stroke-width="3.1" fill="none"/>
+<polygon points="434.667,285.044 330.667,225 434.667,164.956" stroke="#173649" stroke-width="3.1" fill="none"/>
+<path d="M159,112.68 L159,216.68" stroke="#456272" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+<path d="M159,206.68 L169,206.68" stroke="#456272" stroke-width="1.6" fill="none"/>
+<path d="M169,206.68 L169,216.68" stroke="#456272" stroke-width="1.6" fill="none"/>
+<text x="146" y="170.68" text-anchor="middle" font-size="19" font-weight="700" fill="#112f40">h</text>
+<text x="159" y="243.68" text-anchor="middle" font-size="20" font-weight="700" fill="#112f40">1</text>
+<circle cx="159" cy="112.68" r="6.6" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="219.044" cy="216.68" r="6.6" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="98.956" cy="216.68" r="6.6" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="291.713" cy="321.048" r="6.6" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="312.567" cy="439.312" r="6.6" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="199.72" cy="398.24" r="6.6" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="434.667" cy="285.044" r="6.6" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="330.667" cy="225" r="6.6" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="434.667" cy="164.956" r="6.6" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<path d="M797.954,411.145 L737.91,307.145" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M797.954,411.145 L710.444,328.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M797.954,411.145 L682.978,445.812" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M797.954,411.145 L825.42,294.239" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M737.91,307.145 L650.399,224.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M737.91,307.145 L622.933,341.812" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M737.91,307.145 L765.376,190.239" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M737.91,212 L797.954,108" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M737.91,212 L710.444,328.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M737.91,212 L622.933,246.667" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M737.91,212 L825.42,294.239" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M737.91,212 L677.865,108" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M737.91,212 L617.821,212" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M797.954,108 L677.865,108" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M710.444,328.906 L650.399,224.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M710.444,328.906 L770.488,224.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M710.444,328.906 L682.978,445.812" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M710.444,328.906 L622.933,246.667" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M710.444,328.906 L595.467,363.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M710.444,328.906 L825.42,294.239" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M650.399,224.906 L770.488,224.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M650.399,224.906 L710.444,120.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M650.399,224.906 L535.423,259.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M650.399,224.906 L677.865,108" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M650.399,224.906 L622.933,341.812" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M650.399,224.906 L765.376,190.239" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M650.399,224.906 L562.889,142.667" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M770.488,224.906 L890.577,224.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M770.488,224.906 L710.444,120.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M770.488,224.906 L830.533,120.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M890.577,224.906 L830.533,120.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M710.444,120.906 L595.467,155.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M710.444,120.906 L830.533,120.906" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M710.444,120.906 L682.978,237.812" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M682.978,445.812 L595.467,363.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M682.978,445.812 L622.933,341.812" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M622.933,246.667 L595.467,363.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M595.467,363.572 L655.512,259.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M595.467,363.572 L535.423,259.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M655.512,259.572 L595.467,155.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M655.512,259.572 L535.423,259.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M655.512,259.572 L715.556,155.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M595.467,155.572 L535.423,259.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M595.467,155.572 L715.556,155.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M595.467,155.572 L682.978,237.812" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M535.423,259.572 L622.933,341.812" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M535.423,259.572 L562.889,142.667" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M825.42,294.239 L765.376,190.239" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M677.865,108 L617.821,212" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M677.865,108 L765.376,190.239" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M677.865,108 L562.889,142.667" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M830.533,120.906 L715.556,155.572" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M682.978,237.812 L622.933,341.812" stroke="#415962" stroke-width="1.7" fill="none" opacity="0.59"/>
+<path d="M797.954,108 L770.488,224.906" stroke="#b14a0c" stroke-width="3.3" fill="none"/>
+<path d="M797.954,108 L682.978,142.667" stroke="#b14a0c" stroke-width="3.3" fill="none"/>
+<path d="M770.488,224.906 L655.512,259.572" stroke="#b14a0c" stroke-width="3.3" fill="none"/>
+<path d="M770.488,224.906 L682.978,142.667" stroke="#b14a0c" stroke-width="3.3" fill="none"/>
+<path d="M622.933,246.667 L562.889,142.667" stroke="#b14a0c" stroke-width="3.3" fill="none"/>
+<path d="M622.933,246.667 L682.978,142.667" stroke="#b14a0c" stroke-width="3.3" fill="none"/>
+<path d="M655.512,259.572 L682.978,142.667" stroke="#b14a0c" stroke-width="3.3" fill="none"/>
+<path d="M562.889,142.667 L682.978,142.667" stroke="#b14a0c" stroke-width="3.3" fill="none"/>
+<circle cx="797.954" cy="411.145" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="737.91" cy="307.145" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="737.91" cy="212" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="797.954" cy="108" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="710.444" cy="328.906" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="650.399" cy="224.906" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="770.488" cy="224.906" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="890.577" cy="224.906" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="710.444" cy="120.906" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="682.978" cy="445.812" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="622.933" cy="246.667" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="595.467" cy="363.572" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="655.512" cy="259.572" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="595.467" cy="155.572" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="535.423" cy="259.572" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="825.42" cy="294.239" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="677.865" cy="108" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="830.533" cy="120.906" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="715.556" cy="155.572" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="617.821" cy="212" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="682.978" cy="237.812" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="622.933" cy="341.812" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="765.376" cy="190.239" r="7.2" fill="#ffffff" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="562.889" cy="142.667" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<circle cx="682.978" cy="142.667" r="7.2" fill="#112f40" stroke="#112f40" stroke-width="2.3"/>
+<text x="266" y="523" text-anchor="middle" font-size="21" font-weight="700" fill="#112f40">Three unit triangles</text>
+<text x="713" y="523" text-anchor="middle" font-size="21" font-weight="700" fill="#112f40">One placement of the probe</text>
+</g>
+</svg>

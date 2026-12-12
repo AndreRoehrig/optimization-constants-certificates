@@ -10,9 +10,13 @@ $$
 
 The [Lean theorems](C100a/Result.lean) give both the exact algebraic upper bound and this strict rational inequality. The lower bound of $1/2$ remains unchanged.
 
-## The construction
+## The 25-site probe
 
 The [21-point configuration of Ricardo Pinho](https://github.com/rpinho/c100-triangle-certificate/tree/9fc6c4c26915cf9631688fccb841da9d5d659730) and the [24-point configuration of Milo](https://github.com/milo417/optimizationproblems-certificates/tree/6d5035d1adf8526d5f754285a537f0fb05e45446/c100a) share 20 sites. I combined their scores on a single binary assignment to the 25 sites in their union. I then optimized all 25 single-site and 300 pair coefficients together with 225 new transfers.
+
+![Unit-distance graph of the 25 sites. Circles are shared, squares 18 through 21 belong only to Milo’s configuration, and diamond 24 belongs only to Pinho’s.](probe.svg)
+
+Every edge has length one. The labels follow the [certificate](C100a/certificate.txt) from 0 to 24. Adding site 24 to Milo’s configuration creates the three triangles outlined in orange, with vertex sets $(3,6,24)$, $(6,12,24)$ and $(10,23,24)$. An avoiding set can contain at most two vertices of each triangle.
 
 A transfer adds a function of the occupancy pattern on one list of sites and subtracts the same function on a congruent list. Under a uniform translation modulo the period, a uniform rotation and a fair choice of reflection, these functions have equal expectations. A transfer can reduce the maximum score over assignments while leaving the mean unchanged.
 
@@ -37,6 +41,16 @@ At zero, $G=H(0)=25766807536488664$. The [angular integral](C100a/Angle.lean) sa
 Consequently $(G-A)d^2+(K+A)d\le B$. The [positive root](C100a/Spectrum.lean) lies strictly between $0.549921200356063$ and $0.549921200356064$. The lower endpoint concerns only the root of the quadratic. The lower bound on the optimum remains unchanged.
 
 Finally, repeat the portion of an arbitrary measurable avoiding set in a square of side $R$ with period $R+2$ in each direction. The [gap argument](C100a/Separation.lean) ensures no unit edge crosses between copies. The area correction tends to one uniformly in the square’s position, giving the [upper Banach density bound](C100a/Banach.lean).
+
+## A coloring of the plane at density 1/2
+
+The upper bound limits how much of the plane an avoiding set can occupy. The [classical stripe construction](https://github.com/AndreRoehrig/optimization-constants-certificates/blob/73a83f74e7b908fce1d4e9a319edb1a24a1089ae/unit-equilateral-density/README.md#the-lower-end-of-the-interval) attains the lower bound of $1/2$. Whether a denser set exists remains open.
+
+![Alternating teal and cream strips of height √3/2. Three unit equilateral triangles on the left each meet both colors. On the right, the same probe has 13 sites in teal and 12 in cream.](stripes.svg)
+
+Set $h=\sqrt{3}/2$, the altitude of a unit equilateral triangle. Paint the points with $2kh\le y<(2k+1)h$ teal for every integer $k$, and paint the rest cream. Each boundary belongs to the strip above it. In the placement on the right, 13 sites land in teal and 12 in cream. Averaging over a full vertical period gives each site a probability of exactly $1/2$ of landing in teal.
+
+**Why both colors always occur.** Some side of a unit equilateral triangle is within $30^\circ$ of vertical, so its vertical span is at least $h$. The three vertices cannot fit inside one half-open strip. If all three had the same color, at least one gap between consecutive heights would have to exceed $h$. Neither gap can be that large. The highest vertex is exactly $h$ from the midpoint of the opposite side, which lies at or below the middle height. The same argument applies at the lowest vertex.
 
 ## Reproduce the proof
 
