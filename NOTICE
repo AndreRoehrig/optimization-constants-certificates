@@ -45,3 +45,18 @@ December 2026 update by Max Petersen (@mvp593). The determinant
 alternates the final Frobenius monomial, reducing the digit window
 from 1260 to 540. DigitDesign and GiraudinRows implement the change.
 The updated scales give every rational saving below 1/16178.
+
+13 December 2026 addition by André Röhrig (@AndreRoehrig).
+Copyright (c) 2026 André Röhrig for the new contributions. Apache-2.0.
+
+Based on Max Petersen's (@mvp593) 540-position Lean formalization, commit
+08f8194adef63b14960e46499d0add01613c1916 of https://github.com/mvp593/math.
+The credits above describe earlier versions and their respective results.
+The new construction places the shortest list first, reverses its signs,
+and uses shifts 0, 38 and 1, with a zero third entry at degree zero.
+The resulting 219-position proof changes the control, determinant,
+digit lifts, depth bounds, scale calculations and final interpolation.
+Changed Lean files carry individual modification notices. SavingExponent
+and the new entrypoint also prove the bound 1/6548 for the real supremum.
+The new proof note and independent arithmetic checker describe and test
+this construction. The verifier statement and dependency pins are unchanged.

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="646" viewBox="0 0 1080 646" role="img" aria-labelledby="title desc">
+<title id="title">One deletion removes two small triangles</title>
+<desc id="desc">BEP and ADP are the only triangles smaller than 1/40. Both contain P. Once P is deleted, ABC has the smallest area of the remaining ten triangles.</desc>
+<rect width="1080" height="646" fill="#ffffff"/>
+<g font-family="Liberation Sans, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="34" y="52" text-anchor="start" font-weight="700" font-size="35" fill="#122f43">One deletion removes two small triangles</text>
+<text x="1046" y="51" text-anchor="end" font-weight="400" font-size="22" fill="#425e70">Example cutoff   1/40</text>
+<line x1="34" y1="78" x2="1046" y2="78" stroke="#ccdade" stroke-width="2"/>
+<line x1="540" y1="107" x2="540" y2="611" stroke="#ccdade" stroke-width="1.4"/>
+<text x="270" y="127" text-anchor="middle" font-weight="700" font-size="26" fill="#122f43">Before   ·   6 points</text>
+<line x1="70" y1="259.0" x2="470" y2="259.0" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="170.0" y1="159" x2="170.0" y2="559" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="70" y1="359.0" x2="470" y2="359.0" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="270.0" y1="159" x2="270.0" y2="559" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="70" y1="459.0" x2="470" y2="459.0" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="370.0" y1="159" x2="370.0" y2="559" stroke="#ccdade" stroke-width="1.4"/>
+<polygon points="70.000,159.000 470.000,159.000 470.000,559.000 70.000,559.000" fill="none" stroke="#425e70" stroke-width="2"/>
+<text x="58" y="565" text-anchor="end" font-weight="400" font-size="18" fill="#425e70">0</text>
+<text x="58" y="165" text-anchor="end" font-weight="400" font-size="18" fill="#425e70">1</text>
+<text x="470" y="582" text-anchor="middle" font-weight="400" font-size="18" fill="#425e70">1</text>
+<polygon points="330.000,439.000 150.000,279.000 230.000,379.000" fill="#fff5d7" stroke="none" stroke-width="0"/>
+<polygon points="130.000,519.000 290.000,239.000 230.000,379.000" fill="#fff5d7" stroke="none" stroke-width="0"/>
+<polygon points="330.000,439.000 150.000,279.000 230.000,379.000" fill="none" stroke="#ad4424" stroke-width="3.5"/>
+<polygon points="130.000,519.000 290.000,239.000 230.000,379.000" fill="none" stroke="#ad4424" stroke-width="3.5"/>
+<circle cx="130.0" cy="519.0" r="17" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="130.0" y="526.0" text-anchor="middle" font-weight="700" font-size="20" fill="#ffffff">A</text>
+<circle cx="330.0" cy="439.0" r="17" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="330.0" y="446.0" text-anchor="middle" font-weight="700" font-size="20" fill="#ffffff">B</text>
+<circle cx="430.0" cy="319.0" r="17" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="430.0" y="326.0" text-anchor="middle" font-weight="700" font-size="20" fill="#ffffff">C</text>
+<circle cx="290.0" cy="239.0" r="17" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="290.0" y="246.0" text-anchor="middle" font-weight="700" font-size="20" fill="#ffffff">D</text>
+<circle cx="150.0" cy="279.0" r="17" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="150.0" y="286.0" text-anchor="middle" font-weight="700" font-size="20" fill="#ffffff">E</text>
+<circle cx="230.0" cy="379.0" r="19" fill="#ad4424" stroke="#ffffff" stroke-width="3"/>
+<text x="230.0" y="386.0" text-anchor="middle" font-weight="700" font-size="20" fill="#ffffff">P</text>
+<text x="270" y="613" text-anchor="middle" font-weight="700" font-size="24" fill="#ad4424">2 of 20 triangles below 1/40</text>
+<text x="810" y="127" text-anchor="middle" font-weight="700" font-size="26" fill="#122f43">After removing P   ·   5 points</text>
+<line x1="610" y1="259.0" x2="1010" y2="259.0" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="710.0" y1="159" x2="710.0" y2="559" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="610" y1="359.0" x2="1010" y2="359.0" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="810.0" y1="159" x2="810.0" y2="559" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="610" y1="459.0" x2="1010" y2="459.0" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="910.0" y1="159" x2="910.0" y2="559" stroke="#ccdade" stroke-width="1.4"/>
+<polygon points="610.000,159.000 1010.000,159.000 1010.000,559.000 610.000,559.000" fill="none" stroke="#425e70" stroke-width="2"/>
+<text x="598" y="565" text-anchor="end" font-weight="400" font-size="18" fill="#425e70">0</text>
+<text x="598" y="165" text-anchor="end" font-weight="400" font-size="18" fill="#425e70">1</text>
+<text x="1010" y="582" text-anchor="middle" font-weight="400" font-size="18" fill="#425e70">1</text>
+<polygon points="670.000,519.000 870.000,439.000 970.000,319.000" fill="#fff5d7" stroke="none" stroke-width="0"/>
+<polygon points="670.000,519.000 870.000,439.000 970.000,319.000" fill="none" stroke="#ad4424" stroke-width="3.5"/>
+<circle cx="670.0" cy="519.0" r="17" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="670.0" y="526.0" text-anchor="middle" font-weight="700" font-size="20" fill="#ffffff">A</text>
+<circle cx="870.0" cy="439.0" r="17" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="870.0" y="446.0" text-anchor="middle" font-weight="700" font-size="20" fill="#ffffff">B</text>
+<circle cx="970.0" cy="319.0" r="17" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="970.0" y="326.0" text-anchor="middle" font-weight="700" font-size="20" fill="#ffffff">C</text>
+<circle cx="830.0" cy="239.0" r="17" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="830.0" y="246.0" text-anchor="middle" font-weight="700" font-size="20" fill="#ffffff">D</text>
+<circle cx="690.0" cy="279.0" r="17" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="690.0" y="286.0" text-anchor="middle" font-weight="700" font-size="20" fill="#ffffff">E</text>
+<text x="810" y="613" text-anchor="middle" font-weight="700" font-size="24" fill="#006e69">Smallest area   1/20   (ABC)</text>
+</g>
+</svg>

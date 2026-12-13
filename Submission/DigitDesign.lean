@@ -1,3 +1,4 @@
+/- Modified 2026 by André Röhrig for the 219-position construction. See NOTICE. -/
 /- Copyright (c) 2026 Max Petersen (@mvp593). Apache-2.0; see LICENSE and NOTICE. -/
 import Mathlib.Data.Fin.Basic
 import Mathlib.Data.ZMod.Basic
@@ -18,15 +19,24 @@ structure OptionData where
   height : Nat
   sign : Int
 
-def D6₁ : List OptionData := [⟨0,1,1⟩, ⟨0,3,1⟩, ⟨1,4,-1⟩, ⟨2,0,1⟩]
-def D6₂ : List OptionData := [⟨0,1,1⟩, ⟨1,2,1⟩, ⟨2,0,-1⟩]
+/-- We put the shortest of Giraudin's three lists first, then change its
+sign to offset the transposition. The two low digits therefore still
+return a product of two alternating polynomials. -/
+def D6₁ : List OptionData := [⟨0,1,-1⟩, ⟨1,2,-1⟩, ⟨2,0,1⟩]
+def D6₂ : List OptionData := [⟨0,1,1⟩, ⟨0,3,1⟩, ⟨1,4,-1⟩, ⟨2,0,1⟩]
 def D6₃ : List OptionData := [⟨0,3,-1⟩, ⟨0,1,1⟩, ⟨1,4,1⟩, ⟨2,0,1⟩]
 
-/-- The determinant alternates the last monomial. The lower two factors
-are alternating individually, so their product is symmetric. -/
+/-- The top Frobenius factor is Petersen's monomial. Its three shifts are
+chosen directly in the polynomial variable. Row three vanishes at zero.
+In a determinant term with the control, the other two degrees sum to
+at most 72 + 145 = 217. -/
 def TopDigit₁ : List OptionData := [⟨2,0,1⟩]
-def TopDigit₂ : List OptionData := [⟨1,1,6⟩]
-def TopDigit₃ : List OptionData := [⟨2,0,-1⟩, ⟨0,1,-1⟩]
+def TopDigit₂ : List OptionData := [⟨1,38,6⟩]
+def TopDigit₃ : List OptionData := [⟨0,1,-1⟩]
+
+theorem top_total : ∀ (i : Fin TopDigit₁.length) (j : Fin TopDigit₂.length)
+    (k : Fin TopDigit₃.length),
+    TopDigit₁[i].height + TopDigit₂[j].height + TopDigit₃[k].height = 39 := by decide
 
 theorem option_values_lt_three :
     (∀ i : Fin D6₁.length, D6₁[i].value < 3) ∧
@@ -250,7 +260,7 @@ def TopDigit_option_label (t : TopDigitOptionTriple) : TopDigitLabelTriple :=
   (TopDigit₁_label t.1, TopDigit₂_label t.2.1, TopDigit₃_label t.2.2)
 
 def TopDigit_option_weight (t : TopDigitOptionTriple) : ℤ :=
-  if TopDigit₁[t.1].height + TopDigit₂[t.2.1].height + TopDigit₃[t.2.2].height = 2 then
+  if TopDigit₁[t.1].height + TopDigit₂[t.2.1].height + TopDigit₃[t.2.2].height = 39 then
     (TopDigit₁[t.1].sign : ℤ) * TopDigit₂[t.2.1].sign * TopDigit₃[t.2.2].sign
   else 0
 
@@ -259,7 +269,7 @@ theorem top_monomial {R : Type*} [CommRing R] (X Y Z : R) :
         (TopDigit_option_weight t : R) * X ^ (TopDigit_option_label t).1.val *
           Y ^ (TopDigit_option_label t).2.1.val * Z ^ (TopDigit_option_label t).2.2.val) =
       -6 * X ^ 2 * Y := by
-  let t : TopDigitOptionTriple := (⟨0, by decide⟩, ⟨0, by decide⟩, ⟨1, by decide⟩)
+  let t : TopDigitOptionTriple := (⟨0, by decide⟩, ⟨0, by decide⟩, ⟨0, by decide⟩)
   rw [Finset.sum_eq_single t]
   · have hw : TopDigit_option_weight t = -6 := by decide
     have hl : TopDigit_option_label t = (2, 1, 0) := by decide
@@ -312,25 +322,25 @@ theorem D6_zero_height_label :
 theorem TopDigit_control_conditions :
     (∀ i : Fin TopDigit₁.length, TopDigit₁[i].height = 0 → TopDigit₁[i].value = 2) ∧
     (∀ i : Fin TopDigit₂.length, 0 < TopDigit₂[i].height) ∧
-    (∀ i : Fin TopDigit₃.length, TopDigit₃[i].height = 0 → TopDigit₃[i].value = 2) := by decide
+    (∀ i : Fin TopDigit₃.length, 0 < TopDigit₃[i].height) := by decide
 
-/-- Exact upper bounds on positions in the encoded rows, as in the source. -/
+/-- Exact upper bounds on positions in the shifted rows. -/
 theorem row1_position_bound (μ : Fin 3)
     (i₀ i₁ : Fin D6₁.length) (i₂ : Fin TopDigit₁.length) :
     μ.val + 5 * D6₁[i₀].height + 30 * D6₁[i₁].height +
-      180 * TopDigit₁[i₂].height ≤ 142 := by
+      TopDigit₁[i₂].height ≤ 72 := by
   fin_cases μ <;> fin_cases i₀ <;> fin_cases i₁ <;> fin_cases i₂ <;> decide
 
 theorem row2_position_bound (ν : Fin 3)
     (i₀ i₁ : Fin D6₂.length) (i₂ : Fin TopDigit₂.length) :
     ν.val + 5 * D6₂[i₀].height + 30 * D6₂[i₁].height +
-      180 * TopDigit₂[i₂].height ≤ 252 := by
+      TopDigit₂[i₂].height ≤ 180 := by
   fin_cases ν <;> fin_cases i₀ <;> fin_cases i₁ <;> fin_cases i₂ <;> decide
 
 theorem row3_position_bound (s : Fin 5)
     (i₀ i₁ : Fin D6₃.length) (i₂ : Fin TopDigit₃.length) :
     (4 - s.val) + 5 * D6₃[i₀].height + 30 * D6₃[i₁].height +
-      180 * TopDigit₃[i₂].height ≤ 324 := by
+      TopDigit₃[i₂].height ≤ 145 := by
   fin_cases s <;> fin_cases i₀ <;> fin_cases i₁ <;> fin_cases i₂ <;> decide
 
 /-- At row-one position zero, every nonnegative mixed-radix contribution
@@ -338,24 +348,24 @@ vanishes; the corresponding three digit labels are therefore all 2. -/
 theorem row1_zero_position (μ : Fin 3)
     (i₀ i₁ : Fin D6₁.length) (i₂ : Fin TopDigit₁.length)
     (hpos : μ.val + 5*D6₁[i₀].height + 30*D6₁[i₁].height +
-      180*TopDigit₁[i₂].height = 0) :
+      TopDigit₁[i₂].height = 0) :
     μ.val = 0 ∧ D6₁[i₀].height = 0 ∧ D6₁[i₁].height = 0 ∧
       TopDigit₁[i₂].height = 0 := by
   omega
 
 theorem D6₁_height_zero_index (i : Fin D6₁.length)
-    (h : D6₁[i].height = 0) : i.val = 3 := by
+    (h : D6₁[i].height = 0) : i.val = 2 := by
   fin_cases i <;> simp [D6₁] at h ⊢
 
 theorem TopDigit₁_height_zero_index (i : Fin TopDigit₁.length)
-    (h : TopDigit₁[i].height = 0) : i.val = 0 := by
-  fin_cases i <;> simp [TopDigit₁] at h ⊢
+    (_h : TopDigit₁[i].height = 0) : i.val = 0 := by
+  exact Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ i.isLt)
 
 theorem row1_zero_position_labels (μ : Fin 3)
     (i₀ i₁ : Fin D6₁.length) (i₂ : Fin TopDigit₁.length)
     (hpos : μ.val + 5*D6₁[i₀].height + 30*D6₁[i₁].height +
-      180*TopDigit₁[i₂].height = 0) :
-    μ.val = 0 ∧ i₀.val = 3 ∧ i₁.val = 3 ∧ i₂.val = 0 := by
+      TopDigit₁[i₂].height = 0) :
+    μ.val = 0 ∧ i₀.val = 2 ∧ i₁.val = 2 ∧ i₂.val = 0 := by
   obtain ⟨hμ, h₀, h₁, h₂⟩ := row1_zero_position μ i₀ i₁ i₂ hpos
   exact ⟨hμ, D6₁_height_zero_index i₀ h₀,
     D6₁_height_zero_index i₁ h₁, TopDigit₁_height_zero_index i₂ h₂⟩
@@ -363,11 +373,11 @@ theorem row1_zero_position_labels (μ : Fin 3)
 theorem row1_zero_position_sign (μ : Fin 3)
     (i₀ i₁ : Fin D6₁.length) (i₂ : Fin TopDigit₁.length)
     (hpos : μ.val + 5*D6₁[i₀].height + 30*D6₁[i₁].height +
-      180*TopDigit₁[i₂].height = 0) :
+      TopDigit₁[i₂].height = 0) :
     D6₁[i₀].sign * D6₁[i₁].sign * TopDigit₁[i₂].sign = 1 := by
   obtain ⟨_, h₀, h₁, h₂⟩ := row1_zero_position μ i₀ i₁ i₂ hpos
-  have h₀' : i₀ = ⟨3, by decide⟩ := Fin.ext (D6₁_height_zero_index i₀ h₀)
-  have h₁' : i₁ = ⟨3, by decide⟩ := Fin.ext (D6₁_height_zero_index i₁ h₁)
+  have h₀' : i₀ = ⟨2, by decide⟩ := Fin.ext (D6₁_height_zero_index i₀ h₀)
+  have h₁' : i₁ = ⟨2, by decide⟩ := Fin.ext (D6₁_height_zero_index i₁ h₁)
   have h₂' : i₂ = ⟨0, by decide⟩ := Fin.ext (TopDigit₁_height_zero_index i₂ h₂)
   subst i₀
   subst i₁
@@ -377,158 +387,28 @@ theorem row1_zero_position_sign (μ : Fin 3)
 theorem row2_zero_position_impossible (ν : Fin 3)
     (i₀ i₁ : Fin D6₂.length) (i₂ : Fin TopDigit₂.length)
     (hpos : ν.val + 5*D6₂[i₀].height + 30*D6₂[i₁].height +
-      180*TopDigit₂[i₂].height = 0) : False := by
+      TopDigit₂[i₂].height = 0) : False := by
   have htop := TopDigit_control_conditions.2.1 i₂
   omega
 
-theorem row3_zero_position (s : Fin 5)
+theorem row3_zero_position_impossible (s : Fin 5)
     (i₀ i₁ : Fin D6₃.length) (i₂ : Fin TopDigit₃.length)
-    (hpos : (4-s.val) + 5*D6₃[i₀].height + 30*D6₃[i₁].height +
-      180*TopDigit₃[i₂].height = 0) :
-    s.val = 4 ∧ D6₃[i₀].height = 0 ∧ D6₃[i₁].height = 0 ∧
-      TopDigit₃[i₂].height = 0 := by
+    (hpos : (4 - s.val) + 5*D6₃[i₀].height + 30*D6₃[i₁].height +
+      TopDigit₃[i₂].height = 0) : False := by
+  have htop := TopDigit_control_conditions.2.2 i₂
   omega
 
-theorem D6₃_height_zero_index (i : Fin D6₃.length)
-    (h : D6₃[i].height = 0) : i.val = 3 := by
-  fin_cases i <;> simp [D6₃] at h ⊢
+theorem target_position : 4 + 5 * 5 + 30 * 5 + 39 = (219 : ℕ) - 1 := by decide
 
-theorem TopDigit₃_height_zero_index (i : Fin TopDigit₃.length)
-    (h : TopDigit₃[i].height = 0) : i.val = 0 := by
-  fin_cases i <;> simp [TopDigit₃] at h ⊢
-
-theorem row3_zero_position_labels (s : Fin 5)
-    (i₀ i₁ : Fin D6₃.length) (i₂ : Fin TopDigit₃.length)
-    (hpos : (4-s.val) + 5*D6₃[i₀].height + 30*D6₃[i₁].height +
-      180*TopDigit₃[i₂].height = 0) :
-    s.val = 4 ∧ i₀.val = 3 ∧ i₁.val = 3 ∧ i₂.val = 0 := by
-  obtain ⟨hs, h₀, h₁, h₂⟩ := row3_zero_position s i₀ i₁ i₂ hpos
-  exact ⟨hs, D6₃_height_zero_index i₀ h₀,
-    D6₃_height_zero_index i₁ h₁, TopDigit₃_height_zero_index i₂ h₂⟩
-
-theorem row3_zero_position_sign (s : Fin 5)
-    (i₀ i₁ : Fin D6₃.length) (i₂ : Fin TopDigit₃.length)
-    (hpos : (4-s.val) + 5*D6₃[i₀].height + 30*D6₃[i₁].height +
-      180*TopDigit₃[i₂].height = 0) :
-    D6₃[i₀].sign * D6₃[i₁].sign * TopDigit₃[i₂].sign = -1 := by
-  obtain ⟨_, h₀, h₁, h₂⟩ := row3_zero_position s i₀ i₁ i₂ hpos
-  have h₀' : i₀ = ⟨3, by decide⟩ := Fin.ext (D6₃_height_zero_index i₀ h₀)
-  have h₁' : i₁ = ⟨3, by decide⟩ := Fin.ext (D6₃_height_zero_index i₁ h₁)
-  have h₂' : i₂ = ⟨0, by decide⟩ := Fin.ext (TopDigit₃_height_zero_index i₂ h₂)
-  subst i₀
-  subst i₁
-  subst i₂
-  norm_num [D6₃, TopDigit₃]
-
-theorem D6_pair_height : ∀ (i : Fin D6₁.length) (j : Fin D6₃.length),
-    D6₁[i].height + D6₃[j].height ≤ 8 := by decide
-
-theorem TopDigit_no_control : ∀ (i : Fin TopDigit₁.length) (j : Fin TopDigit₃.length),
-    TopDigit₁[i].height + TopDigit₃[j].height ≠ 2 := by decide
-
-/-- Mixed-radix extraction, including signed deviations and with no bound on the
-most significant digit. -/
-theorem select_digits {t a b c : ℤ} (ht₁ : -4 ≤ t) (ht₂ : t ≤ 4)
-    (ha₁ : -5 ≤ a) (ha₂ : a ≤ 5) (hb₁ : -5 ≤ b) (hb₂ : b ≤ 5) :
-    t + 5*a + 30*b + 180*c = 0 ↔ t = 0 ∧ a = 0 ∧ b = 0 ∧ c = 0 := by
-  constructor
-  · intro h
-    have ht : t = 0 := by omega
-    have ha : a = 0 := by omega
-    have hb : b = 0 := by omega
-    exact ⟨ht, ha, hb, by omega⟩
-  · rintro ⟨rfl, rfl, rfl, rfl⟩
-    decide
-
-theorem target_position : 4 + 5 * 5 + 30 * 5 + 180 * 2 = (540 : ℕ) - 1 := by decide
-
-/-- Exact mixed-radix selection for three row terms: at total position
-539, the trace digits must sum to four, the two D6 height sums to five,
-and the top height sum to two. -/
+/-- Uniqueness at degree 218 follows by reading first modulo 5, then
+modulo 6 after dividing by 5. The top shift is constant. -/
 theorem select_design_positions (μ ν s h₀ h₁ h₂ : ℕ)
     (hμ : μ ≤ 2) (hν : ν ≤ 2) (hs : s ≤ 4)
     (hh₀ : |(h₀ : ℤ) - 5| ≤ 5) (hh₁ : |(h₁ : ℤ) - 5| ≤ 5)
-    (hpos : μ + ν + (4 - s) + 5*h₀ + 30*h₁ + 180*h₂ = 539) :
-    μ + ν = s ∧ h₀ = 5 ∧ h₁ = 5 ∧ h₂ = 2 := by
-  let t : ℤ := (μ : ℤ) + ν - s
-  let a : ℤ := (h₀ : ℤ) - 5
-  let b : ℤ := (h₁ : ℤ) - 5
-  let c : ℤ := (h₂ : ℤ) - 2
-  have ht₁ : -4 ≤ t := by dsimp [t]; omega
-  have ht₂ : t ≤ 4 := by dsimp [t]; omega
-  have hha : -5 ≤ (h₀ : ℤ) - 5 ∧ (h₀ : ℤ) - 5 ≤ 5 := by
-    by_cases h : (h₀ : ℤ) - 5 < 0
-    · rw [abs_of_nonpos (le_of_lt h)] at hh₀
-      omega
-    · rw [abs_of_nonneg (le_of_not_gt h)] at hh₀
-      omega
-  have hhb : -5 ≤ (h₁ : ℤ) - 5 ∧ (h₁ : ℤ) - 5 ≤ 5 := by
-    by_cases h : (h₁ : ℤ) - 5 < 0
-    · rw [abs_of_nonpos (le_of_lt h)] at hh₁
-      omega
-    · rw [abs_of_nonneg (le_of_not_gt h)] at hh₁
-      omega
-  have ha₁ : -5 ≤ a := by dsimp [a]; exact hha.1
-  have ha₂ : a ≤ 5 := by dsimp [a]; exact hha.2
-  have hb₁ : -5 ≤ b := by dsimp [b]; exact hhb.1
-  have hb₂ : b ≤ 5 := by dsimp [b]; exact hhb.2
-  have heq : t + 5*a + 30*b + 180*c = 0 := by
-    dsimp [t, a, b, c]
-    have hs' : s ≤ 4 := hs
-    omega
-  obtain ⟨ht, ha, hb, hc⟩ := (select_digits ht₁ ht₂ ha₁ ha₂ hb₁ hb₂).mp heq
-  dsimp [t, a, b, c] at ht ha hb hc
-  omega
-
-/-- The asymmetric digit ranges for the two-term control contribution still
-make the mixed-radix representation unique. -/
-theorem design_position_eq_iff (μ ν s h₀ h₁ h₂ : ℕ)
-    (hμ : μ ≤ 2) (hν : ν ≤ 2) (hs : s ≤ 4)
-    (hh₀ : |(h₀ : ℤ) - 5| ≤ 5) (hh₁ : |(h₁ : ℤ) - 5| ≤ 5) :
-    (μ + ν + (4 - s) + 5*h₀ + 30*h₁ + 180*h₂ = 539) ↔
-      μ + ν = s ∧ h₀ = 5 ∧ h₁ = 5 ∧ h₂ = 2 := by
-  constructor
-  · intro hpos
-    exact select_design_positions μ ν s h₀ h₁ h₂ hμ hν hs hh₀ hh₁ hpos
-  · rintro ⟨htrace, rfl, rfl, rfl⟩
-    omega
-
-/-- The asymmetric mixed-radix digit ranges for the two-term control
-contribution still make the representation unique. -/
-theorem select_control_digits (t a b c : ℤ)
-    (ht₁ : -4 ≤ t) (ht₂ : t ≤ 2)
-    (ha₁ : -5 ≤ a) (ha₂ : a ≤ 3)
-    (hb₁ : -5 ≤ b) (hb₂ : b ≤ 3)
-    (heq : t + 5*a + 30*b + 180*c = 0) :
-    t = 0 ∧ a = 0 ∧ b = 0 ∧ c = 0 := by omega
-
-/-- The height-zero control in row two cannot change the target coefficient.
-The trace heights here are the actual positions `μ` and `4-s`. -/
-theorem control_not_selected (μ t : ℕ) (hμ : μ ≤ 2) (ht : t ≤ 4)
-    (i₀ i₁ : Fin D6₁.length) (j₀ j₁ : Fin D6₃.length)
-    (i₂ : Fin TopDigit₁.length) (j₂ : Fin TopDigit₃.length) :
-    μ + t + 5*(D6₁[i₀].height + D6₃[j₀].height) +
-      30*(D6₁[i₁].height + D6₃[j₁].height) +
-      180*(TopDigit₁[i₂].height + TopDigit₃[j₂].height) ≠ 539 := by
-  generalize ha : D6₁[i₀].height + D6₃[j₀].height = a
-  generalize hb : D6₁[i₁].height + D6₃[j₁].height = b
-  generalize hc : TopDigit₁[i₂].height + TopDigit₃[j₂].height = c
-  have ha' := D6_pair_height i₀ j₀
-  have hb' := D6_pair_height i₁ j₁
-  have hc' := TopDigit_no_control i₂ j₂
-  rw [ha] at ha'
-  rw [hb] at hb'
-  rw [hc] at hc'
-  by_contra hne
-  have heq : μ + t + 5*a + 30*b + 180*c = 539 := by omega
-  have htrace : -4 ≤ (μ : ℤ) + t - 4 ∧ (μ : ℤ) + t - 4 ≤ 2 := by omega
-  have haBound : -5 ≤ (a : ℤ) - 5 ∧ (a : ℤ) - 5 ≤ 3 := by omega
-  have hbBound : -5 ≤ (b : ℤ) - 5 ∧ (b : ℤ) - 5 ≤ 3 := by omega
-  have hdigits : (μ : ℤ) + t - 4 + 5*((a : ℤ)-5) +
-      30*((b : ℤ)-5) + 180*((c : ℤ)-2) = 0 := by omega
-  have hselected := select_control_digits ((μ : ℤ) + t - 4)
-    ((a : ℤ)-5) ((b : ℤ)-5) ((c : ℤ)-2)
-    htrace.1 htrace.2 haBound.1 haBound.2 hbBound.1 hbBound.2 hdigits
+    (htop : h₂ = 39)
+    (hpos : μ + ν + (4 - s) + 5*h₀ + 30*h₁ + h₂ = 218) :
+    μ + ν = s ∧ h₀ = 5 ∧ h₁ = 5 ∧ h₂ = 39 := by
+  rw [abs_le] at hh₀ hh₁
   omega
 
 end Heilbronn.FrobeniusDigits
@@ -542,6 +422,7 @@ end Heilbronn.FrobeniusDigits
 #print axioms Heilbronn.FrobeniusDigits.D6_option_polynomial_grouped
 #print axioms Heilbronn.FrobeniusDigits.D6_fiber_coefficient_eq_indexedCoeff
 #print axioms Heilbronn.FrobeniusDigits.D6_option_polynomial_eq_vandermonde
+#print axioms Heilbronn.FrobeniusDigits.top_total
 #print axioms Heilbronn.FrobeniusDigits.top_monomial
 #print axioms Heilbronn.FrobeniusDigits.source_three_digit_option_polynomial_product
 #print axioms Heilbronn.FrobeniusDigits.digitwise_vandermonde_factorization
@@ -550,15 +431,10 @@ end Heilbronn.FrobeniusDigits
 #print axioms Heilbronn.FrobeniusDigits.D6_zero_height_label
 #print axioms Heilbronn.FrobeniusDigits.TopDigit_control_conditions
 #print axioms Heilbronn.FrobeniusDigits.select_design_positions
-#print axioms Heilbronn.FrobeniusDigits.design_position_eq_iff
-#print axioms Heilbronn.FrobeniusDigits.select_control_digits
-#print axioms Heilbronn.FrobeniusDigits.control_not_selected
 #print axioms Heilbronn.FrobeniusDigits.row1_position_bound
 #print axioms Heilbronn.FrobeniusDigits.row2_position_bound
 #print axioms Heilbronn.FrobeniusDigits.row3_position_bound
 #print axioms Heilbronn.FrobeniusDigits.row1_zero_position_labels
 #print axioms Heilbronn.FrobeniusDigits.row1_zero_position_sign
 #print axioms Heilbronn.FrobeniusDigits.row2_zero_position_impossible
-#print axioms Heilbronn.FrobeniusDigits.row3_zero_position_labels
-#print axioms Heilbronn.FrobeniusDigits.row3_zero_position_sign
 /- Copyright (c) 2026 Max Petersen (@mvp593). Apache-2.0; see LICENSE and NOTICE. -/

@@ -1,3 +1,4 @@
+/- Modified 2026 by André Röhrig for the 219-position construction. See NOTICE. -/
 /- Copyright (c) 2026 Max Petersen (@mvp593). Apache-2.0; see LICENSE and NOTICE. -/
 import Submission.CompositeDeterminant
 import Submission.EncodingIdentity
@@ -9,15 +10,13 @@ control-column formula. -/
 noncomputable def galoisField3Phi (p : ℕ) [Fact p.Prime] (x : GaloisField p 3) : ZMod p :=
   (galoisField3Basis p).repr x 0
 
-/-- The explicitly evaluated zero-position residue column from (2.4) of the
-source. The first and last entries are the unique ordinary row terms; the
-middle entry is the added control term. -/
+/-- The 219-position residue column at degree zero. The third row is
+zero and the first two entries still recover the label coordinate. -/
 noncomputable def galoisField3ZeroPositionEntry (p : ℕ) [Fact p.Prime]
     (x : GaloisField p 3) (i : Fin 3) : ZMod p :=
   if i = 0 then Algebra.norm (ZMod p) x ^ 2 else
   if i = 1 then galoisField3Phi p x * Algebra.norm (ZMod p) x ^ 2 else
-    -(Algebra.trace (ZMod p) (GaloisField p 3)
-      ((galoisField3PowerBasis p).gen ^ 4)) * Algebra.norm (ZMod p) x ^ 2
+    0
 
 /-- The first entry is the actual coordinate of the top-label digit power. -/
 theorem galoisField3_zero_entry_is_source_coordinate (p : ℕ) [Fact p.Prime]
@@ -27,17 +26,6 @@ theorem galoisField3_zero_entry_is_source_coordinate (p : ℕ) [Fact p.Prime]
         (x ^ (2 + 2 * Nat.card (ZMod p) + 2 * Nat.card (ZMod p) ^ 2)) 0 := by
   simpa [galoisField3ZeroPositionEntry, Nat.card_zmod] using
     (galoisField3_top_digit_coordinate_zero p x).symm
-
-/-- The last entry is the signed trace term from the unique row-three word. -/
-theorem galoisField3_last_entry_is_signed_trace_term
-    (p : ℕ) [Fact p.Prime] (x : GaloisField p 3) :
-    galoisField3ZeroPositionEntry p x 2 =
-      (-1 : ZMod p) * Algebra.trace (ZMod p) (GaloisField p 3)
-        ((galoisField3PowerBasis p).gen ^ 4 *
-          x ^ (2 + 2 * Nat.card (ZMod p) + 2 * Nat.card (ZMod p) ^ 2)) := by
-  rw [galoisField3_row3_zero_term]
-  simp [galoisField3ZeroPositionEntry]
-  ring
 
 /-- Assemble the three source zero-position entries into the actual matrix
 shape whose last row is a fixed scalar multiple of the norm row. -/
@@ -51,8 +39,7 @@ theorem galoisField3_zero_position_matrix_eq (p : ℕ) [Fact p.Prime]
       CompositeWindow.zeroPositionMatrix
         (fun j => Algebra.norm (ZMod p) (x j) ^ 2)
         (fun j => galoisField3Phi p (x j))
-        (-Algebra.trace (ZMod p) (GaloisField p 3)
-          ((galoisField3PowerBasis p).gen ^ 4)) := by
+        0 := by
   ext i j
   fin_cases i <;>
     simp [galoisField3ZeroPositionMatrix, galoisField3ZeroPositionEntry,
@@ -130,7 +117,6 @@ theorem galoisField3_zero_position_rank_one_phi_eq_of_nonzero
 end Heilbronn.Encoding
 
 #print axioms Heilbronn.Encoding.galoisField3_zero_entry_is_source_coordinate
-#print axioms Heilbronn.Encoding.galoisField3_last_entry_is_signed_trace_term
 #print axioms Heilbronn.Encoding.galoisField3_zero_position_matrix_eq
 #print axioms Heilbronn.Encoding.galoisField3_zero_position_det
 #print axioms Heilbronn.Encoding.galoisField3_zero_position_minor_eq

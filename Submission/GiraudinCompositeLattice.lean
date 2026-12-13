@@ -1,3 +1,4 @@
+/- Modified 2026 by André Röhrig for the 219-position construction. See NOTICE. -/
 /- Copyright (c) 2026 Max Petersen (@mvp593). Apache-2.0; see LICENSE and NOTICE. -/
 import Submission.GiraudinCompositeSmith
 
@@ -70,16 +71,16 @@ lemma rowLatticeAt_index_congr (A : Matrix (Fin 3) (Fin 3) ℤ) {m n : ℕ} (h :
 /-- The composite lattice has index `D E`. -/
 theorem giraudin_rowLattice_index {r B₂ : ℕ} (hr : r.Prime) (hB : B₂.Prime) (hrB : r ≠ B₂)
     (A : Matrix (Fin 3) (Fin 3) ℤ)
-    (a : PrimePowerData r 540 (Matrix.transpose (matrixColumnResidues (r ^ 540) A)))
-    (b : PrimePowerData B₂ 539 (Matrix.transpose (matrixColumnResidues (B₂ ^ 539) A))) :
+    (a : PrimePowerData r 219 (Matrix.transpose (matrixColumnResidues (r ^ 219) A)))
+    (b : PrimePowerData B₂ 218 (Matrix.transpose (matrixColumnResidues (B₂ ^ 218) A))) :
     (rowLatticeAt (giraudinMainModulus r B₂) A).index =
       (r ^ a.b * B₂ ^ b.b) * (r ^ a.e * B₂ ^ b.e) := by
-  have h₁ : (rowLatticeAt (r ^ 540) A).index = r ^ a.b * r ^ a.e :=
+  have h₁ : (rowLatticeAt (r ^ 219) A).index = r ^ a.b * r ^ a.e :=
     a.row_lattice_index hr.ne_zero
-  have h₂ : (rowLatticeAt (B₂ ^ 539) A).index = B₂ ^ b.b * B₂ ^ b.e :=
+  have h₂ : (rowLatticeAt (B₂ ^ 218) A).index = B₂ ^ b.b * B₂ ^ b.e :=
     b.row_lattice_index hB.ne_zero
   rw [rowLatticeAt_index_congr A (giraudin_main_modulus_factor r B₂),
-    rowLatticeAt_crt (Nat.coprime_pow_primes 540 539 hr hB hrB), index_inf_eq_mul_of_coprime]
+    rowLatticeAt_crt (Nat.coprime_pow_primes 219 218 hr hB hrB), index_inf_eq_mul_of_coprime]
   · rw [h₁, h₂]
     ac_rfl
   · rw [h₁]
@@ -92,12 +93,12 @@ theorem giraudin_rowLattice_index {r B₂ : ℕ} (hr : r.Prime) (hB : B₂.Prime
 /-- Every multiple by `E` lies in the composite row lattice. -/
 theorem giraudin_rowLattice_multiple {r B₂ : ℕ} (hr : r.Prime) (hB : B₂.Prime) (hrB : r ≠ B₂)
     (A : Matrix (Fin 3) (Fin 3) ℤ)
-    (a : PrimePowerData r 540 (Matrix.transpose (matrixColumnResidues (r ^ 540) A)))
-    (b : PrimePowerData B₂ 539 (Matrix.transpose (matrixColumnResidues (B₂ ^ 539) A)))
+    (a : PrimePowerData r 219 (Matrix.transpose (matrixColumnResidues (r ^ 219) A)))
+    (b : PrimePowerData B₂ 218 (Matrix.transpose (matrixColumnResidues (B₂ ^ 218) A)))
     (v : Fin 3 → ℤ) :
     (r ^ a.e * B₂ ^ b.e) • v ∈ rowLatticeAt (giraudinMainModulus r B₂) A := by
   rw [rowLatticeAt_index_congr A (giraudin_main_modulus_factor r B₂),
-    rowLatticeAt_crt (Nat.coprime_pow_primes 540 539 hr hB hrB)]
+    rowLatticeAt_crt (Nat.coprime_pow_primes 219 218 hr hB hrB)]
   constructor
   · rw [mul_comm, mul_smul]
     exact AddSubgroup.nsmul_mem _ (a.multiple_mem_row_lattice v) _
@@ -107,7 +108,7 @@ theorem giraudin_rowLattice_multiple {r B₂ : ℕ} (hr : r.Prime) (hB : B₂.Pr
 /-- All rows of an integral orbit lift are in the integer row lattice. -/
 theorem giraudin_lift_rows_mem {r M B₂ q L : ℕ} [Fact r.Prime]
     [NeZero (giraudinMainModulus r B₂)] {shift : Fin 3 → ℤ}
-    {x : Fin 3 → GaloisField r 3} {u : Fin 3 → Fin 540 → Fin M}
+    {x : Fin 3 → GaloisField r 3} {u : Fin 3 → Fin 219 → Fin M}
     {a : Fin 3 → IntegerSampling.Box (L * (giraudinMainModulus r B₂ * q)) 3 shift}
     (ha : (fun i => IntegerSampling.residue (giraudinMainModulus r B₂) (a i)) ∈
         orbitFinset (MainGroup (giraudinMainModulus r B₂)) (giraudinSampleResidues B₂ x u))

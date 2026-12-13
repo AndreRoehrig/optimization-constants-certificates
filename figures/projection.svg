@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="649" viewBox="0 0 1080 649" role="img" aria-labelledby="title desc">
+<title id="title">From integer columns to points</title>
+<desc id="desc">A and A prime are on one ray from the origin and project to (1/5, 1/5). B and C project to (3/4, 1/4) and (1/4, 3/4). The triangle has area 3/20.</desc>
+<rect width="1080" height="649" fill="#ffffff"/>
+<g font-family="Liberation Sans, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="34" y="52" text-anchor="start" font-weight="700" font-size="35" fill="#122f43">From integer columns to points</text>
+<text x="1046" y="51" text-anchor="end" font-weight="400" font-size="22" fill="#425e70">Projection onto the unit square</text>
+<line x1="34" y1="78" x2="1046" y2="78" stroke="#ccdade" stroke-width="2"/>
+<text x="36" y="124" text-anchor="start" font-weight="700" font-size="26" fill="#122f43">Rays from the origin</text>
+<text x="592" y="124" text-anchor="start" font-weight="700" font-size="26" fill="#122f43">Divide by the height w</text>
+<line x1="548" y1="105" x2="548" y2="620" stroke="#ccdade" stroke-width="1.4"/>
+<polygon points="260.000,264.000 480.000,324.000 300.000,404.000 80.000,344.000" fill="#f0f7f8" stroke="#425e70" stroke-width="2"/>
+<line x1="315.0" y1="279.0" x2="135.0" y2="359.0" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="215.0" y1="284.0" x2="435.0" y2="344.0" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="370.0" y1="294.0" x2="190.0" y2="374.0" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="170.0" y1="304.0" x2="390.0" y2="364.0" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="425.0" y1="309.0" x2="245.0" y2="389.0" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="125.0" y1="324.0" x2="345.0" y2="384.0" stroke="#ccdade" stroke-width="1.4"/>
+<polygon points="268.000,292.000 380.000,329.000 180.000,339.000" fill="#fff5d7" stroke="#ad4424" stroke-width="2.5"/>
+<line x1="260.0" y1="584.0" x2="268.0" y2="292.0" stroke="#425e70" stroke-width="2.2" stroke-dasharray="7 7"/>
+<line x1="268.0" y1="292.0" x2="272.0" y2="146.0" stroke="#006e69" stroke-width="3"/>
+<circle cx="268.0" cy="292.0" r="7" fill="#ffffff" stroke="#006e69" stroke-width="2.8"/>
+<line x1="260.0" y1="584.0" x2="380.0" y2="329.0" stroke="#425e70" stroke-width="2.2" stroke-dasharray="7 7"/>
+<line x1="380.0" y1="329.0" x2="404.0" y2="278.0" stroke="#006e69" stroke-width="3"/>
+<circle cx="380.0" cy="329.0" r="7" fill="#ffffff" stroke="#006e69" stroke-width="2.8"/>
+<line x1="260.0" y1="584.0" x2="180.0" y2="339.0" stroke="#425e70" stroke-width="2.2" stroke-dasharray="7 7"/>
+<line x1="180.0" y1="339.0" x2="164.0" y2="290.0" stroke="#006e69" stroke-width="3"/>
+<circle cx="180.0" cy="339.0" r="7" fill="#ffffff" stroke="#006e69" stroke-width="2.8"/>
+<circle cx="268.0" cy="292.0" r="10" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="285.0" y="292.0" text-anchor="start" font-weight="700" font-size="24" fill="#122f43">A</text>
+<circle cx="272.0" cy="146.0" r="10" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="288.0" y="154.0" text-anchor="start" font-weight="700" font-size="24" fill="#122f43">A′</text>
+<circle cx="404.0" cy="278.0" r="10" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="416.0" y="269.0" text-anchor="start" font-weight="700" font-size="24" fill="#122f43">B</text>
+<circle cx="164.0" cy="290.0" r="10" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="154.0" y="279.0" text-anchor="end" font-weight="700" font-size="24" fill="#122f43">C</text>
+<text x="63" y="437" text-anchor="start" font-weight="400" font-size="21" fill="#425e70">w = 10</text>
+<line x1="119" y1="414" x2="156" y2="364" stroke="#425e70" stroke-width="1.8"/>
+<circle cx="260.0" cy="584.0" r="7" fill="#122f43" stroke="#ffffff" stroke-width="2"/>
+<text x="260" y="623" text-anchor="middle" font-weight="400" font-size="22" fill="#425e70">Origin</text>
+<line x1="622" y1="259.75" x2="1009" y2="259.75" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="718.75" y1="163" x2="718.75" y2="550" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="622" y1="356.5" x2="1009" y2="356.5" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="815.5" y1="163" x2="815.5" y2="550" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="622" y1="453.25" x2="1009" y2="453.25" stroke="#ccdade" stroke-width="1.4"/>
+<line x1="912.25" y1="163" x2="912.25" y2="550" stroke="#ccdade" stroke-width="1.4"/>
+<polygon points="622.000,163.000 1009.000,163.000 1009.000,550.000 622.000,550.000" fill="none" stroke="#425e70" stroke-width="2"/>
+<text x="610" y="556" text-anchor="end" font-weight="400" font-size="18" fill="#425e70">0</text>
+<text x="610" y="169" text-anchor="end" font-weight="400" font-size="18" fill="#425e70">1</text>
+<text x="1009" y="573" text-anchor="middle" font-weight="400" font-size="18" fill="#425e70">1</text>
+<polygon points="699.400,472.600 912.250,453.250 718.750,259.750" fill="#fff5d7" stroke="#ad4424" stroke-width="3"/>
+<circle cx="699.4" cy="472.6" r="15" fill="#ffffff" stroke="#006e69" stroke-width="2"/>
+<circle cx="699.4" cy="472.6" r="10" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="699.4" y="510.6" text-anchor="middle" font-weight="700" font-size="22" fill="#122f43">A and A′</text>
+<circle cx="912.25" cy="453.25" r="10" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="931.25" y="460.25" text-anchor="start" font-weight="700" font-size="22" fill="#122f43">B</text>
+<circle cx="718.75" cy="259.75" r="10" fill="#006e69" stroke="#ffffff" stroke-width="2"/>
+<text x="718.75" y="238.75" text-anchor="middle" font-weight="700" font-size="22" fill="#122f43">C</text>
+<text x="815" y="619" text-anchor="middle" font-weight="700" font-size="26" fill="#ad4424">Triangle area = 3/20</text>
+</g>
+</svg>

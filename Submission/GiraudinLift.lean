@@ -1,3 +1,4 @@
+/- Modified 2026 by André Röhrig for the 219-position construction. See NOTICE. -/
 /- Copyright (c) 2026 Max Petersen (@mvp593). Apache-2.0; see LICENSE and NOTICE. -/
 import Submission.CompositeDeterminant
 import Submission.GiraudinRows
@@ -65,9 +66,9 @@ source position matrix. The remaining arithmetic hypotheses of the composite
 obstruction can then be supplied independently. -/
 theorem map_integerDigitMatrix {p : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (d : Fin 3 → Fin 3 → ℕ → ℤ)
-    (hd : ∀ i j v, v < 540 → (d i j v : ZMod p) =
+    (hd : ∀ i j v, v < 219 → (d i j v : ZMod p) =
       (sourcePositionPolynomialMatrix p x i j).coeff v) :
-    (integerDigitMatrix 540 d).map
+    (integerDigitMatrix 219 d).map
       (Polynomial.map (Int.castRingHom (ZMod p))) = sourcePositionPolynomialMatrix p x := by
   apply Matrix.ext
   intro i j
@@ -89,12 +90,12 @@ theorem exclude_source_det {p : ℕ} [Fact p.Prime]
       sourcePositionPolynomialMatrix p x)
     (B : ℤ) (hB : 0 < B) (hrB : (p : ℤ) ∣ B)
     (L : Fin 3 → ℤ) (hL : ∀ i, 0 ≤ L i)
-    (hbase : 100 * (6 * (540 : ℤ)^2 * L 0 * L 1 * L 2) ≤ B - 1)
-    (hP : ∀ i j v, v < 540 → |(P i j).coeff v| ≤ L i)
+    (hbase : 100 * (6 * (219 : ℤ)^2 * L 0 * L 1 * L 2) ≤ B - 1)
+    (hP : ∀ i j v, v < 219 → |(P i j).coeff v| ≤ L i)
     (T : Matrix (Fin 3) (Fin 3) ℤ)
-    (hT : ∀ i j, T i j ≡ (P i j).eval B [ZMOD (p : ℤ) * B^539]) :
-    B^539 < 2 * |T.det| := by
-  have henc : ((P.det.coeff 539 : ℤ) : ZMod p) ≠ 0 := by
+    (hT : ∀ i j, T i j ≡ (P i j).eval B [ZMOD (p : ℤ) * B^218]) :
+    B^218 < 2 * |T.det| := by
+  have henc : ((P.det.coeff 218 : ℤ) : ZMod p) ≠ 0 := by
     rw [Heilbronn.CompositeWindow.cast_det_coeff, hmap]
     exact source_position_det_coeff_ne_zero_of_five_le p hp x h01 h02 h12
   exact Heilbronn.CompositeWindow.exclude_det hB hrB P L hL hbase hP henc T hT
@@ -293,17 +294,17 @@ theorem exclude_integerDigitMatrix {p : ℕ} [Fact p.Prime]
     (hp : 5 ≤ p) (x : Fin 3 → GaloisField p 3)
     (h01 : x 0 ≠ x 1) (h02 : x 0 ≠ x 2) (h12 : x 1 ≠ x 2)
     (d : Fin 3 → Fin 3 → ℕ → ℤ)
-    (hd : ∀ i j v, v < 540 → (d i j v : ZMod p) =
+    (hd : ∀ i j v, v < 219 → (d i j v : ZMod p) =
       (sourcePositionPolynomialMatrix p x i j).coeff v)
     (B : ℤ) (hB : 0 < B) (hrB : (p : ℤ) ∣ B)
     (L : Fin 3 → ℤ) (hL : ∀ i, 0 ≤ L i)
-    (hbase : 100 * (6 * (540 : ℤ)^2 * L 0 * L 1 * L 2) ≤ B - 1)
-    (hdigit : ∀ i j v, v < 540 → |d i j v| ≤ L i) :
-    B^539 < 2 * |(integerDigitEvaluationMatrix 540 B d).det| := by
-  exact exclude_source_det hp x h01 h02 h12 (integerDigitMatrix 540 d)
+    (hbase : 100 * (6 * (219 : ℤ)^2 * L 0 * L 1 * L 2) ≤ B - 1)
+    (hdigit : ∀ i j v, v < 219 → |d i j v| ≤ L i) :
+    B^218 < 2 * |(integerDigitEvaluationMatrix 219 B d).det| := by
+  exact exclude_source_det hp x h01 h02 h12 (integerDigitMatrix 219 d)
     (map_integerDigitMatrix x d hd) B hB hrB L hL hbase
-    (fun i j v _ => integerDigitMatrix_coeff_bound 540 d L hL hdigit i j v)
-    (integerDigitEvaluationMatrix 540 B d) (by intro i j; rfl)
+    (fun i j v _ => integerDigitMatrix_coeff_bound 219 d L hL hdigit i j v)
+    (integerDigitEvaluationMatrix 219 B d) (by intro i j; rfl)
 
 /-- Applying the determinant obstruction to the least-positive integer lifts
 of all source coefficients. The coefficient congruence and digit-size
@@ -312,8 +313,8 @@ theorem exclude_positiveSourceMatrix {p : ℕ} [Fact p.Prime]
     (hp : 5 ≤ p) (x : Fin 3 → GaloisField p 3)
     (h01 : x 0 ≠ x 1) (h02 : x 0 ≠ x 2) (h12 : x 1 ≠ x 2)
     (B : ℤ) (hB : 0 < B) (hpB : (p : ℤ) ∣ B)
-    (hbase : 100 * (6 * (540 : ℤ)^2 * (p : ℤ)^3) ≤ B - 1) :
-    B^539 < 2 * |(integerDigitEvaluationMatrix 540 B
+    (hbase : 100 * (6 * (219 : ℤ)^2 * (p : ℤ)^3) ≤ B - 1) :
+    B^218 < 2 * |(integerDigitEvaluationMatrix 219 B
       (positiveSourceDigits x)).det| := by
   apply exclude_integerDigitMatrix hp x h01 h02 h12 (positiveSourceDigits x)
     (fun i j v _ => positiveSourceDigits_cast x i j v) B hB hpB
@@ -1349,10 +1350,10 @@ theorem sourceThirdDigit_two_full_residue_all_minors_card_le
 
 /-- The finite space of independent row-three digit choices, one per column
 and position. -/
-abbrev GiraudinDigitSample (M : ℕ) := Fin 3 → Fin 540 → Fin M
+abbrev GiraudinDigitSample (M : ℕ) := Fin 3 → Fin 219 → Fin M
 
 theorem giraudinDigitSample_card (M : ℕ) :
-    Nat.card (GiraudinDigitSample M) = M ^ (3 * 540) := by
+    Nat.card (GiraudinDigitSample M) = M ^ (3 * 219) := by
   simp [GiraudinDigitSample, ← pow_mul, Nat.mul_comm]
 
 /-- Splitting a range whose length is divisible by `p` into quotient and
@@ -1398,18 +1399,18 @@ theorem fin_mod_fiber_card (p M : ℕ) (h : p ∣ M) (a : Fin p) :
     _ = Fintype.card (Fin (M / p)) := Fintype.card_congr f
     _ = M / p := by simp
 
-theorem giraudinM_divisible (p : ℕ) : p ∣ 4800 * 540^2 * p^3 := by
-  refine ⟨4800 * 540^2 * p^2, ?_⟩
+theorem giraudinM_divisible (p : ℕ) : p ∣ 4800 * 219^2 * p^3 := by
+  refine ⟨4800 * 219^2 * p^2, ?_⟩
   ring
 
 theorem giraudinM_quotient (p : ℕ) (hp : 0 < p) :
-    (4800 * 540^2 * p^3) / p = 4800 * 540^2 * p^2 := by
-  rw [show 4800 * 540^2 * p^3 = (4800 * 540^2 * p^2) * p by ring]
+    (4800 * 219^2 * p^3) / p = 4800 * 219^2 * p^2 := by
+  rw [show 4800 * 219^2 * p^3 = (4800 * 219^2 * p^2) * p by ring]
   exact Nat.mul_div_left _ hp
 
 theorem giraudinM_mod_fiber_card (p : ℕ) (hp : 0 < p) (a : Fin p) :
-    Fintype.card {m : Fin (4800 * 540^2 * p^3) // m.val % p = a.val} =
-      4800 * 540^2 * p^2 := by
+    Fintype.card {m : Fin (4800 * 219^2 * p^3) // m.val % p = a.val} =
+      4800 * 219^2 * p^2 := by
   rw [fin_mod_fiber_card p _ (giraudinM_divisible p) a, giraudinM_quotient p hp]
 
 /-- A fresh row-three digit remains uniform after any nonconstant affine
@@ -2168,9 +2169,9 @@ theorem card_subtype_le_card_base_mul_of_equiv_fibers
 /-- Split a two-column digit array into its pair of digits at one position
 and all remaining digits. The complement coordinates are represented by a
 subtype, so no dummy sample choices are introduced at the removed position. -/
-def giraudin_split_rest_at_position (M : ℕ) (a : Fin 540) :
-    (Fin 2 → Fin 540 → Fin M) ≃
-      (Fin 2 → Fin M) × (Fin 2 → {v : Fin 540 // v ≠ a} → Fin M) where
+def giraudin_split_rest_at_position (M : ℕ) (a : Fin 219) :
+    (Fin 2 → Fin 219 → Fin M) ≃
+      (Fin 2 → Fin M) × (Fin 2 → {v : Fin 219 // v ≠ a} → Fin M) where
   toFun rest := (fun i => rest i a, fun i v => rest i v.val)
   invFun split i v := if h : v = a then split.1 i else split.2 i ⟨v, h⟩
   left_inv rest := by
@@ -2974,25 +2975,25 @@ theorem giraudin_adaptive_joint_tail_function_probability_le_left_assoc
 
 /-- Join one conditioned column of sample digits to two independent
 remaining columns. -/
-def giraudinJoinFirst {M : ℕ} (first : Fin 540 → Fin M)
-    (rest : Fin 2 → Fin 540 → Fin M) : Fin 3 → Fin 540 → Fin M :=
+def giraudinJoinFirst {M : ℕ} (first : Fin 219 → Fin M)
+    (rest : Fin 2 → Fin 219 → Fin M) : Fin 3 → Fin 219 → Fin M :=
   fun col v => if h : col.val = 0 then first v else
     rest ⟨col.val - 1, by have := col.isLt; omega⟩ v
 
 @[simp]
-theorem giraudinJoinFirst_zero {M : ℕ} (first : Fin 540 → Fin M)
-    (rest : Fin 2 → Fin 540 → Fin M) (v : Fin 540) :
+theorem giraudinJoinFirst_zero {M : ℕ} (first : Fin 219 → Fin M)
+    (rest : Fin 2 → Fin 219 → Fin M) (v : Fin 219) :
     giraudinJoinFirst first rest 0 v = first v := by
   simp [giraudinJoinFirst]
 
 @[simp]
-theorem giraudinJoinFirst_succ {M : ℕ} (first : Fin 540 → Fin M)
-    (rest : Fin 2 → Fin 540 → Fin M) (i : Fin 2) (v : Fin 540) :
+theorem giraudinJoinFirst_succ {M : ℕ} (first : Fin 219 → Fin M)
+    (rest : Fin 2 → Fin 219 → Fin M) (i : Fin 2) (v : Fin 219) :
     giraudinJoinFirst first rest i.succ v = rest i v := by
   simp [giraudinJoinFirst]
 
 theorem giraudinJoinFirst_of_split {M : ℕ}
-    (u : Fin 3 → Fin 540 → Fin M) :
+    (u : Fin 3 → Fin 219 → Fin M) :
     giraudinJoinFirst (u 0) (fun i => u i.succ) = u := by
   funext i
   refine Fin.cases ?_ (fun i => ?_) i
@@ -3002,8 +3003,8 @@ theorem giraudinJoinFirst_of_split {M : ℕ}
     simp [giraudinJoinFirst]
 
 def giraudin_split_first (M : ℕ) :
-    (Fin 3 → Fin 540 → Fin M) ≃
-      (Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M) where
+    (Fin 3 → Fin 219 → Fin M) ≃
+      (Fin 219 → Fin M) × (Fin 2 → Fin 219 → Fin M) where
   toFun u := (u 0, fun i => u i.succ)
   invFun z := giraudinJoinFirst z.1 z.2
   left_inv := giraudinJoinFirst_of_split
@@ -3020,8 +3021,8 @@ least-positive representatives, while each row-three position has an
 independent `Fin M` choice. -/
 noncomputable def giraudinSampleDigits {p M : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3)
-    (u : Fin 3 → Fin 540 → Fin M) : Fin 3 → Fin 3 → ℕ → ℤ :=
-  fun i j v => if hv : v < 540 then
+    (u : Fin 3 → Fin 219 → Fin M) : Fin 3 → Fin 3 → ℕ → ℤ :=
+  fun i j v => if hv : v < 219 then
     if i = 2 then sourceThirdDigit x j v (u j ⟨v, hv⟩)
     else positiveSourceDigits x i j v else 0
 
@@ -3030,19 +3031,19 @@ prime-power modulus. The underlying three columns are indexed by the ordered
 labels, and one column may be fixed while the other two vary independently. -/
 noncomputable def giraudinResidueMatrix {p M q : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M) :
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M) :
     Matrix (Fin 3) (Fin 3) (ZMod q) :=
-  (integerDigitEvaluationMatrix 540 B
+  (integerDigitEvaluationMatrix 219 B
     (giraudinSampleDigits x (giraudinJoinFirst first rest))).map
       (Int.castRingHom (ZMod q))
 
 @[simp]
 theorem giraudinResidueMatrix_apply {p M q : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M)
     (i j : Fin 3) :
     giraudinResidueMatrix x B first rest i j =
-      ((∑ v ∈ Finset.range 540,
+      ((∑ v ∈ Finset.range 219,
         giraudinSampleDigits x (giraudinJoinFirst first rest) i j v * B^v : ℤ) : ZMod q) := by
   simp [giraudinResidueMatrix, integerDigitEvaluationMatrix,
     integerDigitPolynomial, Polynomial.eval_finsetSum, Polynomial.eval_monomial]
@@ -3054,12 +3055,12 @@ set_option maxHeartbeats 1000000 in
 theorem giraudin_mixed_actual_tail_function_probability_le
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 540 → Fin M) (pivotInvP : ZMod (p ^ K))
-    (hM : 0 < M) (hj : j ≤ 540) (hphase : j + ell ≤ 540)
+    (first : Fin 219 → Fin M) (pivotInvP : ZMod (p ^ K))
+    (hM : 0 < M) (hj : j ≤ 219) (hphase : j + ell ≤ 219)
     (hwidth : p * M < q) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂)
-    (reference : Fin 2 → Fin 540 → Fin M) :
+    (reference : Fin 2 → Fin 219 → Fin M) :
     let base : Fin 2 → ℤ := fun i =>
-      ∑ u ∈ Finset.range 540,
+      ∑ u ∈ Finset.range 219,
         positiveSourceDigits x 2 i.succ u * ((p : ℤ) * (B₂ : ℤ)) ^ u
     let target : Fin 2 → ℤ := fun i =>
       (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -3085,10 +3086,10 @@ theorem giraudin_mixed_actual_tail_function_probability_le
           ((p : ℤ) ^ (history.length + 1) * (B₂ : ℤ) ^ history.length) ≡
           y history i [ZMOD (p : ℤ) ^ (history.length + 2)]
       else True
-    letI : DecidablePred (fun f : Fin 540 → (Fin 2 → Fin M) =>
+    letI : DecidablePred (fun f : Fin 219 → (Fin 2 → Fin M) =>
       AdaptiveList ok ((List.ofFn f).reverse)) := Classical.decPred _
-    (Fintype.card {f : Fin 540 → (Fin 2 → Fin M) //
-      AdaptiveList ok ((List.ofFn f).reverse)} : ℚ) / (M : ℚ) ^ 1080 ≤
+    (Fintype.card {f : Fin 219 → (Fin 2 → Fin M) //
+      AdaptiveList ok ((List.ofFn f).reverse)} : ℚ) / (M : ℚ) ^ 438 ≤
         (1 / (M : ℚ)) ^ (2 * j) * (1 / (p : ℚ)) ^ (2 * ell) := by
   classical
   let j' := j + ell + 1
@@ -3096,7 +3097,7 @@ theorem giraudin_mixed_actual_tail_function_probability_le
     dsimp [j']
     omega
   let base : Fin 2 → ℤ := fun i =>
-    ∑ u ∈ Finset.range 540,
+    ∑ u ∈ Finset.range 219,
       positiveSourceDigits x 2 i.succ u * ((p : ℤ) * (B₂ : ℤ)) ^ u
   let target : Fin 2 → ℤ := fun i =>
     (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -3122,13 +3123,13 @@ theorem giraudin_mixed_actual_tail_function_probability_le
         ((p : ℤ) ^ (history.length + 1) * (B₂ : ℤ) ^ history.length) ≡
         y history i [ZMOD (p : ℤ) ^ (history.length + 2)]
     else True
-  letI : DecidablePred (fun f : Fin 540 → (Fin 2 → Fin M) =>
+  letI : DecidablePred (fun f : Fin 219 → (Fin 2 → Fin M) =>
     AdaptiveList ok ((List.ofFn f).reverse)) := Classical.decPred _
   have hprob := giraudin_adaptive_joint_tail_function_probability_le
-    p q M B₂ 540 j j' x Fin.succ hM hwidth hdiv hB hj (by dsimp [j']; omega)
+    p q M B₂ 219 j j' x Fin.succ hM hwidth hdiv hB hj (by dsimp [j']; omega)
     qTarget c y
-  change (Fintype.card {f : Fin 540 → (Fin 2 → Fin M) //
-      AdaptiveList ok ((List.ofFn f).reverse)} : ℚ) / (M : ℚ) ^ 1080 ≤ _
+  change (Fintype.card {f : Fin 219 → (Fin 2 → Fin M) //
+      AdaptiveList ok ((List.ofFn f).reverse)} : ℚ) / (M : ℚ) ^ 438 ≤ _
   simpa only [hmax] using hprob
 
 /- The concrete mixed-tail subtype has an exact integer cardinality bound.
@@ -3139,12 +3140,12 @@ set_option maxHeartbeats 1000000 in
 theorem giraudin_mixed_actual_tail_function_card_le
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 540 → Fin M) (pivotInvP : ZMod (p ^ K))
-    (hM : 0 < M) (hj : j ≤ 540) (hphase : j + ell ≤ 540)
+    (first : Fin 219 → Fin M) (pivotInvP : ZMod (p ^ K))
+    (hM : 0 < M) (hj : j ≤ 219) (hphase : j + ell ≤ 219)
     (hwidth : p * M < q) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂)
-    (reference : Fin 2 → Fin 540 → Fin M) :
+    (reference : Fin 2 → Fin 219 → Fin M) :
     let base : Fin 2 → ℤ := fun i =>
-      ∑ u ∈ Finset.range 540,
+      ∑ u ∈ Finset.range 219,
         positiveSourceDigits x 2 i.succ u * ((p : ℤ) * (B₂ : ℤ)) ^ u
     let target : Fin 2 → ℤ := fun i =>
       (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -3170,11 +3171,11 @@ theorem giraudin_mixed_actual_tail_function_card_le
           ((p : ℤ) ^ (history.length + 1) * (B₂ : ℤ) ^ history.length) ≡
           y history i [ZMOD (p : ℤ) ^ (history.length + 2)]
       else True
-    letI : DecidablePred (fun f : Fin 540 → (Fin 2 → Fin M) =>
+    letI : DecidablePred (fun f : Fin 219 → (Fin 2 → Fin M) =>
       AdaptiveList ok ((List.ofFn f).reverse)) := Classical.decPred _
-    Fintype.card {f : Fin 540 → (Fin 2 → Fin M) //
+    Fintype.card {f : Fin 219 → (Fin 2 → Fin M) //
       AdaptiveList ok ((List.ofFn f).reverse)} ≤
-        (M / p) ^ (2 * ell) * M ^ (2 * (540 - (j + ell))) := by
+        (M / p) ^ (2 * ell) * M ^ (2 * (219 - (j + ell))) := by
   classical
   let ell' : ℕ := j + ell + 1
   have hmax : max (ell' - (j + 1)) 0 = ell := by
@@ -3187,7 +3188,7 @@ theorem giraudin_mixed_actual_tail_function_card_le
           (reference i ⟨history.length, Nat.lt_of_lt_of_le hlen hj⟩) : ZMod q)
     else 0
   let base : Fin 2 → ℤ := fun i =>
-    ∑ u ∈ Finset.range 540,
+    ∑ u ∈ Finset.range 219,
       positiveSourceDigits x 2 i.succ u * ((p : ℤ) * (B₂ : ℤ)) ^ u
   let target : Fin 2 → ℤ := fun i =>
     (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -3208,7 +3209,7 @@ theorem giraudin_mixed_actual_tail_function_card_le
         y history i [ZMOD (p : ℤ) ^ (history.length + 2)]
     else True
   have hcount := giraudin_adaptive_joint_tail_function_card_le
-    p q M B₂ 540 j ell' x Fin.succ hM hwidth hdiv hB hj
+    p q M B₂ 219 j ell' x Fin.succ hM hwidth hdiv hB hj
     (by dsimp [ell']; omega) qTarget c y
   simpa only [hmax] using hcount
 
@@ -3218,7 +3219,7 @@ theorem giraudin_mixed_actual_tail_function_card_le
 column; changing either remaining sample column leaves it unchanged. -/
 theorem giraudin_first_column_independent_rest {p M q : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B : ℤ)
-    (first : Fin 540 → Fin M) (rest₁ rest₂ : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest₁ rest₂ : Fin 2 → Fin 219 → Fin M)
     (i : Fin 3) :
     giraudinResidueMatrix (q := q) x B first rest₁ i 0 =
       giraudinResidueMatrix (q := q) x B first rest₂ i 0 := by
@@ -3229,7 +3230,7 @@ column; changing either of the remaining columns cannot invalidate its unit
 witness. -/
 theorem giraudin_pivot_entry_independent_rest {p M q : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B : ℤ)
-    (first : Fin 540 → Fin M) (rest₁ rest₂ : Fin 2 → Fin 540 → Fin M) :
+    (first : Fin 219 → Fin M) (rest₁ rest₂ : Fin 2 → Fin 219 → Fin M) :
     giraudinResidueMatrix (q := q) x B first rest₁ 0 0 =
       giraudinResidueMatrix (q := q) x B first rest₂ 0 0 := by
   exact giraudin_first_column_independent_rest x B first rest₁ rest₂ 0
@@ -3238,10 +3239,10 @@ theorem giraudin_pivot_entry_independent_rest {p M q : ℕ} [Fact p.Prime]
 relabels the columns of the digit array. -/
 theorem giraudinSampleDigits_relabel_columns {p M : ℕ} [Fact p.Prime]
     (σ : Equiv.Perm (Fin 3)) (x : Fin 3 → GaloisField p 3)
-    (u : Fin 3 → Fin 540 → Fin M) (i j : Fin 3) (v : ℕ) :
+    (u : Fin 3 → Fin 219 → Fin M) (i j : Fin 3) (v : ℕ) :
     giraudinSampleDigits (fun k => x (σ k)) (fun k => u (σ k)) i j v =
       giraudinSampleDigits x u i (σ j) v := by
-  by_cases hv : v < 540
+  by_cases hv : v < 219
   · simp [giraudinSampleDigits, sourceThirdDigit, hv, positiveSourceDigits,
       sourcePositionPolynomialMatrix, row2OptionTerm, row2OptionPosition]
   · simp [giraudinSampleDigits, hv]
@@ -3252,7 +3253,7 @@ set_option maxHeartbeats 1000000 in
 columns is obtained by the same column permutation. -/
 theorem giraudinResidueMatrix_relabel_columns {p M q : ℕ} [Fact p.Prime]
     (σ : Equiv.Perm (Fin 3)) (x : Fin 3 → GaloisField p 3)
-    (u : Fin 3 → Fin 540 → Fin M) (B : ℤ) (r c : Fin 3) :
+    (u : Fin 3 → Fin 219 → Fin M) (B : ℤ) (r c : Fin 3) :
     giraudinResidueMatrix (q := q) (fun k => x (σ k)) B
       ((fun k => u (σ k)) 0) (fun i => (fun k => u (σ k)) i.succ) r c =
     giraudinResidueMatrix (q := q) x B (u 0) (fun i => u i.succ) r (σ c) := by
@@ -3287,7 +3288,7 @@ set_option maxHeartbeats 1000000 in
 /-- The actual all-minors event on the three independently sampled columns. -/
 def giraudinActualEvent {p M K : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B : ℤ)
-    (u : Fin 3 → Fin 540 → Fin M) : Prop :=
+    (u : Fin 3 → Fin 219 → Fin M) : Prop :=
   ∀ r s v w, r ≠ s → v ≠ w →
     giraudinResidueMatrix (q := p ^ K) x B (u 0) (fun i => u i.succ) r v *
       giraudinResidueMatrix (q := p ^ K) x B (u 0) (fun i => u i.succ) s w =
@@ -3298,7 +3299,7 @@ def giraudinActualEvent {p M K : ℕ} [Fact p.Prime]
 sampled columns preserves the all-minors event. -/
 theorem giraudin_actual_event_relabel_columns {p M K : ℕ} [Fact p.Prime]
     (σ : Equiv.Perm (Fin 3)) (x : Fin 3 → GaloisField p 3)
-    (u : Fin 3 → Fin 540 → Fin M) (B : ℤ) :
+    (u : Fin 3 → Fin 219 → Fin M) (B : ℤ) :
     (∀ r s v w, r ≠ s → v ≠ w →
       giraudinResidueMatrix (q := p ^ K) (fun k => x (σ k)) B
         ((fun k => u (σ k)) 0) (fun i => (fun k => u (σ k)) i.succ) r v *
@@ -3322,19 +3323,19 @@ theorem giraudin_actual_event_relabel_columns {p M K : ℕ} [Fact p.Prime]
 all-minors event under the corresponding relabeling of source labels. -/
 theorem giraudin_actual_event_card_relabel_columns {p M K : ℕ} [Fact p.Prime]
     (σ : Equiv.Perm (Fin 3)) (x : Fin 3 → GaloisField p 3) (B : ℤ) :
-    let Event : (Fin 3 → Fin 540 → Fin M) → Prop :=
+    let Event : (Fin 3 → Fin 219 → Fin M) → Prop :=
       giraudinActualEvent (K := K) x B
-    let Event' : (Fin 3 → Fin 540 → Fin M) → Prop :=
+    let Event' : (Fin 3 → Fin 219 → Fin M) → Prop :=
       giraudinActualEvent (K := K) (fun k => x (σ k)) B
     letI : DecidablePred Event := Classical.decPred _
     letI : DecidablePred Event' := Classical.decPred _
     Fintype.card {u // Event u} = Fintype.card {u // Event' u} := by
   classical
-  let Event : (Fin 3 → Fin 540 → Fin M) → Prop :=
+  let Event : (Fin 3 → Fin 219 → Fin M) → Prop :=
     giraudinActualEvent (K := K) x B
-  let Event' : (Fin 3 → Fin 540 → Fin M) → Prop :=
+  let Event' : (Fin 3 → Fin 219 → Fin M) → Prop :=
     giraudinActualEvent (K := K) (fun k => x (σ k)) B
-  let e : (Fin 3 → Fin 540 → Fin M) ≃ (Fin 3 → Fin 540 → Fin M) := {
+  let e : (Fin 3 → Fin 219 → Fin M) ≃ (Fin 3 → Fin 219 → Fin M) := {
     toFun := fun u i => u (σ i)
     invFun := fun u i => u (σ.symm i)
     left_inv := by intro u; funext i v; simp
@@ -3350,7 +3351,7 @@ and the top-row entry uses deterministic source digits. -/
 theorem giraudin_rank_one_target_rest_independent
     {p M q : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B : ℤ)
-    (first : Fin 540 → Fin M) (rest rest' : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest rest' : Fin 2 → Fin 219 → Fin M)
     (i : Fin 2) :
     (giraudinResidueMatrix (q := q) x B first rest 2 0,
       giraudinResidueMatrix (q := q) x B first rest 0 i.succ) =
@@ -3368,7 +3369,7 @@ rows, not on either of the remaining random columns. -/
 theorem giraudin_actual_minor_event_fixes_bottom_entries
     {p M q : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M)
     (pivotInv : ZMod q)
     (hinv : pivotInv * giraudinResidueMatrix (q := q) x B first rest 0 0 = 1)
     (hminor : ∀ r s u v, r ≠ s → u ≠ v →
@@ -3390,7 +3391,7 @@ bridge needed before applying the adaptive source-prime count. -/
 theorem giraudin_actual_minor_event_fixes_expansions
     {p M q : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M)
     (pivotInv : ZMod q)
     (hinv : pivotInv * giraudinResidueMatrix (q := q) x B first rest 0 0 = 1)
     (hminor : ∀ r s u v, r ≠ s → u ≠ v →
@@ -3399,7 +3400,7 @@ theorem giraudin_actual_minor_event_fixes_expansions
       giraudinResidueMatrix (q := q) x B first rest r v *
         giraudinResidueMatrix (q := q) x B first rest s u) :
     ∀ i : Fin 2,
-      ((∑ v ∈ Finset.range 540,
+      ((∑ v ∈ Finset.range 219,
         giraudinSampleDigits x (giraudinJoinFirst first rest) 2 i.succ v * B^v : ℤ) : ZMod q) =
         (pivotInv * giraudinResidueMatrix (q := q) x B first rest 2 0) *
           giraudinResidueMatrix (q := q) x B first rest 0 i.succ := by
@@ -3416,7 +3417,7 @@ lemma. -/
 theorem giraudin_actual_minor_event_implies_fresh_digits
     {p M K a : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M)
     (pivotInv : ZMod (p ^ K))
     (hinv : pivotInv * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first rest 0 0 = 1)
@@ -3425,13 +3426,13 @@ theorem giraudin_actual_minor_event_implies_fresh_digits
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s v =
       giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r v *
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s u)
-    (hM : 0 < M) (ha : a < 540) (hscale : a + 2 ≤ K) :
+    (hM : 0 < M) (ha : a < 219) (hscale : a + 2 ≤ K) :
     ∀ i : Fin 2,
-      (∑ u ∈ Finset.range 540,
+      (∑ u ∈ Finset.range 219,
         positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u) +
         (∑ u ∈ Finset.range a,
           (p : ℤ) ^ (u + 1) *
-            ((if hu : u < 540 then rest i ⟨u, hu⟩ else ⟨0, hM⟩).val : ℤ) *
+            ((if hu : u < 219 then rest i ⟨u, hu⟩ else ⟨0, hM⟩).val : ℤ) *
               B₂ ^ u) +
         (rest i ⟨a, ha⟩).val * (p : ℤ) ^ (a + 1) * B₂ ^ a ≡
           (((pivotInv * giraudinResidueMatrix (q := p ^ K) x
@@ -3449,24 +3450,24 @@ theorem giraudin_actual_minor_event_implies_fresh_digits
         first rest 0 i.succ
   have hmod := int_modEq_zmod_val
     (pow_ne_zero K (Fact.out : Nat.Prime p).ne_zero)
-    (∑ v ∈ Finset.range 540,
+    (∑ v ∈ Finset.range 219,
       giraudinSampleDigits x (giraudinJoinFirst first rest) 2 i.succ v *
         ((p : ℤ) * B₂)^v) target (by simpa [target] using hfull i)
   have hexp :
-      (∑ v ∈ Finset.range 540,
+      (∑ v ∈ Finset.range 219,
         giraudinSampleDigits x (giraudinJoinFirst first rest) 2 i.succ v *
           ((p : ℤ) * B₂)^v) =
-      ∑ v ∈ Finset.range 540,
+      ∑ v ∈ Finset.range 219,
         sourceThirdDigit x i.succ v
-          (if hv : v < 540 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
+          (if hv : v < 219 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
           ((p : ℤ) * B₂)^v := by
     apply Finset.sum_congr rfl
     intro v hv
     simp [giraudinSampleDigits, giraudinJoinFirst, Finset.mem_range.mp hv]
   have hmod' :
-      (∑ v ∈ Finset.range 540,
+      (∑ v ∈ Finset.range 219,
         sourceThirdDigit x i.succ v
-          (if hv : v < 540 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
+          (if hv : v < 219 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
           ((p : ℤ) * B₂)^v) ≡ (target.val : ℤ) [ZMOD (p : ℤ) ^ K] := by
     rw [← hexp]
     exact hmod
@@ -3482,7 +3483,7 @@ set_option maxRecDepth 10000 in
 theorem giraudin_actual_minor_event_implies_uniform_fresh_digits
     {p M K : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M)
     (pivotInv : ZMod (p ^ K))
     (hinv : pivotInv * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first rest 0 0 = 1)
@@ -3492,12 +3493,12 @@ theorem giraudin_actual_minor_event_implies_uniform_fresh_digits
       giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r v *
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s u)
     (hM : 0 < M) :
-    ∀ i : Fin 2, ∀ (a : ℕ) (ha : a < 540) (_hscale : a + 2 ≤ K),
-      (∑ u ∈ Finset.range 540,
+    ∀ i : Fin 2, ∀ (a : ℕ) (ha : a < 219) (_hscale : a + 2 ≤ K),
+      (∑ u ∈ Finset.range 219,
         positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u) +
         (∑ u ∈ Finset.range a,
           (p : ℤ) ^ (u + 1) *
-            ((if hu : u < 540 then rest i ⟨u, hu⟩ else ⟨0, hM⟩).val : ℤ) * B₂ ^ u) +
+            ((if hu : u < 219 then rest i ⟨u, hu⟩ else ⟨0, hM⟩).val : ℤ) * B₂ ^ u) +
         (rest i ⟨a, by omega⟩).val * (p : ℤ) ^ (a + 1) * B₂ ^ a ≡
           (((pivotInv * giraudinResidueMatrix (q := p ^ K) x
             ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 2 0) *
@@ -3537,7 +3538,7 @@ two sampled columns. The auxiliary-prime phase is still handled separately. -/
 theorem giraudin_actual_minor_event_implies_source_adaptive
     {p M K : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M)
     (pivotInv : ZMod (p ^ K))
     (hinv : pivotInv * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first rest 0 0 = 1)
@@ -3547,9 +3548,9 @@ theorem giraudin_actual_minor_event_implies_source_adaptive
       giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r v *
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s u)
     (hM : 0 < M) (hK : 1262 ≤ K) :
-    let f : Fin 540 → Fin 2 → Fin M := fun a i => rest i a
+    let f : Fin 219 → Fin 2 → Fin M := fun a i => rest i a
     let base : Fin 2 → ℤ := fun i =>
-      ∑ u ∈ Finset.range 540,
+      ∑ u ∈ Finset.range 219,
         positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
     let target : Fin 2 → ℤ := fun i =>
       (((pivotInv * giraudinResidueMatrix (q := p ^ K) x
@@ -3563,9 +3564,9 @@ theorem giraudin_actual_minor_event_implies_source_adaptive
           target i [ZMOD (p : ℤ) ^ (history.length + 2)]
     AdaptiveList ok ((List.ofFn f).reverse) := by
   classical
-  let f : Fin 540 → Fin 2 → Fin M := fun a i => rest i a
+  let f : Fin 219 → Fin 2 → Fin M := fun a i => rest i a
   let base : Fin 2 → ℤ := fun i =>
-    ∑ u ∈ Finset.range 540,
+    ∑ u ∈ Finset.range 219,
       positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
   let target : Fin 2 → ℤ := fun i =>
     (((pivotInv * giraudinResidueMatrix (q := p ^ K) x
@@ -3577,7 +3578,7 @@ theorem giraudin_actual_minor_event_implies_source_adaptive
     ∀ i, (base i + adaptiveHistoryWeightedSum (p : ℤ) B₂ history default i) +
       (choice i).val * (p : ℤ) ^ (history.length + 1) * B₂ ^ history.length ≡
         target i [ZMOD (p : ℤ) ^ (history.length + 2)]
-  have hsource : ∀ a : Fin 540, ∀ i : Fin 2,
+  have hsource : ∀ a : Fin 219, ∀ i : Fin 2,
       base i +
           (∑ u : Fin a,
             (p : ℤ) ^ (u.val + 1) *
@@ -3593,7 +3594,7 @@ theorem giraudin_actual_minor_event_implies_source_adaptive
     simpa [base, target, f, default] using hlocal'
   have hpos := adaptivePrefixRev_fresh_ok_of_source
     (p := p) B₂ f default base target hsource
-  exact adaptiveList_reverse_ofFn_of_positional ok 540 f (by
+  exact adaptiveList_reverse_ofFn_of_positional ok 219 f (by
     intro a i
     simpa [ok, base, target, f, default, adaptivePrefixRev] using hpos a i)
 
@@ -3602,7 +3603,7 @@ remaining-column fiber: they depend only on the fixed first column. -/
 theorem giraudin_actual_fresh_digit_target_fixed_on_fiber
     {p M K : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M)
     (pivotInv : ZMod (p ^ K)) (hM : 0 < M) (i : Fin 2) :
     (pivotInv * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first rest 2 0) *
@@ -3625,7 +3626,7 @@ fresh digits. -/
 theorem giraudin_actual_minor_event_fixes_uniform_expansions
     {p M K : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M)
     (pivotInv : ZMod (p ^ K)) (hM : 0 < M)
     (hinv : pivotInv * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first rest 0 0 = 1)
@@ -3635,9 +3636,9 @@ theorem giraudin_actual_minor_event_fixes_uniform_expansions
       giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r v *
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s u) :
     ∀ i : Fin 2,
-      (∑ v ∈ Finset.range 540,
+      (∑ v ∈ Finset.range 219,
         sourceThirdDigit x i.succ v
-          (if hv : v < 540 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
+          (if hv : v < 219 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
           ((p : ℤ) * B₂)^v) ≡
         (((pivotInv * giraudinResidueMatrix (q := p ^ K) x
           ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 2 0) *
@@ -3651,7 +3652,7 @@ theorem giraudin_actual_minor_event_fixes_uniform_expansions
     x B₂ first rest pivotInv hM i
   have hmod := int_modEq_zmod_val
     (pow_ne_zero K (Fact.out : Nat.Prime p).ne_zero)
-    (∑ v ∈ Finset.range 540,
+    (∑ v ∈ Finset.range 219,
       giraudinSampleDigits x (giraudinJoinFirst first rest) 2 i.succ v *
         ((p : ℤ) * B₂)^v)
     ((pivotInv * giraudinResidueMatrix (q := p ^ K) x
@@ -3660,12 +3661,12 @@ theorem giraudin_actual_minor_event_fixes_uniform_expansions
         first (fun _ _ => ⟨0, hM⟩) 0 i.succ)
     ((hfull i).trans hfixed)
   have hexp :
-      (∑ v ∈ Finset.range 540,
+      (∑ v ∈ Finset.range 219,
         giraudinSampleDigits x (giraudinJoinFirst first rest) 2 i.succ v *
           ((p : ℤ) * B₂)^v) =
-      ∑ v ∈ Finset.range 540,
+      ∑ v ∈ Finset.range 219,
         sourceThirdDigit x i.succ v
-          (if hv : v < 540 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
+          (if hv : v < 219 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
           ((p : ℤ) * B₂)^v := by
     apply Finset.sum_congr rfl
     intro v hv
@@ -3681,12 +3682,12 @@ combine the source-prime event with the auxiliary-prime prefix condition. -/
 theorem giraudin_actual_source_event_fresh_fiber_card_le
     {p M K a : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 540 → Fin M) (base : Fin 2 → Fin 540 → Fin M)
-    (pivotInv : ZMod (p ^ K)) (hM : 0 < M) (ha : a < 540)
+    (first : Fin 219 → Fin M) (base : Fin 2 → Fin 219 → Fin M)
+    (pivotInv : ZMod (p ^ K)) (hM : 0 < M) (ha : a < 219)
     (hscale : a + 2 ≤ K) (hdiv : p ∣ M) (hB₂ : ¬ p ∣ B₂)
     (hinv : pivotInv * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first base 0 0 = 1) :
-    let update : (Fin 2 → Fin M) → Fin 2 → Fin 540 → Fin M := fun u i v =>
+    let update : (Fin 2 → Fin M) → Fin 2 → Fin 219 → Fin M := fun u i v =>
       if v.val = a then u i else base i v
     let Event : (Fin 2 → Fin M) → Prop := fun u =>
       ∀ r s u₁ v₁, r ≠ s → u₁ ≠ v₁ →
@@ -3700,7 +3701,7 @@ theorem giraudin_actual_source_event_fresh_fiber_card_le
             (update u) s u₁;
     Fintype.card {u : Fin 2 → Fin M // Event u} ≤ (M / p)^2 := by
   classical
-  let update : (Fin 2 → Fin M) → Fin 2 → Fin 540 → Fin M := fun u i v =>
+  let update : (Fin 2 → Fin M) → Fin 2 → Fin 219 → Fin M := fun u i v =>
     if v.val = a then u i else base i v
   let Event : (Fin 2 → Fin M) → Prop := fun u =>
     ∀ r s u₁ v₁, r ≠ s → u₁ ≠ v₁ →
@@ -3723,9 +3724,9 @@ theorem giraudin_actual_source_event_fresh_fiber_card_le
       giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂)
         first base 0 i.succ
   let FullEvent : (Fin 2 → Fin M) → Prop := fun u => ∀ i,
-    (∑ v ∈ Finset.range 540,
+    (∑ v ∈ Finset.range 219,
       sourceThirdDigit x i.succ v
-        (if hv : v < 540 then update u i ⟨v, hv⟩ else ⟨0, hM⟩) *
+        (if hv : v < 219 then update u i ⟨v, hv⟩ else ⟨0, hM⟩) *
         ((p : ℤ) * B₂)^v) ≡ target i [ZMOD (p : ℤ)^K]
   letI : DecidablePred Event := Classical.decPred _
   letI : DecidablePred FullEvent := Classical.decPred _
@@ -3758,12 +3759,12 @@ theorem giraudin_actual_source_event_fresh_fiber_card_le
       rw [hfst, hsnd]
     have hmod := int_modEq_zmod_val
       (pow_ne_zero K (Fact.out : Nat.Prime p).ne_zero)
-      (∑ v ∈ Finset.range 540,
+      (∑ v ∈ Finset.range 219,
         giraudinSampleDigits x (giraudinJoinFirst first (update u))
           2 i.succ v * ((p : ℤ) * B₂)^v)
       (targetZ i) (by
         have hcast :
-            ((∑ v ∈ Finset.range 540,
+            ((∑ v ∈ Finset.range 219,
               giraudinSampleDigits x (giraudinJoinFirst first (update u))
                 2 i.succ v * ((p : ℤ) * B₂)^v : ℤ) : ZMod (p ^ K)) =
               (pivotInv * giraudinResidueMatrix (q := p ^ K) x
@@ -3772,20 +3773,20 @@ theorem giraudin_actual_source_event_fresh_fiber_card_le
                   first (update u) 0 i.succ := hfixed i
         exact hcast.trans htarget)
     have hexp :
-        (∑ v ∈ Finset.range 540,
+        (∑ v ∈ Finset.range 219,
           giraudinSampleDigits x (giraudinJoinFirst first (update u))
             2 i.succ v * ((p : ℤ) * B₂)^v) =
-        ∑ v ∈ Finset.range 540,
+        ∑ v ∈ Finset.range 219,
           sourceThirdDigit x i.succ v
-            (if hv : v < 540 then update u i ⟨v, hv⟩ else ⟨0, hM⟩) *
+            (if hv : v < 219 then update u i ⟨v, hv⟩ else ⟨0, hM⟩) *
             ((p : ℤ) * B₂)^v := by
       apply Finset.sum_congr rfl
       intro v hv
       simp [giraudinSampleDigits, giraudinJoinFirst, Finset.mem_range.mp hv]
     have hmod' :
-        (∑ v ∈ Finset.range 540,
+        (∑ v ∈ Finset.range 219,
           sourceThirdDigit x i.succ v
-            (if hv : v < 540 then update u i ⟨v, hv⟩ else ⟨0, hM⟩) *
+            (if hv : v < 219 then update u i ⟨v, hv⟩ else ⟨0, hM⟩) *
             ((p : ℤ) * B₂)^v) ≡ (targetZ i).val [ZMOD (p : ℤ)^K] := by
       rw [← hexp]
       exact hmod
@@ -3842,25 +3843,25 @@ the verified conditional fiber estimate. -/
 theorem giraudin_actual_source_event_one_position_global_card_le
     {p M K a : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 540 → Fin M) (pivotInv : ZMod (p ^ K))
-    (hM : 0 < M) (ha : a < 540) (hscale : a + 2 ≤ K)
+    (first : Fin 219 → Fin M) (pivotInv : ZMod (p ^ K))
+    (hM : 0 < M) (ha : a < 219) (hscale : a + 2 ≤ K)
     (hdiv : p ∣ M) (hB₂ : ¬ p ∣ B₂)
     (hinv : pivotInv * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1) :
-    let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+    let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
       ∀ r s u v, r ≠ s → u ≠ v →
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r u *
           giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s v =
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r v *
           giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s u;
-    Fintype.card {rest : Fin 2 → Fin 540 → Fin M // Event rest} ≤
-      (M ^ 539)^2 * (M / p)^2 := by
+    Fintype.card {rest : Fin 2 → Fin 219 → Fin M // Event rest} ≤
+      (M ^ 218)^2 * (M / p)^2 := by
   classical
-  let pos : Fin 540 := ⟨a, ha⟩
-  let β := Fin 2 → {v : Fin 540 // v ≠ pos} → Fin M
+  let pos : Fin 219 := ⟨a, ha⟩
+  let β := Fin 2 → {v : Fin 219 // v ≠ pos} → Fin M
   let splitRest := giraudin_split_rest_at_position M pos
   let split := splitRest.trans (Equiv.prodComm _ _)
-  let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+  let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
     ∀ r s u v, r ≠ s → u ≠ v →
       giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r u *
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s v =
@@ -3870,7 +3871,7 @@ theorem giraudin_actual_source_event_one_position_global_card_le
   letI : DecidablePred Event := inferInstance
   have hlocal : ∀ b, Fintype.card (Fiber b) ≤ (M / p)^2 := by
     intro b
-    let base : Fin 2 → Fin 540 → Fin M := splitRest.symm ((fun _ => ⟨0, hM⟩), b)
+    let base : Fin 2 → Fin 219 → Fin M := splitRest.symm ((fun _ => ⟨0, hM⟩), b)
     have hinvBase : pivotInv * giraudinResidueMatrix (q := p ^ K) x
         ((p : ℤ) * B₂) first base 0 0 = 1 := by
       rw [giraudin_pivot_entry_independent_rest x ((p : ℤ) * B₂)
@@ -3897,13 +3898,13 @@ theorem giraudin_actual_source_event_one_position_global_card_le
     simpa [Fiber, Event, split, Equiv.prodComm, hupdate] using hcard
   have hcount := card_subtype_le_card_base_mul_of_equiv_fibers
     split Event ((M / p)^2) hlocal
-  have hbase : Fintype.card β = (M ^ 539)^2 := by
+  have hbase : Fintype.card β = (M ^ 218)^2 := by
     simp [β]
-  change Fintype.card {rest : Fin 2 → Fin 540 → Fin M // Event rest} ≤
-    (M ^ 539)^2 * (M / p)^2
+  change Fintype.card {rest : Fin 2 → Fin 219 → Fin M // Event rest} ≤
+    (M ^ 218)^2 * (M / p)^2
   calc
     _ ≤ Fintype.card β * (M / p)^2 := hcount
-    _ = (M ^ 539)^2 * (M / p)^2 := by rw [hbase]
+    _ = (M ^ 218)^2 * (M / p)^2 := by rw [hbase]
 
 /-- In the uniform two-digit sample space, the conditional probability of the
 actual source-prime all-minors event at a fixed fresh position is at most
@@ -3912,12 +3913,12 @@ normalization, without replacing the matrix event by an abstract predicate. -/
 theorem giraudin_actual_source_event_fresh_fiber_probability_le
     {p M K a : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 540 → Fin M) (base : Fin 2 → Fin 540 → Fin M)
-    (pivotInv : ZMod (p ^ K)) (hM : 0 < M) (ha : a < 540)
+    (first : Fin 219 → Fin M) (base : Fin 2 → Fin 219 → Fin M)
+    (pivotInv : ZMod (p ^ K)) (hM : 0 < M) (ha : a < 219)
     (hscale : a + 2 ≤ K) (hdiv : p ∣ M) (hB₂ : ¬ p ∣ B₂)
     (hinv : pivotInv * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first base 0 0 = 1) :
-    let update : (Fin 2 → Fin M) → Fin 2 → Fin 540 → Fin M := fun u i v =>
+    let update : (Fin 2 → Fin M) → Fin 2 → Fin 219 → Fin M := fun u i v =>
       if v.val = a then u i else base i v
     let Event : (Fin 2 → Fin M) → Prop := fun u =>
       ∀ r s u₁ v₁, r ≠ s → u₁ ≠ v₁ →
@@ -3939,27 +3940,27 @@ theorem giraudin_actual_source_event_fresh_fiber_probability_le
 
 set_option maxRecDepth 10000 in
 /-- Normalize the one-position global source-prime count by the full
-`M^1080` two-column sample space. This turns the fixed-first-column global
+`M^438` two-column sample space. This turns the fixed-first-column global
 cardinality estimate into an unconditional probability loss of `p⁻²` over
 all row-three digits. -/
 theorem giraudin_actual_source_event_one_position_global_probability_le
     {p M K a : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 540 → Fin M) (pivotInv : ZMod (p ^ K))
-    (hM : 0 < M) (ha : a < 540) (hscale : a + 2 ≤ K)
+    (first : Fin 219 → Fin M) (pivotInv : ZMod (p ^ K))
+    (hM : 0 < M) (ha : a < 219) (hscale : a + 2 ≤ K)
     (hdiv : p ∣ M) (hB₂ : ¬ p ∣ B₂)
     (hinv : pivotInv * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1) :
-    let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+    let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
       ∀ r s u v, r ≠ s → u ≠ v →
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r u *
           giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s v =
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r v *
           giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s u;
-    (Fintype.card {rest : Fin 2 → Fin 540 → Fin M // Event rest} : ℚ) /
-        (M : ℚ) ^ (2 * 540) ≤ (1 / (p : ℚ)) ^ 2 := by
+    (Fintype.card {rest : Fin 2 → Fin 219 → Fin M // Event rest} : ℚ) /
+        (M : ℚ) ^ (2 * 219) ≤ (1 / (p : ℚ)) ^ 2 := by
   classical
-  let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+  let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
     ∀ r s u v, r ≠ s → u ≠ v →
       giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r u *
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s v =
@@ -3968,26 +3969,26 @@ theorem giraudin_actual_source_event_one_position_global_probability_le
   have hcard := giraudin_actual_source_event_one_position_global_card_le
     x B₂ first pivotInv hM ha hscale hdiv hB₂ hinv
   have hcountQ :
-      (Fintype.card {rest : Fin 2 → Fin 540 → Fin M //
+      (Fintype.card {rest : Fin 2 → Fin 219 → Fin M //
         (∀ r s u v, r ≠ s → u ≠ v →
           giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r u *
             giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s v =
           giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r v *
             giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s u)} : ℚ) ≤
-        ((M : ℚ) ^ 539)^2 * ((M / p : ℕ) : ℚ)^2 := by
+        ((M : ℚ) ^ 218)^2 * ((M / p : ℕ) : ℚ)^2 := by
     exact_mod_cast hcard
   have hMpos : (0 : ℚ) < M := by exact_mod_cast hM
   have hpQ : (0 : ℚ) < p := by exact_mod_cast (Nat.Prime.pos (Fact.out : Nat.Prime p))
   have hdivcast : ((M / p : ℕ) : ℚ) = (M : ℚ) / p :=
     Nat.cast_div hdiv (by exact_mod_cast (Nat.Prime.ne_zero (Fact.out : Nat.Prime p)) )
-  have hden : (0 : ℚ) < (M : ℚ) ^ (2 * 540) := pow_pos hMpos _
-  change (Fintype.card {rest : Fin 2 → Fin 540 → Fin M // Event rest} : ℚ) /
-      (M : ℚ) ^ (2 * 540) ≤ (1 / (p : ℚ)) ^ 2
+  have hden : (0 : ℚ) < (M : ℚ) ^ (2 * 219) := pow_pos hMpos _
+  change (Fintype.card {rest : Fin 2 → Fin 219 → Fin M // Event rest} : ℚ) /
+      (M : ℚ) ^ (2 * 219) ≤ (1 / (p : ℚ)) ^ 2
   rw [div_le_iff₀ hden]
   calc
-    (Fintype.card {rest : Fin 2 → Fin 540 → Fin M // Event rest} : ℚ) ≤
-        ((M : ℚ) ^ 539)^2 * ((M / p : ℕ) : ℚ)^2 := hcountQ
-    _ = ((1 / (p : ℚ)) ^ 2) * (M : ℚ) ^ (2 * 540) := by
+    (Fintype.card {rest : Fin 2 → Fin 219 → Fin M // Event rest} : ℚ) ≤
+        ((M : ℚ) ^ 218)^2 * ((M / p : ℕ) : ℚ)^2 := hcountQ
+    _ = ((1 / (p : ℚ)) ^ 2) * (M : ℚ) ^ (2 * 219) := by
       rw [hdivcast]
       field_simp [hpQ.ne']
 
@@ -3998,13 +3999,13 @@ columns. The per-first-column pivot condition allows the one-position
 theorem giraudin_actual_source_event_three_column_card_le
     {p M K a : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (hM : 0 < M) (ha : a < 540) (hscale : a + 2 ≤ K)
+    (hM : 0 < M) (ha : a < 219) (hscale : a + 2 ≤ K)
     (hdiv : p ∣ M) (hB₂ : ¬ p ∣ B₂)
-    (pivot : ∀ first : Fin 540 → Fin M,
+    (pivot : ∀ first : Fin 219 → Fin M,
       ∃ pivotInv : ZMod (p ^ K),
         pivotInv * giraudinResidueMatrix (q := p ^ K) x
           ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1) :
-    let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
+    let Event : (Fin 3 → Fin 219 → Fin M) → Prop := fun u =>
       ∀ r s v w, r ≠ s → v ≠ w →
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂)
           (u 0) (fun i t => u i.succ t) r v *
@@ -4015,13 +4016,13 @@ theorem giraudin_actual_source_event_three_column_card_le
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂)
           (u 0) (fun i t => u i.succ t) s v;
     letI : DecidablePred Event := Classical.decPred _
-    Fintype.card {u : Fin 3 → Fin 540 → Fin M // Event u} ≤
-      M ^ 540 * ((M ^ 539)^2 * (M / p)^2) := by
+    Fintype.card {u : Fin 3 → Fin 219 → Fin M // Event u} ≤
+      M ^ 219 * ((M ^ 218)^2 * (M / p)^2) := by
   classical
   let split := giraudin_split_first M
-  let β := Fin 540 → Fin M
-  let γ := Fin 2 → Fin 540 → Fin M
-  let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
+  let β := Fin 219 → Fin M
+  let γ := Fin 2 → Fin 219 → Fin M
+  let Event : (Fin 3 → Fin 219 → Fin M) → Prop := fun u =>
     ∀ r s v w, r ≠ s → v ≠ w →
       giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂)
         (u 0) (fun i t => u i.succ t) r v *
@@ -4034,7 +4035,7 @@ theorem giraudin_actual_source_event_three_column_card_le
   let Fiber (first : β) := {rest : γ // Event (split.symm (first, rest))}
   letI : DecidablePred Event := Classical.decPred _
   have hfiber : ∀ first, Fintype.card (Fiber first) ≤
-      (M ^ 539)^2 * (M / p)^2 := by
+      (M ^ 218)^2 * (M / p)^2 := by
     intro first
     obtain ⟨pivotInv, hinv⟩ := pivot first
     have h := giraudin_actual_source_event_one_position_global_card_le
@@ -4042,13 +4043,13 @@ theorem giraudin_actual_source_event_three_column_card_le
     simpa [Fiber, Event, split, giraudin_split_first,
       giraudinJoinFirst_of_split] using h
   have hcount := card_subtype_le_card_base_mul_of_equiv_fibers
-    split Event ((M ^ 539)^2 * (M / p)^2) hfiber
-  have hbase : Fintype.card β = M ^ 540 := by simp [β]
-  have hresult : Fintype.card {u : Fin 3 → Fin 540 → Fin M // Event u} ≤
-      M ^ 540 * ((M ^ 539)^2 * (M / p)^2) := by
+    split Event ((M ^ 218)^2 * (M / p)^2) hfiber
+  have hbase : Fintype.card β = M ^ 219 := by simp [β]
+  have hresult : Fintype.card {u : Fin 3 → Fin 219 → Fin M // Event u} ≤
+      M ^ 219 * ((M ^ 218)^2 * (M / p)^2) := by
     calc
-      _ ≤ Fintype.card β * ((M ^ 539)^2 * (M / p)^2) := hcount
-      _ = M ^ 540 * ((M ^ 539)^2 * (M / p)^2) := by rw [hbase]
+      _ ≤ Fintype.card β * ((M ^ 218)^2 * (M / p)^2) := hcount
+      _ = M ^ 219 * ((M ^ 218)^2 * (M / p)^2) := by rw [hbase]
   simpa [Event] using hresult
 
 set_option maxRecDepth 10000 in
@@ -4058,13 +4059,13 @@ most `p⁻²`. -/
 theorem giraudin_actual_source_event_three_column_probability_le
     {p M K a : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (hM : 0 < M) (ha : a < 540) (hscale : a + 2 ≤ K)
+    (hM : 0 < M) (ha : a < 219) (hscale : a + 2 ≤ K)
     (hdiv : p ∣ M) (hB₂ : ¬ p ∣ B₂)
-    (pivot : ∀ first : Fin 540 → Fin M,
+    (pivot : ∀ first : Fin 219 → Fin M,
       ∃ pivotInv : ZMod (p ^ K),
         pivotInv * giraudinResidueMatrix (q := p ^ K) x
           ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1) :
-    let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
+    let Event : (Fin 3 → Fin 219 → Fin M) → Prop := fun u =>
       ∀ r s v w, r ≠ s → v ≠ w →
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂)
           (u 0) (fun i t => u i.succ t) r v *
@@ -4074,10 +4075,10 @@ theorem giraudin_actual_source_event_three_column_probability_le
           (u 0) (fun i t => u i.succ t) r w *
         giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂)
           (u 0) (fun i t => u i.succ t) s v;
-    (Fintype.card {u : Fin 3 → Fin 540 → Fin M // Event u} : ℚ) /
-      (M : ℚ) ^ (3 * 540) ≤ (1 / (p : ℚ)) ^ 2 := by
+    (Fintype.card {u : Fin 3 → Fin 219 → Fin M // Event u} : ℚ) /
+      (M : ℚ) ^ (3 * 219) ≤ (1 / (p : ℚ)) ^ 2 := by
   classical
-  let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
+  let Event : (Fin 3 → Fin 219 → Fin M) → Prop := fun u =>
     ∀ r s v w, r ≠ s → v ≠ w →
       giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂)
         (u 0) (fun i t => u i.succ t) r v *
@@ -4089,27 +4090,27 @@ theorem giraudin_actual_source_event_three_column_probability_le
         (u 0) (fun i t => u i.succ t) s v
   have hcard := giraudin_actual_source_event_three_column_card_le
     x B₂ hM ha hscale hdiv hB₂ pivot
-  have hcountNat : Fintype.card {u : Fin 3 → Fin 540 → Fin M // Event u} ≤
-      M ^ 540 * (M ^ 539)^2 * (M / p)^2 := by
+  have hcountNat : Fintype.card {u : Fin 3 → Fin 219 → Fin M // Event u} ≤
+      M ^ 219 * (M ^ 218)^2 * (M / p)^2 := by
     simpa [Event, Nat.mul_assoc] using hcard
   have hcountQ :
-      (Fintype.card {u : Fin 3 → Fin 540 → Fin M // Event u} : ℚ) ≤
-        (M : ℚ) ^ 540 * ((M : ℚ) ^ 539)^2 *
+      (Fintype.card {u : Fin 3 → Fin 219 → Fin M // Event u} : ℚ) ≤
+        (M : ℚ) ^ 219 * ((M : ℚ) ^ 218)^2 *
           ((M / p : ℕ) : ℚ)^2 := by
     exact_mod_cast hcountNat
   have hMpos : (0 : ℚ) < M := by exact_mod_cast hM
   have hpQ : (0 : ℚ) < p := by exact_mod_cast (Nat.Prime.pos (Fact.out : Nat.Prime p))
   have hdivcast : ((M / p : ℕ) : ℚ) = (M : ℚ) / p :=
     Nat.cast_div hdiv (by exact_mod_cast (Nat.Prime.ne_zero (Fact.out : Nat.Prime p)))
-  have hden : (0 : ℚ) < (M : ℚ) ^ (3 * 540) := pow_pos hMpos _
-  have hresult : (Fintype.card {u : Fin 3 → Fin 540 → Fin M // Event u} : ℚ) /
-      (M : ℚ) ^ (3 * 540) ≤ (1 / (p : ℚ)) ^ 2 := by
+  have hden : (0 : ℚ) < (M : ℚ) ^ (3 * 219) := pow_pos hMpos _
+  have hresult : (Fintype.card {u : Fin 3 → Fin 219 → Fin M // Event u} : ℚ) /
+      (M : ℚ) ^ (3 * 219) ≤ (1 / (p : ℚ)) ^ 2 := by
     rw [div_le_iff₀ hden]
     calc
-      (Fintype.card {u : Fin 3 → Fin 540 → Fin M // Event u} : ℚ) ≤
-          (M : ℚ) ^ 540 * ((M : ℚ) ^ 539)^2 *
+      (Fintype.card {u : Fin 3 → Fin 219 → Fin M // Event u} : ℚ) ≤
+          (M : ℚ) ^ 219 * ((M : ℚ) ^ 218)^2 *
             ((M / p : ℕ) : ℚ)^2 := hcountQ
-      _ = ((1 / (p : ℚ)) ^ 2) * (M : ℚ) ^ (3 * 540) := by
+      _ = ((1 / (p : ℚ)) ^ 2) * (M : ℚ) ^ (3 * 219) := by
         rw [hdivcast]
         field_simp [hpQ.ne']
   simpa [Event] using hresult
@@ -4122,24 +4123,24 @@ used to define the Giraudin Smith-minor valuations. -/
 theorem giraudin_auxiliary_event_minor_dvd
     {p M q : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M)
     (hevent : ∀ r s u v, r ≠ s → u ≠ v →
       giraudinResidueMatrix (q := q) x B first rest r u *
         giraudinResidueMatrix (q := q) x B first rest s v =
       giraudinResidueMatrix (q := q) x B first rest r v *
         giraudinResidueMatrix (q := q) x B first rest s u) :
     ∀ r s u v, r ≠ s → u ≠ v →
-      (q : ℤ) ∣ (integerDigitEvaluationMatrix 540 B
+      (q : ℤ) ∣ (integerDigitEvaluationMatrix 219 B
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) r u *
-        integerDigitEvaluationMatrix 540 B
+        integerDigitEvaluationMatrix 219 B
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) s v -
-        integerDigitEvaluationMatrix 540 B
+        integerDigitEvaluationMatrix 219 B
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) r v *
-        integerDigitEvaluationMatrix 540 B
+        integerDigitEvaluationMatrix 219 B
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) s u) := by
   intro r s u v hrs huv
   have heq := hevent r s u v hrs huv
-  let A := integerDigitEvaluationMatrix 540 B
+  let A := integerDigitEvaluationMatrix 219 B
     (giraudinSampleDigits x (giraudinJoinFirst first rest))
   have heq' : (A r u : ZMod q) * (A s v : ZMod q) =
       (A r v : ZMod q) * (A s u : ZMod q) := by
@@ -4160,15 +4161,15 @@ exactly with the integer Smith-minor divisibility conditions. -/
 theorem giraudin_auxiliary_event_of_minor_dvd
     {p M q : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M)
     (hdiv : ∀ r s u v, r ≠ s → u ≠ v →
-      (q : ℤ) ∣ (integerDigitEvaluationMatrix 540 B
+      (q : ℤ) ∣ (integerDigitEvaluationMatrix 219 B
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) r u *
-        integerDigitEvaluationMatrix 540 B
+        integerDigitEvaluationMatrix 219 B
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) s v -
-        integerDigitEvaluationMatrix 540 B
+        integerDigitEvaluationMatrix 219 B
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) r v *
-        integerDigitEvaluationMatrix 540 B
+        integerDigitEvaluationMatrix 219 B
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) s u)) :
     ∀ r s u v, r ≠ s → u ≠ v →
       giraudinResidueMatrix (q := q) x B first rest r u *
@@ -4176,7 +4177,7 @@ theorem giraudin_auxiliary_event_of_minor_dvd
       giraudinResidueMatrix (q := q) x B first rest r v *
         giraudinResidueMatrix (q := q) x B first rest s u := by
   intro r s u v hrs huv
-  let A := integerDigitEvaluationMatrix 540 B
+  let A := integerDigitEvaluationMatrix 219 B
     (giraudinSampleDigits x (giraudinJoinFirst first rest))
   have hzero : ((A r u * A s v - A r v * A s u : ℤ) : ZMod q) = 0 :=
     (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 (hdiv r s u v hrs huv)
@@ -4207,7 +4208,7 @@ its positive constant coefficient: every higher digit term vanishes because
 the evaluation base is divisible by the auxiliary prime. -/
 theorem giraudin_pivot_mod_aux_prime
     {p q M : ℕ} [Fact p.Prime] [Fact q.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
     (hM : 0 < M) :
     giraudinResidueMatrix (q := q) x ((p : ℤ) * (q : ℤ)) first
       (fun _ _ => ⟨0, hM⟩) 0 0 =
@@ -4229,7 +4230,7 @@ that prime exceeds the source prime: it is the positive constant coefficient,
 which lies strictly between zero and `p`. -/
 theorem giraudin_pivot_ne_zero_aux_prime
     {p q M : ℕ} [Fact p.Prime] [Fact q.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
     (hM : 0 < M) (hpq : p < q) :
     giraudinResidueMatrix (q := q) x ((p : ℤ) * (q : ℤ)) first
       (fun _ _ => ⟨0, hM⟩) 0 0 ≠ 0 := by
@@ -4256,7 +4257,7 @@ theorem giraudin_pivot_ne_zero_aux_prime
 `q`, since both entries are casts of the same integer evaluation. -/
 theorem giraudin_pivot_cast_aux_prime
     {p q M j : ℕ} [Fact p.Prime] [Fact q.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
     (hM : 0 < M) (hj : 0 < j) :
     ZMod.castHom (show q ∣ q ^ j from dvd_pow_self q (Nat.ne_zero_of_lt hj))
       (ZMod q)
@@ -4271,7 +4272,7 @@ theorem giraudin_pivot_cast_aux_prime
 its reduction modulo `q` is the positive constant source coefficient. -/
 theorem giraudin_auxiliary_pivot_isUnit
     {p q M j : ℕ} [Fact p.Prime] [Fact q.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
     (hM : 0 < M) (hj : 0 < j) (hpq : p < q) :
     IsUnit (giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first
       (fun _ _ => ⟨0, hM⟩) 0 0) := by
@@ -4291,7 +4292,7 @@ theorem giraudin_auxiliary_pivot_isUnit
 zero-position source coefficient. -/
 theorem giraudin_pivot_mod_source_prime
     {p M B₂ : ℕ} [Fact p.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
     (j : Fin 3) (hM : 0 < M) :
     giraudinResidueMatrix (q := p) x ((p : ℤ) * (B₂ : ℤ)) first
       (fun _ _ => ⟨0, hM⟩) 0 j =
@@ -4311,7 +4312,7 @@ theorem giraudin_pivot_mod_source_prime
 canonical reduction from `p^K`, for the source-prime evaluation base. -/
 theorem giraudin_pivot_cast_source_prime
     {p M K B₂ : ℕ} [Fact p.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
     (j : Fin 3) (hM : 0 < M) (hK : 0 < K) :
     ZMod.castHom (show p ∣ p ^ K from dvd_pow_self p (Nat.ne_zero_of_lt hK))
       (ZMod p)
@@ -4327,7 +4328,7 @@ actual sampled matrix is a unit modulo every positive power of the source
 prime. -/
 theorem giraudin_source_pivot_isUnit
     {p M K B₂ : ℕ} [Fact p.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M) (j : Fin 3)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M) (j : Fin 3)
     (hM : 0 < M) (hK : 0 < K) (hx : x j ≠ 0) :
     IsUnit (giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * (B₂ : ℤ)) first
       (fun _ _ => ⟨0, hM⟩) 0 j) := by
@@ -4352,7 +4353,7 @@ theorem giraudin_source_auxiliary_pivots_for_nonzero_first
     {p q M K j B₂ : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) (hK : 0 < K)
     (hj : 0 < j) (hpq : p < q) (hx : x 0 ≠ 0) :
-    ∀ first : Fin 540 → Fin M,
+    ∀ first : Fin 219 → Fin M,
       ∃ pivotInvP : ZMod (p ^ K),
         pivotInvP * giraudinResidueMatrix (q := p ^ K) x
           ((p : ℤ) * (B₂ : ℤ)) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1 ∧
@@ -4370,7 +4371,7 @@ theorem giraudin_source_auxiliary_pivots_for_nonzero_first
 upper-row entry is a unit modulo the source-prime power. -/
 theorem exists_giraudin_source_pivot_isUnit
     {p M K B₂ : ℕ} [Fact p.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
     (hM : 0 < M) (hK : 0 < K) (h01 : x 0 ≠ x 1) :
     ∃ j : Fin 3, IsUnit (giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * (B₂ : ℤ)) first (fun _ _ => ⟨0, hM⟩) 0 j) := by
@@ -4391,14 +4392,14 @@ back by the simultaneous column symmetry. -/
 theorem giraudin_actual_source_event_three_column_card_le_of_distinct
     {p M K a : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (hM : 0 < M) (ha : a < 540) (hscale : a + 2 ≤ K)
+    (hM : 0 < M) (ha : a < 219) (hscale : a + 2 ≤ K)
     (hdiv : p ∣ M) (hB₂ : ¬ p ∣ B₂) (h01 : x 0 ≠ x 1) :
-    let Event : (Fin 3 → Fin 540 → Fin M) → Prop :=
+    let Event : (Fin 3 → Fin 219 → Fin M) → Prop :=
       giraudinActualEvent (K := K) x ((p : ℤ) * B₂)
     letI : DecidablePred Event := Classical.decPred _
-    Fintype.card {u // Event u} ≤ M ^ 540 * ((M ^ 539)^2 * (M / p)^2) := by
+    Fintype.card {u // Event u} ≤ M ^ 219 * ((M ^ 218)^2 * (M / p)^2) := by
   classical
-  let Event : (Fin 3 → Fin 540 → Fin M) → Prop :=
+  let Event : (Fin 3 → Fin 219 → Fin M) → Prop :=
     giraudinActualEvent (K := K) x ((p : ℤ) * B₂)
   letI : DecidablePred Event := Classical.decPred _
   obtain ⟨j, hj⟩ := exists_nonzero_source_pivot_column x h01
@@ -4418,7 +4419,7 @@ theorem giraudin_actual_source_event_three_column_card_le_of_distinct
     dsimp [x']
     rw [hs]
     exact hxj
-  have hpivot : ∀ first : Fin 540 → Fin M,
+  have hpivot : ∀ first : Fin 219 → Fin M,
       ∃ pivotInv : ZMod (p ^ K),
         pivotInv * giraudinResidueMatrix (q := p ^ K) x'
           ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1 := by
@@ -4433,12 +4434,12 @@ theorem giraudin_actual_source_event_three_column_card_le_of_distinct
     (x := x') B₂ hM ha hscale hdiv hB₂ hpivot
   have hcard := giraudin_actual_event_card_relabel_columns
     (M := M) (K := K) σ x ((p : ℤ) * B₂)
-  have hEq : Fintype.card {u : Fin 3 → Fin 540 → Fin M //
+  have hEq : Fintype.card {u : Fin 3 → Fin 219 → Fin M //
         giraudinActualEvent (K := K) x ((p : ℤ) * B₂) u} =
-      Fintype.card {u : Fin 3 → Fin 540 → Fin M //
+      Fintype.card {u : Fin 3 → Fin 219 → Fin M //
         giraudinActualEvent (K := K) x' ((p : ℤ) * B₂) u} := by
     simpa [x'] using hcard
-  change Fintype.card {u : Fin 3 → Fin 540 → Fin M //
+  change Fintype.card {u : Fin 3 → Fin 219 → Fin M //
     giraudinActualEvent (K := K) x ((p : ℤ) * B₂) u} ≤ _
   rw [hEq]
   exact hbound
@@ -4450,40 +4451,40 @@ space, gives the same `p⁻²` probability estimate as the fixed-pivot case. -/
 theorem giraudin_actual_source_event_three_column_probability_le_of_distinct
     {p M K a : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (hM : 0 < M) (ha : a < 540) (hscale : a + 2 ≤ K)
+    (hM : 0 < M) (ha : a < 219) (hscale : a + 2 ≤ K)
     (hdiv : p ∣ M) (hB₂ : ¬ p ∣ B₂) (h01 : x 0 ≠ x 1) :
-    let Event : (Fin 3 → Fin 540 → Fin M) → Prop :=
+    let Event : (Fin 3 → Fin 219 → Fin M) → Prop :=
       giraudinActualEvent (K := K) x ((p : ℤ) * B₂)
     letI : DecidablePred Event := Classical.decPred _
-    (Fintype.card {u // Event u} : ℚ) / (M : ℚ) ^ (3 * 540) ≤
+    (Fintype.card {u // Event u} : ℚ) / (M : ℚ) ^ (3 * 219) ≤
       (1 / (p : ℚ)) ^ 2 := by
   classical
-  let Event : (Fin 3 → Fin 540 → Fin M) → Prop :=
+  let Event : (Fin 3 → Fin 219 → Fin M) → Prop :=
     giraudinActualEvent (K := K) x ((p : ℤ) * B₂)
   letI : DecidablePred Event := Classical.decPred _
   have hcard := giraudin_actual_source_event_three_column_card_le_of_distinct
     x B₂ hM ha hscale hdiv hB₂ h01
   have hcountNat : Fintype.card {u // Event u} ≤
-      M ^ 540 * (M ^ 539)^2 * (M / p)^2 := by
+      M ^ 219 * (M ^ 218)^2 * (M / p)^2 := by
     simpa [Event, Nat.mul_assoc] using hcard
   have hcountQ :
       (Fintype.card {u // Event u} : ℚ) ≤
-        (M : ℚ) ^ 540 * ((M : ℚ) ^ 539)^2 *
+        (M : ℚ) ^ 219 * ((M : ℚ) ^ 218)^2 *
           ((M / p : ℕ) : ℚ)^2 := by
     exact_mod_cast hcountNat
   have hMpos : (0 : ℚ) < M := by exact_mod_cast hM
   have hpQ : (0 : ℚ) < p := by exact_mod_cast (Nat.Prime.pos (Fact.out : Nat.Prime p))
   have hdivcast : ((M / p : ℕ) : ℚ) = (M : ℚ) / p :=
     Nat.cast_div hdiv (by exact_mod_cast (Nat.Prime.ne_zero (Fact.out : Nat.Prime p)))
-  have hden : (0 : ℚ) < (M : ℚ) ^ (3 * 540) := pow_pos hMpos _
+  have hden : (0 : ℚ) < (M : ℚ) ^ (3 * 219) := pow_pos hMpos _
   have hresult : (Fintype.card {u // Event u} : ℚ) /
-      (M : ℚ) ^ (3 * 540) ≤ (1 / (p : ℚ)) ^ 2 := by
+      (M : ℚ) ^ (3 * 219) ≤ (1 / (p : ℚ)) ^ 2 := by
     rw [div_le_iff₀ hden]
     calc
       (Fintype.card {u // Event u} : ℚ) ≤
-          (M : ℚ) ^ 540 * ((M : ℚ) ^ 539)^2 *
+          (M : ℚ) ^ 219 * ((M : ℚ) ^ 218)^2 *
             ((M / p : ℕ) : ℚ)^2 := hcountQ
-      _ = ((1 / (p : ℚ)) ^ 2) * (M : ℚ) ^ (3 * 540) := by
+      _ = ((1 / (p : ℚ)) ^ 2) * (M : ℚ) ^ (3 * 219) := by
         rw [hdivcast]
         field_simp [hpQ.ne']
   simpa [Event] using hresult
@@ -4495,33 +4496,33 @@ is the explicit algebraic bridge from the actual matrix event to its
 history-by-history prefix constraints. -/
 theorem giraudin_auxiliary_minor_event_fixes_expansions
     {p q M j : ℕ} [Fact p.Prime] [Fact q.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
     (hM : 0 < M) (pivotInv : ZMod (q ^ j))
     (hinv : pivotInv * giraudinResidueMatrix (q := q ^ j) x
       ((p : ℤ) * (q : ℤ)) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
-    (rest : Fin 2 → Fin 540 → Fin M)
+    (rest : Fin 2 → Fin 219 → Fin M)
     (hevent : ∀ r s u v, r ≠ s → u ≠ v →
       giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest r u *
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest s v =
       giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest r v *
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest s u) :
     ∀ i : Fin 2,
-      ((∑ v ∈ Finset.range 540,
+      ((∑ v ∈ Finset.range 219,
         sourceThirdDigit x i.succ v
-          (if hv : v < 540 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
+          (if hv : v < 219 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
           ((p : ℤ) * q) ^ v : ℤ) : ZMod (q ^ j)) =
         (pivotInv * giraudinResidueMatrix (q := q ^ j) x
           ((p : ℤ) * (q : ℤ)) first (fun _ _ => ⟨0, hM⟩) 2 0) *
           giraudinResidueMatrix (q := q ^ j) x
             ((p : ℤ) * (q : ℤ)) first (fun _ _ => ⟨0, hM⟩) 0 i.succ := by
-  let rest₀ : Fin 2 → Fin 540 → Fin M := fun _ _ => ⟨0, hM⟩
-  let C : (Fin 2 → Fin 540 → Fin M) →
+  let rest₀ : Fin 2 → Fin 219 → Fin M := fun _ _ => ⟨0, hM⟩
+  let C : (Fin 2 → Fin 219 → Fin M) →
       Matrix (Fin 3) (Fin 3) (ZMod (q ^ j)) := fun digits =>
     giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first digits
-  let expansion : (Fin 2 → Fin 540 → Fin M) → Fin 2 → ℤ := fun digits i =>
-    ∑ v ∈ Finset.range 540,
+  let expansion : (Fin 2 → Fin 219 → Fin M) → Fin 2 → ℤ := fun digits i =>
+    ∑ v ∈ Finset.range 219,
       sourceThirdDigit x i.succ v
-        (if hv : v < 540 then digits i ⟨v, hv⟩ else ⟨0, hM⟩) *
+        (if hv : v < 219 then digits i ⟨v, hv⟩ else ⟨0, hM⟩) *
         ((p : ℤ) * q) ^ v
   have hpivot : C rest 0 0 = C rest₀ 0 0 := by
     simp [C, rest₀, giraudinResidueMatrix_apply, giraudinSampleDigits]
@@ -4538,7 +4539,7 @@ theorem giraudin_auxiliary_minor_event_fixes_expansions
     apply congrArg (fun z : ℤ => (z : ZMod (q ^ j)))
     apply Finset.sum_congr rfl
     intro v hv
-    have hvlt : v < 540 := Finset.mem_range.mp hv
+    have hvlt : v < 219 := Finset.mem_range.mp hv
     simp [giraudinSampleDigits, hvlt]
   have hinv' : pivotInv * C rest₀ 0 0 = 1 := by
     simpa [C, rest₀] using hinv
@@ -4560,12 +4561,12 @@ set_option maxRecDepth 10000 in
 first column agree on the first `j` samples in each remaining column. -/
 theorem giraudin_auxiliary_minor_event_same_prefix
     {p q M j : ℕ} [Fact p.Prime] [Fact q.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
-    (hM : 0 < M) (hwidth : p * M < q) (hj : j ≤ 540)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
+    (hM : 0 < M) (hwidth : p * M < q) (hj : j ≤ 219)
     (pivotInv : ZMod (q ^ j))
     (hinv : pivotInv * giraudinResidueMatrix (q := q ^ j) x
       ((p : ℤ) * (q : ℤ)) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
-    (rest₁ rest₂ : Fin 2 → Fin 540 → Fin M)
+    (rest₁ rest₂ : Fin 2 → Fin 219 → Fin M)
     (hevent₁ : ∀ r s u v, r ≠ s → u ≠ v →
       giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest₁ r u *
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest₁ s v =
@@ -4579,27 +4580,27 @@ theorem giraudin_auxiliary_minor_event_same_prefix
     ∀ i : Fin 2, ∀ v : Fin j, rest₁ i ⟨v.val, by omega⟩ = rest₂ i ⟨v.val, by omega⟩ := by
   intro i v
   let choice₁ : ℕ → Fin M := fun a =>
-    if ha : a < 540 then rest₁ i ⟨a, ha⟩ else ⟨0, hM⟩
+    if ha : a < 219 then rest₁ i ⟨a, ha⟩ else ⟨0, hM⟩
   let choice₂ : ℕ → Fin M := fun a =>
-    if ha : a < 540 then rest₂ i ⟨a, ha⟩ else ⟨0, hM⟩
+    if ha : a < 219 then rest₂ i ⟨a, ha⟩ else ⟨0, hM⟩
   have h₁ := giraudin_auxiliary_minor_event_fixes_expansions
     x first hM pivotInv hinv rest₁ hevent₁ i
   have h₂ := giraudin_auxiliary_minor_event_fixes_expansions
     x first hM pivotInv hinv rest₂ hevent₂ i
   have hcast :
-      ((∑ a ∈ Finset.range 540,
+      ((∑ a ∈ Finset.range 219,
         sourceThirdDigit x i.succ a (choice₁ a) * ((p : ℤ) * q) ^ a : ℤ) : ZMod (q ^ j)) =
-      ((∑ a ∈ Finset.range 540,
+      ((∑ a ∈ Finset.range 219,
         sourceThirdDigit x i.succ a (choice₂ a) * ((p : ℤ) * q) ^ a : ℤ) : ZMod (q ^ j)) := by
     simpa [choice₁, choice₂] using h₁.trans h₂.symm
   have hmod := (ZMod.intCast_eq_intCast_iff _ _ (q ^ j)).1 hcast
   have hprefix := sourceThirdDigit_sample_prefix_injective
     (x := x) (label := i.succ) (hjk := hj) hM hwidth choice₁ choice₂
-    (∑ a ∈ Finset.range 540,
+    (∑ a ∈ Finset.range 219,
       sourceThirdDigit x i.succ a (choice₁ a) * ((p : ℤ) * q) ^ a)
     (Int.ModEq.refl _) hmod.symm
   have hsame := hprefix v.val v.isLt
-  have hlt : v.val < 540 := by omega
+  have hlt : v.val < 219 := by omega
   simpa [choice₁, choice₂, hlt] using hsame
 
 set_option maxRecDepth 10000 in
@@ -4610,11 +4611,11 @@ targets. -/
 theorem sourceThirdDigit_fixed_prefix_implies_auxiliary_adaptive
     {p q M j : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (labels : Fin 2 → Fin 3)
-    (hj : j ≤ 540) (rest reference : Fin 2 → Fin 540 → Fin M)
+    (hj : j ≤ 219) (rest reference : Fin 2 → Fin 219 → Fin M)
     (hprefix : ∀ i a (ha : a < j),
       rest i ⟨a, Nat.lt_of_lt_of_le ha hj⟩ =
         reference i ⟨a, Nat.lt_of_lt_of_le ha hj⟩) :
-    let f : Fin 540 → Fin 2 → Fin M := fun a i => rest i a
+    let f : Fin 219 → Fin 2 → Fin M := fun a i => rest i a
     let qTarget : List (Fin 2 → Fin M) → Fin 2 → ZMod q := fun history i =>
       if h : history.length < j then
         (p : ZMod q) ^ (history.length + 1) *
@@ -4629,7 +4630,7 @@ theorem sourceThirdDigit_fixed_prefix_implies_auxiliary_adaptive
             qTarget history i
       else True
     AdaptiveList ok ((List.ofFn f).reverse) := by
-  let f : Fin 540 → Fin 2 → Fin M := fun a i => rest i a
+  let f : Fin 219 → Fin 2 → Fin M := fun a i => rest i a
   let qTarget : List (Fin 2 → Fin M) → Fin 2 → ZMod q := fun history i =>
     if h : history.length < j then
       (p : ZMod q) ^ (history.length + 1) *
@@ -4642,7 +4643,7 @@ theorem sourceThirdDigit_fixed_prefix_implies_auxiliary_adaptive
         (sourceThirdDigit x (labels i) history.length (choice i) : ZMod q) =
           qTarget history i
     else True
-  apply adaptiveList_reverse_ofFn_of_positional ok 540 f
+  apply adaptiveList_reverse_ofFn_of_positional ok 219 f
   intro a
   have hlen : (adaptivePrefixRev f a).length = a.val := by
     simp [adaptivePrefixRev]
@@ -4665,12 +4666,12 @@ part is computed from the conditioned first column and the valuation pivot. -/
 def giraudinMixedAdaptiveCondition {p q M K j : ℕ}
     [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (pivotInvP : ZMod (p ^ K))
-    (hM : 0 < M) (hj : j ≤ 540)
-    (reference : Fin 2 → Fin 540 → Fin M)
-    (f : Fin 540 → Fin 2 → Fin M) : Prop :=
+    (first : Fin 219 → Fin M) (pivotInvP : ZMod (p ^ K))
+    (hM : 0 < M) (hj : j ≤ 219)
+    (reference : Fin 2 → Fin 219 → Fin M)
+    (f : Fin 219 → Fin 2 → Fin M) : Prop :=
   let base : Fin 2 → ℤ := fun i =>
-    ∑ u ∈ Finset.range 540,
+    ∑ u ∈ Finset.range 219,
       positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
   let target : Fin 2 → ℤ := fun i =>
     (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -4694,7 +4695,7 @@ def giraudinMixedAdaptiveCondition {p q M K j : ℕ}
         (sourceThirdDigit x i.succ history.length (choice i) : ZMod q) =
           qTarget history i
     else True
-  let f' : Fin 540 → Fin 2 → Fin M := f
+  let f' : Fin 219 → Fin 2 → Fin M := f
   AdaptiveList (fun history choice =>
     if history.length < j then okQ history choice else okP history choice)
     ((List.ofFn f').reverse)
@@ -4707,11 +4708,11 @@ set_option maxHeartbeats 1000000 in
 theorem giraudin_mixed_tail_parenthesization_card_eq
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (pivotInvP : ZMod (p ^ K))
-    (hM : 0 < M) (hj : j ≤ 540)
-    (reference : Fin 2 → Fin 540 → Fin M) :
+    (first : Fin 219 → Fin M) (pivotInvP : ZMod (p ^ K))
+    (hM : 0 < M) (hj : j ≤ 219)
+    (reference : Fin 2 → Fin 219 → Fin M) :
     let base : Fin 2 → ℤ := fun i =>
-      ∑ u ∈ Finset.range 540,
+      ∑ u ∈ Finset.range 219,
         positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
     let target : Fin 2 → ℤ := fun i =>
       (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -4746,13 +4747,13 @@ theorem giraudin_mixed_tail_parenthesization_card_eq
           ((p : ℤ) ^ (history.length + 1) * B₂ ^ history.length) ≡
           y history i [ZMOD (p : ℤ) ^ (history.length + 2)]
       else True
-    letI : DecidablePred (fun f : Fin 540 → (Fin 2 → Fin M) =>
+    letI : DecidablePred (fun f : Fin 219 → (Fin 2 → Fin M) =>
       AdaptiveList ok₁ ((List.ofFn f).reverse)) := Classical.decPred _
-    letI : DecidablePred (fun f : Fin 540 → (Fin 2 → Fin M) =>
+    letI : DecidablePred (fun f : Fin 219 → (Fin 2 → Fin M) =>
       AdaptiveList ok₂ ((List.ofFn f).reverse)) := Classical.decPred _
-    Fintype.card {f : Fin 540 → (Fin 2 → Fin M) //
+    Fintype.card {f : Fin 219 → (Fin 2 → Fin M) //
       AdaptiveList ok₁ ((List.ofFn f).reverse)} =
-    Fintype.card {f : Fin 540 → (Fin 2 → Fin M) //
+    Fintype.card {f : Fin 219 → (Fin 2 → Fin M) //
       AdaptiveList ok₂ ((List.ofFn f).reverse)} := by
   classical
   dsimp only
@@ -4764,14 +4765,14 @@ set_option maxHeartbeats 1000000 in
 theorem giraudinMixedAdaptiveCondition_truncate
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (pivotInvP : ZMod (p ^ K))
-    (hM : 0 < M) (hj : j ≤ 540)
-    (reference : Fin 2 → Fin 540 → Fin M)
-    (f : Fin 540 → Fin 2 → Fin M)
+    (first : Fin 219 → Fin M) (pivotInvP : ZMod (p ^ K))
+    (hM : 0 < M) (hj : j ≤ 219)
+    (reference : Fin 2 → Fin 219 → Fin M)
+    (f : Fin 219 → Fin 2 → Fin M)
     (h : giraudinMixedAdaptiveCondition (p := p) (q := q)
       x B₂ first pivotInvP hM hj reference f) :
     let base : Fin 2 → ℤ := fun i =>
-      ∑ u ∈ Finset.range 540,
+      ∑ u ∈ Finset.range 219,
         positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
     let target : Fin 2 → ℤ := fun i =>
       (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -4797,7 +4798,7 @@ theorem giraudinMixedAdaptiveCondition_truncate
       else if history.length < j + ell then okP history choice else True)
       ((List.ofFn f).reverse) := by
   let base : Fin 2 → ℤ := fun i =>
-    ∑ u ∈ Finset.range 540,
+    ∑ u ∈ Finset.range 219,
       positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
   let target : Fin 2 → ℤ := fun i =>
     (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -4820,7 +4821,7 @@ theorem giraudinMixedAdaptiveCondition_truncate
       ∀ i, (p : ZMod q) ^ (history.length + 1) *
         (sourceThirdDigit x i.succ history.length (choice i) : ZMod q) = qTarget history i
     else True
-  let f' : Fin 540 → Fin 2 → Fin M := f
+  let f' : Fin 219 → Fin 2 → Fin M := f
   change AdaptiveList (fun history choice =>
     if history.length < j then okQ history choice else okP history choice)
     ((List.ofFn f').reverse) at h
@@ -4880,14 +4881,14 @@ set_option maxRecDepth 20000 in
 theorem giraudin_mixed_adaptive_implies_truncated
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (pivotInvP : ZMod (p ^ K))
-    (hM : 0 < M) (hj : j ≤ 540)
-    (reference : Fin 2 → Fin 540 → Fin M)
-    (f : Fin 540 → Fin 2 → Fin M)
+    (first : Fin 219 → Fin M) (pivotInvP : ZMod (p ^ K))
+    (hM : 0 < M) (hj : j ≤ 219)
+    (reference : Fin 2 → Fin 219 → Fin M)
+    (f : Fin 219 → Fin 2 → Fin M)
     (hf : giraudinMixedAdaptiveCondition (p := p) (q := q)
       x B₂ first pivotInvP hM hj reference f) :
     let base : Fin 2 → ℤ := fun i =>
-      ∑ u ∈ Finset.range 540,
+      ∑ u ∈ Finset.range 219,
         positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
     let target : Fin 2 → ℤ := fun i =>
       (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -4920,12 +4921,12 @@ set_option maxHeartbeats 1000000 in
 theorem giraudin_mixed_adaptive_card_le_truncated
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (pivotInvP : ZMod (p ^ K))
-    (hM : 0 < M) (hj : j ≤ 540)
-    (reference : Fin 2 → Fin 540 → Fin M) :
-    let Tail : (Fin 540 → Fin 2 → Fin M) → Prop := fun f =>
+    (first : Fin 219 → Fin M) (pivotInvP : ZMod (p ^ K))
+    (hM : 0 < M) (hj : j ≤ 219)
+    (reference : Fin 2 → Fin 219 → Fin M) :
+    let Tail : (Fin 219 → Fin 2 → Fin M) → Prop := fun f =>
       let base : Fin 2 → ℤ := fun i =>
-        ∑ u ∈ Finset.range 540,
+        ∑ u ∈ Finset.range 219,
           positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
       let target : Fin 2 → ℤ := fun i =>
         (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -4950,19 +4951,19 @@ theorem giraudin_mixed_adaptive_card_le_truncated
         if history.length < j then okQ history choice
         else if history.length < j + ell then okP history choice else True)
         ((List.ofFn f).reverse)
-    letI : DecidablePred (fun f : Fin 540 → Fin 2 → Fin M =>
+    letI : DecidablePred (fun f : Fin 219 → Fin 2 → Fin M =>
       giraudinMixedAdaptiveCondition (p := p) (q := q) x B₂ first pivotInvP hM hj reference f) :=
       Classical.decPred _
     letI : DecidablePred Tail := Classical.decPred _
-    Fintype.card {f : Fin 540 → Fin 2 → Fin M //
+    Fintype.card {f : Fin 219 → Fin 2 → Fin M //
       giraudinMixedAdaptiveCondition (p := p) (q := q) x B₂ first pivotInvP hM hj reference f} ≤
-    Fintype.card {f : Fin 540 → Fin 2 → Fin M // Tail f} := by
+    Fintype.card {f : Fin 219 → Fin 2 → Fin M // Tail f} := by
   classical
-  let Full : (Fin 540 → Fin 2 → Fin M) → Prop := fun f =>
+  let Full : (Fin 219 → Fin 2 → Fin M) → Prop := fun f =>
     giraudinMixedAdaptiveCondition (p := p) (q := q) x B₂ first pivotInvP hM hj reference f
-  let Tail : (Fin 540 → Fin 2 → Fin M) → Prop := fun f =>
+  let Tail : (Fin 219 → Fin 2 → Fin M) → Prop := fun f =>
     let base : Fin 2 → ℤ := fun i =>
-      ∑ u ∈ Finset.range 540,
+      ∑ u ∈ Finset.range 219,
         positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
     let target : Fin 2 → ℤ := fun i =>
       (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -4993,11 +4994,11 @@ theorem giraudin_mixed_adaptive_card_le_truncated
     intro f hf
     exact giraudin_mixed_adaptive_implies_truncated
       (p := p) (q := q) (ell := ell) x B₂ first pivotInvP hM hj reference f hf
-  let incl : {f : Fin 540 → Fin 2 → Fin M // Full f} →
-      {f : Fin 540 → Fin 2 → Fin M // Tail f} := fun f => ⟨f.val, hmap f.val f.property⟩
+  let incl : {f : Fin 219 → Fin 2 → Fin M // Full f} →
+      {f : Fin 219 → Fin 2 → Fin M // Tail f} := fun f => ⟨f.val, hmap f.val f.property⟩
   exact Fintype.card_le_of_injective incl (by
     intro a b h
-    have hv : a.val = b.val := congrArg (fun z : {f : Fin 540 → Fin 2 → Fin M // Tail f} => z.val) h
+    have hv : a.val = b.val := congrArg (fun z : {f : Fin 219 → Fin 2 → Fin M // Tail f} => z.val) h
     exact Subtype.ext hv)
 
 
@@ -5007,16 +5008,16 @@ set_option maxHeartbeats 4000000 in
 theorem giraudin_mixed_adaptive_probability_le
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 540 → Fin M) (pivotInvP : ZMod (p ^ K))
-    (hM : 0 < M) (hj : j ≤ 540) (hphase : j + ell ≤ 540)
+    (first : Fin 219 → Fin M) (pivotInvP : ZMod (p ^ K))
+    (hM : 0 < M) (hj : j ≤ 219) (hphase : j + ell ≤ 219)
     (hwidth : p * M < q) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂)
-    (reference : Fin 2 → Fin 540 → Fin M) :
-    letI : DecidablePred (fun f : Fin 540 → Fin 2 → Fin M =>
+    (reference : Fin 2 → Fin 219 → Fin M) :
+    letI : DecidablePred (fun f : Fin 219 → Fin 2 → Fin M =>
       giraudinMixedAdaptiveCondition (p := p) (q := q) x (B₂ : ℤ)
         first pivotInvP hM hj reference f) := Classical.decPred _
-    (Fintype.card {f : Fin 540 → Fin 2 → Fin M //
+    (Fintype.card {f : Fin 219 → Fin 2 → Fin M //
       giraudinMixedAdaptiveCondition (p := p) (q := q) x (B₂ : ℤ)
-        first pivotInvP hM hj reference f} : ℚ) / (M : ℚ) ^ 1080 ≤
+        first pivotInvP hM hj reference f} : ℚ) / (M : ℚ) ^ 438 ≤
         (1 / (M : ℚ)) ^ (2 * j) * (1 / (p : ℚ)) ^ (2 * ell) := by
   classical
   have hcard := giraudin_mixed_adaptive_card_le_truncated
@@ -5028,7 +5029,7 @@ theorem giraudin_mixed_adaptive_probability_le
     (p := p) (q := q) (ell := ell) x (B₂ : ℤ) first pivotInvP hM hj reference
   dsimp only at htailEq hprob
   rw [← htailEq] at hprob
-  have hden : 0 < (M : ℚ) ^ 1080 := by positivity
+  have hden : 0 < (M : ℚ) ^ 438 := by positivity
   apply le_trans ?_ hprob
   apply div_le_div_of_nonneg_right
   · exact_mod_cast hcard
@@ -5042,17 +5043,17 @@ set_option maxHeartbeats 4000000 in
 theorem giraudin_mixed_adaptive_card_le_explicit
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 540 → Fin M) (pivotInvP : ZMod (p ^ K))
-    (hM : 0 < M) (hj : j ≤ 540) (hphase : j + ell ≤ 540)
+    (first : Fin 219 → Fin M) (pivotInvP : ZMod (p ^ K))
+    (hM : 0 < M) (hj : j ≤ 219) (hphase : j + ell ≤ 219)
     (hwidth : p * M < q) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂)
-    (reference : Fin 2 → Fin 540 → Fin M) :
-    letI : DecidablePred (fun f : Fin 540 → Fin 2 → Fin M =>
+    (reference : Fin 2 → Fin 219 → Fin M) :
+    letI : DecidablePred (fun f : Fin 219 → Fin 2 → Fin M =>
       giraudinMixedAdaptiveCondition (p := p) (q := q) x (B₂ : ℤ)
         first pivotInvP hM hj reference f) := Classical.decPred _
-    Fintype.card {f : Fin 540 → Fin 2 → Fin M //
+    Fintype.card {f : Fin 219 → Fin 2 → Fin M //
       giraudinMixedAdaptiveCondition (p := p) (q := q) x (B₂ : ℤ)
         first pivotInvP hM hj reference f} ≤
-        (M / p) ^ (2 * ell) * M ^ (2 * (540 - (j + ell))) := by
+        (M / p) ^ (2 * ell) * M ^ (2 * (219 - (j + ell))) := by
   classical
   have hcard := giraudin_mixed_adaptive_card_le_truncated
     (p := p) (q := q) (ell := ell) x (B₂ : ℤ) first pivotInvP hM hj reference
@@ -5071,7 +5072,7 @@ set_option maxRecDepth 20000 in
 /-- The actual source-prime rank-one event for the sampled residue matrix. -/
 def giraudinSourceMinorEvent {p M K : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M) : Prop :=
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M) : Prop :=
   ∀ r s u v, r ≠ s → u ≠ v →
     giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest r u *
       giraudinResidueMatrix (q := p ^ K) x ((p : ℤ) * B₂) first rest s v =
@@ -5081,7 +5082,7 @@ def giraudinSourceMinorEvent {p M K : ℕ} [Fact p.Prime]
 /-- The actual auxiliary-prime rank-one event for the sampled residue matrix. -/
 def giraudinAuxiliaryMinorEvent {p q M j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3)
-    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M) : Prop :=
+    (first : Fin 219 → Fin M) (rest : Fin 2 → Fin 219 → Fin M) : Prop :=
   ∀ r s u v, r ≠ s → u ≠ v →
     giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest r u *
       giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest s v =
@@ -5097,7 +5098,7 @@ set_option maxHeartbeats 1000000 in
 theorem giraudin_actual_events_imply_joint_adaptive
     {p q M K j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (rest reference : Fin 2 → Fin 540 → Fin M)
+    (first : Fin 219 → Fin M) (rest reference : Fin 2 → Fin 219 → Fin M)
     (pivotInvP : ZMod (p ^ K))
     (hinvP : pivotInvP * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first rest 0 0 = 1)
@@ -5119,10 +5120,10 @@ theorem giraudin_actual_events_imply_joint_adaptive
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first reference s v =
       giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first reference r v *
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first reference s u)
-    (hwidth : p * M < q) (hj : j ≤ 540) (hK : 1262 ≤ K) :
-    let f : Fin 540 → Fin 2 → Fin M := fun a i => rest i a
+    (hwidth : p * M < q) (hj : j ≤ 219) (hK : 1262 ≤ K) :
+    let f : Fin 219 → Fin 2 → Fin M := fun a i => rest i a
     let base : Fin 2 → ℤ := fun i =>
-      ∑ u ∈ Finset.range 540,
+      ∑ u ∈ Finset.range 219,
         positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
     let target : Fin 2 → ℤ := fun i =>
       (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -5149,9 +5150,9 @@ theorem giraudin_actual_events_imply_joint_adaptive
     AdaptiveList (fun history choice =>
       if history.length < j then okQ history choice else okP history choice)
       ((List.ofFn f).reverse) := by
-  let f : Fin 540 → Fin 2 → Fin M := fun a i => rest i a
+  let f : Fin 219 → Fin 2 → Fin M := fun a i => rest i a
   let base : Fin 2 → ℤ := fun i =>
-    ∑ u ∈ Finset.range 540,
+    ∑ u ∈ Finset.range 219,
       positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
   let target : Fin 2 → ℤ := fun i =>
     (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -5197,21 +5198,21 @@ reference for the whole adaptive encoding. -/
 theorem giraudin_actual_mixed_fiber_card_le
     {p q M K j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℤ)
-    (first : Fin 540 → Fin M) (hM : 0 < M)
+    (first : Fin 219 → Fin M) (hM : 0 < M)
     (pivotInvP : ZMod (p ^ K))
     (hinvP₀ : pivotInvP * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
     (pivotInvQ : ZMod (q ^ j))
     (hinvQ : pivotInvQ * giraudinResidueMatrix (q := q ^ j) x
       ((p : ℤ) * (q : ℤ)) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
-    (hwidth : p * M < q) (hj : j ≤ 540) (hK : 1262 ≤ K)
+    (hwidth : p * M < q) (hj : j ≤ 219) (hK : 1262 ≤ K)
     (hne : ∃ rest, giraudinSourceMinorEvent (p := p) (M := M) (K := K) x B₂ first rest ∧
       giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x first rest) :
-    let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+    let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
       giraudinSourceMinorEvent (p := p) (M := M) (K := K) x B₂ first rest ∧
         giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x first rest
-    let admissible : (Fin 2 → Fin 540 → Fin M) →
-        (Fin 540 → Fin 2 → Fin M) → Prop := fun reference f =>
+    let admissible : (Fin 2 → Fin 219 → Fin M) →
+        (Fin 219 → Fin 2 → Fin M) → Prop := fun reference f =>
       giraudinMixedAdaptiveCondition (p := p) (q := q) x B₂ first pivotInvP hM hj reference f
     letI : DecidablePred Event := Classical.decPred _
     letI : DecidableRel admissible := fun reference f =>
@@ -5219,16 +5220,16 @@ theorem giraudin_actual_mixed_fiber_card_le
     ∃ reference, Fintype.card {rest // Event rest} ≤
       Fintype.card {f // admissible reference f} := by
   classical
-  let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+  let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
     giraudinSourceMinorEvent (p := p) (M := M) (K := K) x B₂ first rest ∧
       giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x first rest
-  let admissible : (Fin 2 → Fin 540 → Fin M) →
-      (Fin 540 → Fin 2 → Fin M) → Prop := fun reference f =>
+  let admissible : (Fin 2 → Fin 219 → Fin M) →
+      (Fin 219 → Fin 2 → Fin M) → Prop := fun reference f =>
     giraudinMixedAdaptiveCondition (p := p) (q := q) x B₂ first pivotInvP hM hj reference f
   letI : DecidablePred Event := Classical.decPred _
   letI : DecidableRel admissible := fun reference f =>
     Classical.propDecidable (admissible reference f)
-  let encode : (Fin 2 → Fin 540 → Fin M) → (Fin 540 → Fin 2 → Fin M) :=
+  let encode : (Fin 2 → Fin 219 → Fin M) → (Fin 219 → Fin 2 → Fin M) :=
     fun rest a i => rest i a
   have hencode : Function.Injective encode := by
     intro rest₁ rest₂ heq
@@ -5257,26 +5258,26 @@ mixed adaptive probability bound, whenever the event fiber is nonempty. -/
 theorem giraudin_actual_mixed_fiber_probability_le
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 540 → Fin M) (hM : 0 < M)
+    (first : Fin 219 → Fin M) (hM : 0 < M)
     (pivotInvP : ZMod (p ^ K))
     (hinvP₀ : pivotInvP * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
     (pivotInvQ : ZMod (q ^ j))
     (hinvQ : pivotInvQ * giraudinResidueMatrix (q := q ^ j) x
       ((p : ℤ) * (q : ℤ)) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
-    (hwidth : p * M < q) (hj : j ≤ 540) (hphase : j + ell ≤ 540)
+    (hwidth : p * M < q) (hj : j ≤ 219) (hphase : j + ell ≤ 219)
     (hK : 1262 ≤ K) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂)
     (hne : ∃ rest, giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ) first rest ∧
       giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x first rest) :
-    let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+    let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
       giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ) first rest ∧
         giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x first rest
     (@Fintype.card {rest // Event rest}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) /
-      (M : ℚ) ^ 1080 ≤
+      (M : ℚ) ^ 438 ≤
       (1 / (M : ℚ)) ^ (2 * j) * (1 / (p : ℚ)) ^ (2 * ell) := by
   classical
-  let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+  let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
     giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ) first rest ∧
       giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x first rest
   obtain ⟨reference, hcard⟩ := giraudin_actual_mixed_fiber_card_le
@@ -5287,27 +5288,27 @@ theorem giraudin_actual_mixed_fiber_probability_le
     x B₂ first pivotInvP hM hj hphase hwidth hdiv hB reference
   have hcard' : @Fintype.card {rest // Event rest}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) ≤
-      Fintype.card {f : Fin 540 → Fin 2 → Fin M //
+      Fintype.card {f : Fin 219 → Fin 2 → Fin M //
         giraudinMixedAdaptiveCondition (p := p) (q := q) x (B₂ : ℤ)
           first pivotInvP hM hj reference f} := by
     simpa only [Event] using hcard
   have hcardQ :
       (@Fintype.card {rest // Event rest}
         (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) ≤
-      (Fintype.card {f : Fin 540 → Fin 2 → Fin M //
+      (Fintype.card {f : Fin 219 → Fin 2 → Fin M //
         giraudinMixedAdaptiveCondition (p := p) (q := q) x (B₂ : ℤ)
           first pivotInvP hM hj reference f} : ℚ) := by
     exact_mod_cast hcard'
-  have hden : 0 < (M : ℚ) ^ 1080 := by positivity
+  have hden : 0 < (M : ℚ) ^ 438 := by positivity
   rw [div_le_iff₀ hden]
   calc
     (@Fintype.card {rest // Event rest}
         (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) ≤
-        (Fintype.card {f : Fin 540 → Fin 2 → Fin M //
+        (Fintype.card {f : Fin 219 → Fin 2 → Fin M //
           giraudinMixedAdaptiveCondition (p := p) (q := q) x (B₂ : ℤ)
             first pivotInvP hM hj reference f} : ℚ) := hcardQ
     _ ≤ ((1 / (M : ℚ)) ^ (2 * j) * (1 / (p : ℚ)) ^ (2 * ell)) *
-        (M : ℚ) ^ 1080 := (div_le_iff₀ hden).mp hprob
+        (M : ℚ) ^ 438 := (div_le_iff₀ hden).mp hprob
 
 #print axioms Heilbronn.Giraudin.giraudin_actual_mixed_fiber_probability_le
 
@@ -5317,24 +5318,24 @@ actual-event fiber is empty (in which case its subtype cardinality is zero). -/
 theorem giraudin_actual_mixed_fiber_probability_le_of_pivots
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 540 → Fin M) (hM : 0 < M)
+    (first : Fin 219 → Fin M) (hM : 0 < M)
     (pivotInvP : ZMod (p ^ K))
     (hinvP₀ : pivotInvP * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
     (pivotInvQ : ZMod (q ^ j))
     (hinvQ : pivotInvQ * giraudinResidueMatrix (q := q ^ j) x
       ((p : ℤ) * (q : ℤ)) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
-    (hwidth : p * M < q) (hj : j ≤ 540) (hphase : j + ell ≤ 540)
+    (hwidth : p * M < q) (hj : j ≤ 219) (hphase : j + ell ≤ 219)
     (hK : 1262 ≤ K) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
-    let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+    let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
       giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ) first rest ∧
         giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x first rest
     (@Fintype.card {rest // Event rest}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) /
-      (M : ℚ) ^ 1080 ≤
+      (M : ℚ) ^ 438 ≤
       (1 / (M : ℚ)) ^ (2 * j) * (1 / (p : ℚ)) ^ (2 * ell) := by
   classical
-  let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+  let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
     giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ) first rest ∧
       giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x first rest
   by_cases hne : ∃ rest, Event rest
@@ -5353,16 +5354,16 @@ whenever its first source label is nonzero: the source and auxiliary pivots
 are supplied by the deterministic pivot lemmas. -/
 theorem giraudin_actual_mixed_fiber_probability_le_of_nonzero_first
     {p q M K j ell B₂ : ℕ} [Fact p.Prime] [Fact q.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
     (hM : 0 < M) (hx : x 0 ≠ 0) (hwidth : p * M < q)
-    (hj : 0 < j) (hphase : j + ell ≤ 540) (hK : 1262 ≤ K)
+    (hj : 0 < j) (hphase : j + ell ≤ 219) (hK : 1262 ≤ K)
     (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
-    let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+    let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
       giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ) first rest ∧
         giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x first rest
     (@Fintype.card {rest // Event rest}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) /
-      (M : ℚ) ^ 1080 ≤
+      (M : ℚ) ^ 438 ≤
       (1 / (M : ℚ)) ^ (2 * j) * (1 / (p : ℚ)) ^ (2 * ell) := by
   have hKpos : 0 < K := by omega
   have hpM : p ≤ p * M := by
@@ -5384,18 +5385,18 @@ set_option maxRecDepth 20000 in
 set_option maxHeartbeats 4000000 in
 theorem giraudin_actual_mixed_fiber_card_le_of_nonzero_first
     {p q M K j ell B₂ : ℕ} [Fact p.Prime] [Fact q.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
     (hM : 0 < M) (hx : x 0 ≠ 0) (hwidth : p * M < q)
-    (hj : 0 < j) (hphase : j + ell ≤ 540) (hK : 1262 ≤ K)
+    (hj : 0 < j) (hphase : j + ell ≤ 219) (hK : 1262 ≤ K)
     (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
-    let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+    let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
       giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ) first rest ∧
         giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x first rest
     letI : DecidablePred Event := Classical.decPred _
     Fintype.card {rest // Event rest} ≤
-      (M / p) ^ (2 * ell) * M ^ (2 * (540 - (j + ell))) := by
+      (M / p) ^ (2 * ell) * M ^ (2 * (219 - (j + ell))) := by
   classical
-  let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
+  let Event : (Fin 2 → Fin 219 → Fin M) → Prop := fun rest =>
     giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ) first rest ∧
       giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x first rest
   letI : DecidablePred Event := Classical.decPred _
@@ -5429,29 +5430,29 @@ set_option maxHeartbeats 4000000 in
 theorem giraudin_actual_mixed_three_column_card_le_of_nonzero_first
     {p q M K j ell B₂ : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) (hx : x 0 ≠ 0)
-    (hwidth : p * M < q) (hj : 0 < j) (hphase : j + ell ≤ 540)
+    (hwidth : p * M < q) (hj : 0 < j) (hphase : j + ell ≤ 219)
     (hK : 1262 ≤ K) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
-    let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
+    let Event : (Fin 3 → Fin 219 → Fin M) → Prop := fun u =>
       giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ)
         (u 0) (fun i t => u i.succ t) ∧
       giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x
         (u 0) (fun i t => u i.succ t)
     letI : DecidablePred Event := Classical.decPred _
     Fintype.card {u // Event u} ≤
-      M ^ 540 * ((M / p) ^ (2 * ell) * M ^ (2 * (540 - (j + ell)))) := by
+      M ^ 219 * ((M / p) ^ (2 * ell) * M ^ (2 * (219 - (j + ell)))) := by
   classical
-  let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
+  let Event : (Fin 3 → Fin 219 → Fin M) → Prop := fun u =>
     giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ)
       (u 0) (fun i t => u i.succ t) ∧
     giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x
       (u 0) (fun i t => u i.succ t)
   letI : DecidablePred Event := Classical.decPred _
   let split := giraudin_split_first M
-  let β := Fin 540 → Fin M
-  let γ := Fin 2 → Fin 540 → Fin M
+  let β := Fin 219 → Fin M
+  let γ := Fin 2 → Fin 219 → Fin M
   let Fiber (first : β) := {rest : γ // Event (split.symm (first, rest))}
   have hfiber : ∀ first, Fintype.card (Fiber first) ≤
-      (M / p) ^ (2 * ell) * M ^ (2 * (540 - (j + ell))) := by
+      (M / p) ^ (2 * ell) * M ^ (2 * (219 - (j + ell))) := by
     intro first
     let P : γ → Prop := fun rest =>
       giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ) first rest ∧
@@ -5477,16 +5478,16 @@ theorem giraudin_actual_mixed_three_column_card_le_of_nonzero_first
     calc
       Fintype.card (Fiber first) = Fintype.card {rest // P rest} := hcongr
       _ = @Fintype.card {rest // P rest} (@Subtype.fintype γ P dClassical inferInstance) := hdec.symm
-      _ ≤ (M / p) ^ (2 * ell) * M ^ (2 * (540 - (j + ell))) := by
+      _ ≤ (M / p) ^ (2 * ell) * M ^ (2 * (219 - (j + ell))) := by
         simpa [P] using hbound
   have hcount := card_subtype_le_card_base_mul_of_equiv_fibers
-    split Event ((M / p) ^ (2 * ell) * M ^ (2 * (540 - (j + ell)))) hfiber
-  have hbase : Fintype.card β = M ^ 540 := by simp [β]
+    split Event ((M / p) ^ (2 * ell) * M ^ (2 * (219 - (j + ell)))) hfiber
+  have hbase : Fintype.card β = M ^ 219 := by simp [β]
   change Fintype.card {u // Event u} ≤
-    M ^ 540 * ((M / p) ^ (2 * ell) * M ^ (2 * (540 - (j + ell))))
+    M ^ 219 * ((M / p) ^ (2 * ell) * M ^ (2 * (219 - (j + ell))))
   calc
     _ ≤ Fintype.card β *
-      ((M / p) ^ (2 * ell) * M ^ (2 * (540 - (j + ell)))) := hcount
+      ((M / p) ^ (2 * ell) * M ^ (2 * (219 - (j + ell)))) := hcount
     _ = _ := by rw [hbase]
 
 #print axioms Heilbronn.Giraudin.giraudin_actual_mixed_three_column_card_le_of_nonzero_first
@@ -5497,20 +5498,20 @@ row and the first bottom entry are fixed by conditioning; the other two
 bottom entries are exactly the sampled source expansions. -/
 theorem giraudin_auxiliary_minor_event_card_le
     {p q M j : ℕ} [Fact p.Prime] [Fact q.Prime]
-    (x : Fin 3 → GaloisField p 3) (first : Fin 540 → Fin M)
-    (hM : 0 < M) (hwidth : p * M < q) (hjk : j ≤ 540)
+    (x : Fin 3 → GaloisField p 3) (first : Fin 219 → Fin M)
+    (hM : 0 < M) (hwidth : p * M < q) (hjk : j ≤ 219)
     (pivotInv : ZMod (q ^ j))
     (hinv : pivotInv *
       giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first
         (fun _ _ => ⟨0, hM⟩) 0 0 = 1) :
-    Fintype.card {rest : Fin 2 → Fin 540 → Fin M //
+    Fintype.card {rest : Fin 2 → Fin 219 → Fin M //
       ∀ r s u v, r ≠ s → u ≠ v →
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest r u *
           giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest s v =
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest r v *
-          giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest s u} ≤ M ^ (2 * (540 - j)) := by
+          giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest s u} ≤ M ^ (2 * (219 - j)) := by
   classical
-  let rest₀ : Fin 2 → Fin 540 → Fin M := fun _ _ => ⟨0, hM⟩
+  let rest₀ : Fin 2 → Fin 219 → Fin M := fun _ _ => ⟨0, hM⟩
   let pivot := giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest₀
     0 0
   let firstBottom := giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest₀
@@ -5518,7 +5519,7 @@ theorem giraudin_auxiliary_minor_event_card_le
   let top : Fin 2 → ZMod (q ^ j) := fun i =>
     giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest₀
       0 i.succ
-  let C : (Fin 2 → Fin 540 → Fin M) →
+  let C : (Fin 2 → Fin 219 → Fin M) →
       Matrix (Fin 3) (Fin 3) (ZMod (q ^ j)) := fun rest =>
     giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest
   have hinv' : pivotInv * pivot = 1 := by simpa [pivot, rest₀] using hinv
@@ -5536,9 +5537,9 @@ theorem giraudin_auxiliary_minor_event_card_le
       giraudinSampleDigits]
   have hexpansion : ∀ rest i,
       C rest 2 i.succ =
-        ((∑ v ∈ Finset.range 540,
+        ((∑ v ∈ Finset.range 219,
           sourceThirdDigit x i.succ v
-            (if hv : v < 540 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
+            (if hv : v < 219 then rest i ⟨v, hv⟩ else ⟨0, hM⟩) *
           ((p : ℤ) * q) ^ v : ℤ) : ZMod (q ^ j)) := by
     intro rest i
     change giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ))
@@ -5547,7 +5548,7 @@ theorem giraudin_auxiliary_minor_event_card_le
     apply congrArg (fun z : ℤ => (z : ZMod (q ^ j)))
     apply Finset.sum_congr rfl
     intro v hv
-    have hvlt : v < 540 := Finset.mem_range.mp hv
+    have hvlt : v < 219 := Finset.mem_range.mp hv
     simp [giraudinSampleDigits, hvlt]
   simpa [C] using sourceThirdDigit_two_full_residue_all_minors_card_le
     (x := x) (labels := Fin.succ) (hjk := hjk) (hM := hM)
@@ -5556,59 +5557,59 @@ theorem giraudin_auxiliary_minor_event_card_le
 
 set_option maxRecDepth 10000 in
 /-- After averaging over the first sampled column, the concrete auxiliary
-prime-power all-minors event has cardinality at most `M^(1620 - 2j)`. The
-first-column choice contributes `M^540`; conditioned on it, the two remaining
-columns contribute at most `M^(2 * (540-j))`. This is a global count for the
+prime-power all-minors event has cardinality at most `M^(657 - 2j)`. The
+first-column choice contributes `M^219`; conditioned on it, the two remaining
+columns contribute at most `M^(2 * (219-j))`. This is a global count for the
 actual sampled matrix, not merely a statement for a fixed conditioning. -/
 theorem giraudin_auxiliary_minor_event_global_card_le
     {p q M j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) (hwidth : p * M < q)
-    (hjk : j ≤ 540) (hj : 0 < j) (hpq : p < q) :
-    letI : Fintype ((Fin 540 → Fin M) ×
-        (Fin 2 → Fin 540 → Fin M)) := inferInstance;
-    letI : DecidablePred (fun z : (Fin 540 → Fin M) ×
-        (Fin 2 → Fin 540 → Fin M) =>
+    (hjk : j ≤ 219) (hj : 0 < j) (hpq : p < q) :
+    letI : Fintype ((Fin 219 → Fin M) ×
+        (Fin 2 → Fin 219 → Fin M)) := inferInstance;
+    letI : DecidablePred (fun z : (Fin 219 → Fin M) ×
+        (Fin 2 → Fin 219 → Fin M) =>
       ∀ r s u v, r ≠ s → u ≠ v →
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 r u *
           giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 s v =
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 r v *
           giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 s u) := Classical.decPred _;
-    Fintype.card (Σ first : Fin 540 → Fin M,
-      {rest : Fin 2 → Fin 540 → Fin M //
+    Fintype.card (Σ first : Fin 219 → Fin M,
+      {rest : Fin 2 → Fin 219 → Fin M //
         ∀ r s u v, r ≠ s → u ≠ v →
           giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest r u *
             giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest s v =
           giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest r v *
             giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) first rest s u}) ≤
-      M ^ 540 * M ^ (2 * (540 - j)) := by
+      M ^ 219 * M ^ (2 * (219 - j)) := by
   classical
-  let Event : (Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M) → Prop := fun z =>
+  let Event : (Fin 219 → Fin M) × (Fin 2 → Fin 219 → Fin M) → Prop := fun z =>
     ∀ r s u v, r ≠ s → u ≠ v →
       giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 r u *
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 s v =
       giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 r v *
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 s u
-  let Fiber : (Fin 540 → Fin M) → Type := fun first =>
-    {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}
-  have hfiber : ∀ first, Fintype.card (Fiber first) ≤ M ^ (2 * (540 - j)) := by
+  let Fiber : (Fin 219 → Fin M) → Type := fun first =>
+    {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}
+  have hfiber : ∀ first, Fintype.card (Fiber first) ≤ M ^ (2 * (219 - j)) := by
     intro first
     obtain ⟨pivotInv, hinv⟩ :=
       (giraudin_auxiliary_pivot_isUnit x first hM hj hpq).exists_left_inv
     simpa [Fiber, Event] using
       giraudin_auxiliary_minor_event_card_le x first hM hwidth hjk pivotInv hinv
-  have hsigma : Fintype.card (Σ first : Fin 540 → Fin M, Fiber first) ≤
-      Fintype.card (Fin 540 → Fin M) * M ^ (2 * (540 - j)) :=
-    card_sigma_le_card_base_mul Fiber (M ^ (2 * (540 - j))) hfiber
+  have hsigma : Fintype.card (Σ first : Fin 219 → Fin M, Fiber first) ≤
+      Fintype.card (Fin 219 → Fin M) * M ^ (2 * (219 - j)) :=
+    card_sigma_le_card_base_mul Fiber (M ^ (2 * (219 - j))) hfiber
   calc
-    _ ≤ Fintype.card (Fin 540 → Fin M) * M ^ (2 * (540 - j)) := by
+    _ ≤ Fintype.card (Fin 219 → Fin M) * M ^ (2 * (219 - j)) := by
       simpa [Fiber, Event] using hsigma
-    _ = M ^ 540 * M ^ (2 * (540 - j)) := by simp
+    _ = M ^ 219 * M ^ (2 * (219 - j)) := by simp
 
 /-- Splitting the three independent sampled columns into one fixed column
-and two remaining columns preserves the full `M^1620` sample-space size. -/
+and two remaining columns preserves the full `M^657` sample-space size. -/
 theorem giraudin_conditioned_sample_space_card (M : ℕ) :
-    Fintype.card ((Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M)) =
-      M ^ 1620 := by
+    Fintype.card ((Fin 219 → Fin M) × (Fin 2 → Fin 219 → Fin M)) =
+      M ^ 657 := by
   simp [← pow_mul, Nat.mul_comm]
   rw [← pow_add]
 
@@ -5618,19 +5619,19 @@ prime-power tail estimate needed for the `B₂` part of the divisor moment. -/
 theorem giraudin_auxiliary_minor_event_global_probability_le
     {p q M j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) (hwidth : p * M < q)
-    (hjk : j ≤ 540) (hj : 0 < j) (hpq : p < q) :
-    let Event : (Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M) → Prop := fun z =>
+    (hjk : j ≤ 219) (hj : 0 < j) (hpq : p < q) :
+    let Event : (Fin 219 → Fin M) × (Fin 2 → Fin 219 → Fin M) → Prop := fun z =>
       ∀ r s u v, r ≠ s → u ≠ v →
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 r u *
           giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 s v =
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 r v *
           giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 s u;
     letI : DecidablePred Event := Classical.decPred _;
-    (Fintype.card (Σ first : Fin 540 → Fin M,
-      {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}) : ℚ) /
-      (M : ℚ) ^ 1620 ≤ 1 / (M : ℚ) ^ (2 * j) := by
+    (Fintype.card (Σ first : Fin 219 → Fin M,
+      {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}) : ℚ) /
+      (M : ℚ) ^ 657 ≤ 1 / (M : ℚ) ^ (2 * j) := by
   classical
-  let Event : (Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M) → Prop := fun z =>
+  let Event : (Fin 219 → Fin M) × (Fin 2 → Fin 219 → Fin M) → Prop := fun z =>
     ∀ r s u v, r ≠ s → u ≠ v →
       giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 r u *
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * (q : ℤ)) z.1 z.2 s v =
@@ -5639,30 +5640,30 @@ theorem giraudin_auxiliary_minor_event_global_probability_le
   letI : DecidablePred Event := Classical.decPred _
   have hcount := giraudin_auxiliary_minor_event_global_card_le x hM hwidth hjk hj hpq
   have hcountQ :
-      (Fintype.card (Σ first : Fin 540 → Fin M,
-        {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}) : ℚ) ≤
-        (M : ℚ) ^ (1620 - 2 * j) := by
-    have hexp : 540 + 2 * (540 - j) = 1620 - 2 * j := by omega
-    have hnat : Fintype.card (Σ first : Fin 540 → Fin M,
-        {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}) ≤
-        M ^ (1620 - 2 * j) := by
+      (Fintype.card (Σ first : Fin 219 → Fin M,
+        {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}) : ℚ) ≤
+        (M : ℚ) ^ (657 - 2 * j) := by
+    have hexp : 219 + 2 * (219 - j) = 657 - 2 * j := by omega
+    have hnat : Fintype.card (Σ first : Fin 219 → Fin M,
+        {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}) ≤
+        M ^ (657 - 2 * j) := by
       simpa [Event, ← pow_add, hexp] using hcount
     exact_mod_cast hnat
-  have hden : (0 : ℚ) < (M : ℚ) ^ 1620 := by positivity
-  have hpow : (M : ℚ) ^ (1620 - 2 * j) * (M : ℚ) ^ (2 * j) =
-      (M : ℚ) ^ 1620 := by
+  have hden : (0 : ℚ) < (M : ℚ) ^ 657 := by positivity
+  have hpow : (M : ℚ) ^ (657 - 2 * j) * (M : ℚ) ^ (2 * j) =
+      (M : ℚ) ^ 657 := by
     rw [← pow_add]
     congr 1
     omega
-  change (Fintype.card (Σ first : Fin 540 → Fin M,
-      {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}) : ℚ) /
-      (M : ℚ) ^ 1620 ≤ _
+  change (Fintype.card (Σ first : Fin 219 → Fin M,
+      {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}) : ℚ) /
+      (M : ℚ) ^ 657 ≤ _
   rw [div_le_iff₀ hden]
   calc
-    (Fintype.card (Σ first : Fin 540 → Fin M,
-      {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}) : ℚ) ≤
-        (M : ℚ) ^ (1620 - 2 * j) := hcountQ
-    _ = (1 / (M : ℚ) ^ (2 * j)) * (M : ℚ) ^ 1620 := by
+    (Fintype.card (Σ first : Fin 219 → Fin M,
+      {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}) : ℚ) ≤
+        (M : ℚ) ^ (657 - 2 * j) := hcountQ
+    _ = (1 / (M : ℚ) ^ (2 * j)) * (M : ℚ) ^ 657 := by
       rw [one_div, ← hpow]
       field_simp
 
@@ -5674,46 +5675,46 @@ valuation data in the paper. -/
 theorem giraudin_integer_minor_event_global_card_le
     {p q M j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) (hwidth : p * M < q)
-    (hjk : j ≤ 540) (hj : 0 < j) (hpq : p < q) :
-    let Event : (Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M) → Prop := fun z =>
+    (hjk : j ≤ 219) (hj : 0 < j) (hpq : p < q) :
+    let Event : (Fin 219 → Fin M) × (Fin 2 → Fin 219 → Fin M) → Prop := fun z =>
       ∀ r s u v, r ≠ s → u ≠ v →
-        (q ^ j : ℤ) ∣ (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+        (q ^ j : ℤ) ∣ (integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) r u *
-        integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+        integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) s v -
-        integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+        integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) r v *
-        integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+        integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) s u);
     letI : DecidablePred Event := Classical.decPred _;
-    Fintype.card (Σ first : Fin 540 → Fin M,
-      {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}) ≤
-      M ^ 540 * M ^ (2 * (540 - j)) := by
+    Fintype.card (Σ first : Fin 219 → Fin M,
+      {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}) ≤
+      M ^ 219 * M ^ (2 * (219 - j)) := by
   classical
-  let EventI : (Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M) → Prop := fun z =>
+  let EventI : (Fin 219 → Fin M) × (Fin 2 → Fin 219 → Fin M) → Prop := fun z =>
     ∀ r s u v, r ≠ s → u ≠ v →
-      (q ^ j : ℤ) ∣ (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+      (q ^ j : ℤ) ∣ (integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) r u *
-      integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+      integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) s v -
-      integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+      integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) r v *
-      integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+      integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) s u)
-  let EventM : (Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M) → Prop := fun z =>
+  let EventM : (Fin 219 → Fin M) × (Fin 2 → Fin 219 → Fin M) → Prop := fun z =>
     ∀ r s u v, r ≠ s → u ≠ v →
       giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * q) z.1 z.2 r u *
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * q) z.1 z.2 s v =
       giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * q) z.1 z.2 r v *
         giraudinResidueMatrix (q := q ^ j) x ((p : ℤ) * q) z.1 z.2 s u
-  let FiberI : (Fin 540 → Fin M) → Type := fun first =>
-    {rest : Fin 2 → Fin 540 → Fin M // EventI (first, rest)}
-  let FiberM : (Fin 540 → Fin M) → Type := fun first =>
-    {rest : Fin 2 → Fin 540 → Fin M // EventM (first, rest)}
+  let FiberI : (Fin 219 → Fin M) → Type := fun first =>
+    {rest : Fin 2 → Fin 219 → Fin M // EventI (first, rest)}
+  let FiberM : (Fin 219 → Fin M) → Type := fun first =>
+    {rest : Fin 2 → Fin 219 → Fin M // EventM (first, rest)}
   letI : DecidablePred EventI := Classical.decPred _
   letI : DecidablePred EventM := Classical.decPred _
-  let f : (Σ first : Fin 540 → Fin M, FiberI first) →
-      (Σ first : Fin 540 → Fin M, FiberM first) := fun z =>
+  let f : (Σ first : Fin 219 → Fin M, FiberI first) →
+      (Σ first : Fin 219 → Fin M, FiberM first) := fun z =>
     ⟨z.1, ⟨z.2.1, giraudin_auxiliary_event_of_minor_dvd x
       ((p : ℤ) * q) z.1 z.2.1 (fun r s u v hrs huv => z.2.2 r s u v hrs huv)⟩⟩
   have hf : Function.Injective f := by
@@ -5735,10 +5736,10 @@ theorem giraudin_integer_minor_event_global_card_le
   have hbound := giraudin_auxiliary_minor_event_global_card_le
     x hM hwidth hjk hj hpq
   calc
-    Fintype.card (Σ first : Fin 540 → Fin M, FiberI first) ≤
-        Fintype.card (Σ first : Fin 540 → Fin M, FiberM first) :=
+    Fintype.card (Σ first : Fin 219 → Fin M, FiberI first) ≤
+        Fintype.card (Σ first : Fin 219 → Fin M, FiberM first) :=
       Fintype.card_le_of_injective f hf
-    _ ≤ M ^ 540 * M ^ (2 * (540 - j)) := by
+    _ ≤ M ^ 219 * M ^ (2 * (219 - j)) := by
       simpa [FiberM, EventM] using hbound
 
 set_option maxRecDepth 10000 in
@@ -5749,61 +5750,61 @@ integer minors, rather than in residue-matrix notation. -/
 theorem giraudin_integer_minor_event_global_probability_le
     {p q M j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) (hwidth : p * M < q)
-    (hjk : j ≤ 540) (hj : 0 < j) (hpq : p < q) :
-    let Event : (Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M) → Prop := fun z =>
+    (hjk : j ≤ 219) (hj : 0 < j) (hpq : p < q) :
+    let Event : (Fin 219 → Fin M) × (Fin 2 → Fin 219 → Fin M) → Prop := fun z =>
       ∀ r s u v, r ≠ s → u ≠ v →
-        (q ^ j : ℤ) ∣ (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+        (q ^ j : ℤ) ∣ (integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) r u *
-        integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+        integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) s v -
-        integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+        integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) r v *
-        integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+        integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) s u);
     letI : DecidablePred Event := Classical.decPred _;
-    (Fintype.card (Σ first : Fin 540 → Fin M,
-      {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}) : ℚ) /
-      (M : ℚ) ^ 1620 ≤ 1 / (M : ℚ) ^ (2 * j) := by
+    (Fintype.card (Σ first : Fin 219 → Fin M,
+      {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}) : ℚ) /
+      (M : ℚ) ^ 657 ≤ 1 / (M : ℚ) ^ (2 * j) := by
   classical
-  let Event : (Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M) → Prop := fun z =>
+  let Event : (Fin 219 → Fin M) × (Fin 2 → Fin 219 → Fin M) → Prop := fun z =>
     ∀ r s u v, r ≠ s → u ≠ v →
-      (q ^ j : ℤ) ∣ (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+      (q ^ j : ℤ) ∣ (integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) r u *
-      integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+      integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) s v -
-      integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+      integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) r v *
-      integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
+      integerDigitEvaluationMatrix 219 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst z.1 z.2)) s u)
   letI : DecidablePred Event := Classical.decPred _
   have hcount := giraudin_integer_minor_event_global_card_le
     x hM hwidth hjk hj hpq
   have hcountQ :
-      (Fintype.card (Σ first : Fin 540 → Fin M,
-        {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}) : ℚ) ≤
-        (M : ℚ) ^ (1620 - 2 * j) := by
-    have hexp : 540 + 2 * (540 - j) = 1620 - 2 * j := by omega
-    have hnat : Fintype.card (Σ first : Fin 540 → Fin M,
-        {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}) ≤
-        M ^ (1620 - 2 * j) := by
+      (Fintype.card (Σ first : Fin 219 → Fin M,
+        {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}) : ℚ) ≤
+        (M : ℚ) ^ (657 - 2 * j) := by
+    have hexp : 219 + 2 * (219 - j) = 657 - 2 * j := by omega
+    have hnat : Fintype.card (Σ first : Fin 219 → Fin M,
+        {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}) ≤
+        M ^ (657 - 2 * j) := by
       simpa [Event, ← pow_add, hexp] using hcount
     exact_mod_cast hnat
-  have hden : (0 : ℚ) < (M : ℚ) ^ 1620 := by positivity
+  have hden : (0 : ℚ) < (M : ℚ) ^ 657 := by positivity
   have htail : (0 : ℚ) < (M : ℚ) ^ (2 * j) := by positivity
-  have hpow : (M : ℚ) ^ (1620 - 2 * j) * (M : ℚ) ^ (2 * j) =
-      (M : ℚ) ^ 1620 := by
+  have hpow : (M : ℚ) ^ (657 - 2 * j) * (M : ℚ) ^ (2 * j) =
+      (M : ℚ) ^ 657 := by
     rw [← pow_add]
     congr 1
     omega
-  change (Fintype.card (Σ first : Fin 540 → Fin M,
-      {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}) : ℚ) /
-      (M : ℚ) ^ 1620 ≤ _
+  change (Fintype.card (Σ first : Fin 219 → Fin M,
+      {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}) : ℚ) /
+      (M : ℚ) ^ 657 ≤ _
   rw [div_le_iff₀ hden]
   calc
-    (Fintype.card (Σ first : Fin 540 → Fin M,
-      {rest : Fin 2 → Fin 540 → Fin M // Event (first, rest)}) : ℚ) ≤
-        (M : ℚ) ^ (1620 - 2 * j) := hcountQ
-    _ = (1 / (M : ℚ) ^ (2 * j)) * (M : ℚ) ^ 1620 := by
+    (Fintype.card (Σ first : Fin 219 → Fin M,
+      {rest : Fin 2 → Fin 219 → Fin M // Event (first, rest)}) : ℚ) ≤
+        (M : ℚ) ^ (657 - 2 * j) := hcountQ
+    _ = (1 / (M : ℚ) ^ (2 * j)) * (M : ℚ) ^ 657 := by
       rw [one_div, ← hpow]
       field_simp
 
@@ -5820,8 +5821,8 @@ theorem giraudinSampleDigits_injective {p M : ℕ} [Fact p.Prime]
 
 theorem giraudinSampleDigits_cast {p M : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3)
-    (u : Fin 3 → Fin 540 → Fin M) :
-    ∀ i j v, v < 540 → (giraudinSampleDigits x u i j v : ZMod p) =
+    (u : Fin 3 → Fin 219 → Fin M) :
+    ∀ i j v, v < 219 → (giraudinSampleDigits x u i j v : ZMod p) =
       (sourcePositionPolynomialMatrix p x i j).coeff v := by
   intro i j v hv
   by_cases hi : i = 2
@@ -5830,8 +5831,8 @@ theorem giraudinSampleDigits_cast {p M : ℕ} [Fact p.Prime]
 
 theorem giraudinSampleDigits_abs_bound {p M : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3)
-    (u : Fin 3 → Fin 540 → Fin M) :
-    ∀ i j v, v < 540 →
+    (u : Fin 3 → Fin 219 → Fin M) :
+    ∀ i j v, v < 219 →
       |giraudinSampleDigits x u i j v| ≤
         (if i = 2 then (p : ℤ) * M else (p : ℤ)) := by
   intro i j v hv
@@ -5850,11 +5851,11 @@ composite-modulus size condition. -/
 theorem exclude_giraudinSampleDigits {p M : ℕ} [Fact p.Prime]
     (hp : 5 ≤ p) (x : Fin 3 → GaloisField p 3)
     (h01 : x 0 ≠ x 1) (h02 : x 0 ≠ x 2) (h12 : x 1 ≠ x 2)
-    (u : Fin 3 → Fin 540 → Fin M) (B₂ : ℤ)
+    (u : Fin 3 → Fin 219 → Fin M) (B₂ : ℤ)
     (hM : 1 ≤ M)
-    (hQ : 600 * (540 : ℤ)^2 * (p : ℤ)^2 * M < B₂) :
-    ((p : ℤ) * B₂) ^ 539 <
-      2 * |(integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
+    (hQ : 600 * (219 : ℤ)^2 * (p : ℤ)^2 * M < B₂) :
+    ((p : ℤ) * B₂) ^ 218 <
+      2 * |(integerDigitEvaluationMatrix 219 ((p : ℤ) * B₂)
         (giraudinSampleDigits x u)).det| := by
   let L : Fin 3 → ℤ := fun i => if i = 2 then (p : ℤ) * M else (p : ℤ)
   have hpz : 0 < (p : ℤ) := by
@@ -5863,7 +5864,7 @@ theorem exclude_giraudinSampleDigits {p M : ℕ} [Fact p.Prime]
   have hB : 0 < (p : ℤ) * B₂ := mul_pos hpz hB₂
   have hpdiv : (p : ℤ) ∣ (p : ℤ) * B₂ := ⟨B₂, rfl⟩
   have hstrong := Heilbronn.CompositeWindow.giraudin_base_bound
-    (k := 540) (r := (p : ℤ)) (M := (M : ℤ)) (B₂ := B₂)
+    (k := 219) (r := (p : ℤ)) (M := (M : ℤ)) (B₂ := B₂)
     (B := (p : ℤ) * B₂) hpz hQ rfl
   have hL : ∀ i, 0 ≤ L i := by
     intro i
@@ -5874,7 +5875,7 @@ theorem exclude_giraudinSampleDigits {p M : ℕ} [Fact p.Prime]
   have hprod : L 0 * L 1 * L 2 = (p : ℤ)^3 * M := by
     simp [L]
     ring
-  have hbase : 100 * (6 * (540 : ℤ)^2 * L 0 * L 1 * L 2) ≤
+  have hbase : 100 * (6 * (219 : ℤ)^2 * L 0 * L 1 * L 2) ≤
       (p : ℤ) * B₂ - 1 := by
     nlinarith [hstrong, hprod]
   exact exclude_integerDigitMatrix hp x h01 h02 h12 (giraudinSampleDigits x u)
@@ -5889,9 +5890,9 @@ theorem exclude_positiveSourceMatrix_of_parameters {p : ℕ} [Fact p.Prime]
     (hp : 5 ≤ p) (x : Fin 3 → GaloisField p 3)
     (h01 : x 0 ≠ x 1) (h02 : x 0 ≠ x 2) (h12 : x 1 ≠ x 2)
     (M B₂ : ℤ) (hM : 1 ≤ M)
-    (hQ : 600 * (540 : ℤ)^2 * (p : ℤ)^2 * M < B₂) :
-    ((p : ℤ) * B₂) ^ 539 <
-      2 * |(integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
+    (hQ : 600 * (219 : ℤ)^2 * (p : ℤ)^2 * M < B₂) :
+    ((p : ℤ) * B₂) ^ 218 <
+      2 * |(integerDigitEvaluationMatrix 219 ((p : ℤ) * B₂)
         (positiveSourceDigits x)).det| := by
   have hpz : 0 < (p : ℤ) := by
     exact_mod_cast (Nat.Prime.pos (Fact.out : Nat.Prime p))
@@ -5899,14 +5900,14 @@ theorem exclude_positiveSourceMatrix_of_parameters {p : ℕ} [Fact p.Prime]
   have hB : 0 < (p : ℤ) * B₂ := mul_pos hpz hB₂
   have hpdiv : (p : ℤ) ∣ (p : ℤ) * B₂ := ⟨B₂, rfl⟩
   have hstrong := Heilbronn.CompositeWindow.giraudin_base_bound
-    (k := 540) (r := (p : ℤ)) (M := M) (B₂ := B₂)
+    (k := 219) (r := (p : ℤ)) (M := M) (B₂ := B₂)
     (B := (p : ℤ) * B₂) hpz hQ rfl
   have hpow : (p : ℤ)^3 ≤ (p : ℤ)^3 * M := by
     have hp3 : 0 ≤ (p : ℤ)^3 := by positivity
     nlinarith
-  have hbase : 100 * (6 * (540 : ℤ)^2 * (p : ℤ)^3) ≤ (p : ℤ) * B₂ - 1 := by
+  have hbase : 100 * (6 * (219 : ℤ)^2 * (p : ℤ)^3) ≤ (p : ℤ) * B₂ - 1 := by
     nlinarith [hstrong, mul_le_mul_of_nonneg_left hpow
-      (show 0 ≤ 100 * (6 * (540 : ℤ)^2) by positivity)]
+      (show 0 ≤ 100 * (6 * (219 : ℤ)^2) by positivity)]
   exact exclude_positiveSourceMatrix hp x h01 h02 h12
     ((p : ℤ) * B₂) hB hpdiv hbase
 

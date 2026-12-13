@@ -1,3 +1,4 @@
+/- Modified 2026 by André Röhrig for the 219-position construction. See NOTICE. -/
 /- Copyright (c) 2026 Max Petersen (@mvp593). Apache-2.0; see LICENSE and NOTICE. -/
 /- Modified 2026: exponents retuned for the ray-partner pair-collision bound; see NOTICE. -/
 import Submission.FiniteFieldNorm
@@ -500,16 +501,16 @@ theorem alternating_trace_digit_identity {F K : Type*} [Field F] [Field K]
   exact giraudin_trace_vandermonde_identity hdim hodd x y z
 
 /-- The parameter arithmetic agrees with the claimed rational exponent:
-with `k = 540` and lift multiplicity `r^3`, the size exponent is
-`γ + 32355`, and `γ = 32355/32357` gives the saving `1/16179`. -/
+with `k = 219` and lift multiplicity `r^3`, the size exponent is
+`γ + 13095`, and `γ = 13095/13097` gives the saving `1/6549`. -/
 theorem eta_arithmetic :
-    (let k : ℚ := 540
+    (let k : ℚ := 219
      let ρL : ℚ := 3
      let ρh : ℚ := 1 + 6 * (k - 1)
      let ρτ : ℚ := 6 * (k - 1)
-     let γ : ℚ := 32355 / 32357
+     let γ : ℚ := 13095 / 13097
      let α : ℚ := γ + (3 * ρL + 21 * ρh - ρτ) / 2
-     α = γ + 32355 ∧ 2 * γ / α = 1 / 16179) := by norm_num
+     α = γ + 13095 ∧ 2 * γ / α = 1 / 6549) := by norm_num
 
 end Heilbronn.Encoding
 
