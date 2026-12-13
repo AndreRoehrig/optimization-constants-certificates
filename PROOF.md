@@ -77,7 +77,7 @@ $$
 For each low digit the signed coefficient at position 5 is $V(x,y,z)$. One can see this by multiplying the three option polynomials in a fresh variable $v$,
 
 $$
-[v^5](x^2-v-xv^2)(y^2+v+v^3-yv^4)(z^2+v-v^3+zv^4)
+\operatorname{coeff}_{v^5}\Bigl((x^2-v-xv^2)(y^2+v+v^3-yv^4)(z^2+v-v^3+zv^4)\Bigr)
 =yz^2-y^2z-xz^2+xy^2+x^2z-x^2y .
 $$
 

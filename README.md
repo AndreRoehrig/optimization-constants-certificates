@@ -5,7 +5,7 @@
 For every sufficiently large $n$, there are $n$ distinct points in the closed unit square such that every triangle on three of them has area at least
 
 $$
-c\,n^{-2+1/6549}
+c n^{-2+1/6549}
 $$
 
 for a constant $c>0$ independent of $n$. The same assertion holds for every rational saving $0\le\eta<1/6548$, with a constant that may depend on $\eta$.
@@ -74,7 +74,7 @@ Run `uv run --no-project draw_figures.py` to regenerate all three SVGs. The [dra
 
 ## Prior work
 
-The argument uses the [original projective construction](https://github.com/openai/math/tree/main/preprints/A-power-improvement-in-the-Heilbronn-triangle-lower-bound-September-25-2026), [Ivan Blinov's work](https://github.com/littleBro/heilbronn-triangle-bounds), the [Euler team's lift-box refinement](https://github.com/canghaimeng/openai-math-improvement/tree/b3c7abea0d5e392777498816ca837eded8b85669/problems/bound-191), [David Niedbala Giraudin's composite modulus](https://hexagonmath.org/pdf/2611.00095v1), [4latte's ray counting](https://github.com/bigospeedrun/verifier/issues/350) and [Max Petersen's alternation and Lean development](https://github.com/mvp593/math/tree/08f8194adef63b14960e46499d0add01613c1916). The Git parent is Petersen's 540-position version. See [NOTICE](NOTICE) for software credits and the [Apache 2.0 license](LICENSE) for terms.
+The argument uses the [original projective construction](https://github.com/openai/math/tree/main/preprints/A-power-improvement-in-the-Heilbronn-triangle-lower-bound-September-25-2026), [Ivan Blinov's work](https://github.com/littleBro/heilbronn-triangle-bounds), the [Euler team's lift-box refinement](https://github.com/canghaimeng/openai-math-improvement/tree/b3c7abea0d5e392777498816ca837eded8b85669/problems/bound-191), [David Niedbala Giraudin's composite modulus](https://hexagonmath.org/pdf/2611.00095v1), [4latte's ray counting](https://github.com/bigospeedrun/verifier/issues/350) and [Max Petersen's alternation and Lean development](https://github.com/mvp593/math/tree/08f8194adef63b14960e46499d0add01613c1916). The [proof commit](https://github.com/AndreRoehrig/optimization-constants-certificates/commit/eb90e94ba6345cd6e73921171b6883ea40ed5188) builds directly on Petersen's 540-position version. See [NOTICE](NOTICE) for software credits and the [Apache 2.0 license](LICENSE) for terms.
 
 ## AI disclosure
 
