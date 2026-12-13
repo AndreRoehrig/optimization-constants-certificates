@@ -10,9 +10,19 @@ $$
 
 The theorem concerns axis-parallel squares at arbitrary positions. The number $1/2$ remains the conjectured optimum. The previous bound in [PR #774](https://github.com/teorth/optimizationproblems/pull/774) was $0.5494172$. The improvement comes from comparing which patterns occur in the two configurations before bounding their scores.
 
-## Why the two configurations help each other
+## How the extra triangles arise
 
-Reflecting my 25-point configuration in the line through sites 6 and 10 gives a second copy. The copies share 14 sites, leaving 36 distinct sites and 48 unit triangles. For G. Du's 19-point configuration I used a half-turn about the midpoint of sites 0 and 2. The two copies share ten sites, leaving 28 sites and 30 unit triangles. Eight triangles in the first union and six in the second use sites from both copies and lie in neither copy alone.
+Reflecting my 25-point configuration across the line through sites 6 and 10 produces a second copy. The copies share 14 sites. Their union has 36 sites and 48 unit triangles. Eight of those triangles need both copies. For example, the gold triangle joins site 0 from the original, shared site 1 and reflected site 33.
+
+![Reflection across the vertical line through sites 6 and 10. The 36-site graph has 104 unit edges. The inset isolates the unit triangle on sites 0, 1 and 33.](reflection.svg)
+
+For G. Du's 19-point configuration I used a half-turn about the midpoint of sites 0 and 2. The copies share ten sites. Six of the 30 unit triangles in the union need both copies, including the triangle through sites 1, 9 and 24.
+
+![Half-turn of the 19 sites around the purple center. The 28-site graph has 77 unit edges. The inset isolates sites 1, 9 and 24.](half-turn.svg)
+
+In both diagrams, the thin gray segments are unit distances. The symbols indicate which copy contains each site. Only numbered points count as sites. The purple marks show the reflection axis or the center of rotation.
+
+## Why the two configurations help each other
 
 I found 80 correspondences between the two starting configurations. Two of them involve eleven sites. Here is one, with zero-based labels from the [25-point data](../unit-equilateral-density-25/C100a/certificate.txt) and [19-point data](https://github.com/math-optimization-problems/c100a-unit-equilateral-triangle-density/blob/daec52a64fc1e4d487759c9a8457801e6a407dfa/upper-bound-lean/C100a/CombData.lean), before reordering for Lean.
 
@@ -22,6 +32,16 @@ I found 80 correspondences between the two starting configurations. Two of them 
 | Du's 19 sites | 12 | 3 | 16 | 17 | 8 | 18 | 15 | 4 | 2 | 6 | 9 |
 
 All 55 pairwise distances agree. On a periodic painting, choose a uniform translation modulo the period lattice and a uniform orthogonal transformation, including reflections. Congruent ordered lists then have the same distribution of painted and empty sites. For any function of the eleven bits I can add its value to one score and subtract it from the other without changing the expected sum. The maximizing words can differ, so these transfers can reduce the sum of the two maxima. The proof only uses equality in distribution.
+
+### Two examples on a half-painted plane
+
+Here the colors indicate paint. The green bands are alternate half-open strips of width $\sqrt{3}/2$, so the painting covers exactly half the plane. I aligned the two lists by a rigid motion so that matching sites occupy the same positions. In the first example, site 0 on the left matches site 12 on the right. Both are painted, as are five other sites in each panel.
+
+![First eleven-site match on stripes. Six dots are painted. The two contributions are minus and plus 336,278,533.](match-1.svg)
+
+In the second match only four of the eleven sites are painted. The plane still has density $1/2$. In both examples the two signed numbers are contributions from one transfer table. They cancel here because the placements are aligned. For general placements, the proof uses cancellation **on average**.
+
+![Second eleven-site match. Four sites are painted. The two contributions are minus and plus 1,135,178,881.](match-2.svg)
 
 ## What to inspect
 
@@ -59,6 +79,10 @@ The [finite diagnostic](TestFinite.lean) and [radial diagnostic](TestRadial.lean
 
 The [module replay](reports/kernel.log) covers all 29 declaration-bearing modules. The [input check](reports/witness.log) compares every byte of the five data files with a fresh export from the [original compressed JSON certificate](joint-36-28.json.gz), SHA-256 `8123926961d1329047f5b441d38f4278def2168de4eff4ebdaf932d0481849ed`. The JSON preserves the search coefficients and pattern tables for reference. Entries of type `XD` under `shared` give the 80 correspondences. Lean checks the five text files directly. The proof does not rely on the export procedure.
 
+### Reproducing the figures
+
+Run `uv run --no-project draw_figures.py` in this directory to regenerate the five SVG files. The [drawing script](draw_figures.py) uses only the Python standard library. It checks the unit distances, triangle penalties and both sets of 55 matching distances with integer arithmetic. The stripe examples use rows 0 and 1 of `shared` in the JSON, with the first site as the least significant bit. The two patterns select table entries 219 and 282. The graphics are independent of the Lean build.
+
 ## The joint certificate
 
 Write one binary variable for each site. The score is a polynomial in these variables. It includes single sites, pairs, penalties on fully painted unit triangles and signed differences of monomials on congruent lists. A monomial is the indicator that all its sites are painted.
@@ -83,6 +107,10 @@ In particular, the proof covers even words containing a forbidden triangle. The 
 [Placement.lean](C100a/Placement.lean) constructs the observation law on a square torus. [Torus.lean](C100a/Torus.lean), [Rotation.lean](C100a/Rotation.lean) and [Angle.lean](C100a/Angle.lean) prove the Parseval identity and the Bessel equation for the angular average. At density $d$ the spectral mass at zero is $d^2$ and its total mass is $d$.
 
 The 128 radii and integer coefficients in [weights.txt](C100a/weights.txt) define $H(t)=\sum_r W_rJ_0(rt)$. [Jet.lean](C100aNative/Jet.lean) generates 36,000 polynomial pieces and checks their differential residuals, initial values and matching conditions. [Energy.lean](C100a/Energy.lean) controls accumulated error. [Endpoint.lean](C100a/Endpoint.lean) accounts for rounding the radii and evaluating the polynomials. [Axis.lean](C100a/Axis.lean) certifies the entire interval $[0,10240]$ by interpolation and the rest of the half-line using the decay estimate in [Decay.lean](C100a/Decay.lean).
+
+The graph shows the gap $H(t)-A$ above the certified lower bound $A$. The first dip looks as if it reaches zero at this scale. The close-up shows the gap near $t=3.735$ in smaller units. These are sampled values. The Lean proof covers every real $t\ge 0$, including the gaps between samples and the tail beyond the plot.
+
+![Gap between the Bessel sum and its lower bound for frequencies from 0 to 32. A close-up from 3.72 to 3.75 shows the first dip above zero.](spectrum.svg)
 
 Let $F(r)$ be the probability that both sites of a randomly placed pair at distance $r$ are painted. Taking expectations in the finite inequality cancels the transfers. The triangle penalties vanish, leaving
 
