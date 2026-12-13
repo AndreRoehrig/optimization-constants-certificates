@@ -1,0 +1,125 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [1/32] Built C100aNative.Jet (455ms)
+✔ [4/32] Built C100aNative.Cube (563ms)
+✔ [6/32] Built C100aNative.Cube:c.o (218ms)
+✔ [7/32] Built C100aNative.Cube:dynlib (50ms)
+✔ [8/32] Built C100aNative.Jet:c.o (390ms)
+✔ [9/491] Built C100aNative.Jet:dynlib (59ms)
+✔ [2497/2959] Built C100aNative.Check (593ms)
+✔ [5987/6276] Built C100aNative.Check:c.o (748ms)
+✔ [6205/6276] Built C100aNative.Check:dynlib (50ms)
+✔ [6206/6276] Built C100aNative.Radial (524ms)
+✔ [6208/6276] Built C100aNative.Radial:c.o (375ms)
+✔ [6209/6276] Built C100aNative.Radial:dynlib (53ms)
+✔ [6210/6276] Built C100aNative (309ms)
+✔ [6212/6276] Built C100aNative:c.o (76ms)
+✔ [6213/6276] Built C100aNative:shared (57ms)
+✔ [6214/6276] Built C100a.Polynomial (1.0s)
+✔ [6215/6276] Built JointNative.Bridge (652ms)
+✔ [6218/6276] Built JointNative.Bridge:c.o (214ms)
+✔ [6219/6276] Built JointNative.Bridge:dynlib (52ms)
+✔ [6220/6276] Built C100a.Energy (1.0s)
+✔ [6222/6276] Built JointNative.Forest (692ms)
+✔ [6223/6276] Built C100a.Decay (3.1s)
+✔ [6225/6276] Built C100a.Angle (2.0s)
+✔ [6228/6276] Built JointNative.Forest:c.o (282ms)
+✔ [6229/6276] Built JointNative.Forest:dynlib (52ms)
+✔ [6230/6276] Built JointNative.Loader (482ms)
+✔ [6232/6276] Built JointNative.Loader:c.o (332ms)
+✔ [6233/6276] Built JointNative.Loader:dynlib (56ms)
+✔ [6234/6276] Built JointNative (300ms)
+✔ [6236/6276] Built JointNative:c.o (68ms)
+✔ [6237/6276] Built JointNative:shared (49ms)
+✔ [6238/6276] Built C100a.Finite (1.1s)
+✔ [6240/6276] Built C100a.Spectrum (1.3s)
+✔ [6242/6276] Built C100a.Radii (1.6s)
+✔ [6243/6276] Built C100a.Torus (2.1s)
+✔ [6246/6276] Built C100a.Endpoint (1.9s)
+✔ [6247/6276] Built C100a.Rotation (1.8s)
+✔ [6250/6276] Built C100a.Interpolation (1.7s)
+✔ [6251/6276] Built C100a.Geometry (2.1s)
+✔ [6254/6276] Built C100a.Axis (1.5s)
+✔ [6255/6276] Built C100a.Statistics (1.9s)
+✔ [6258/6276] Built C100a.Placement (2.3s)
+✔ [6260/6276] Built C100a.Periodic (1.0s)
+✔ [6262/6276] Built C100a.Square (1.9s)
+✔ [6264/6276] Built C100a.Separation (1.9s)
+✔ [6266/6276] Built C100a.Banach (1.7s)
+ℹ [6268/6276] Built C100a.CheckedAxis (122s)
+info: C100a/CheckedAxis.lean:17:0: 'C100a.checkedAxis' depends on axioms: [propext, Classical.choice, Quot.sound, checkedAxis._native.native_decide.ax_1_1]
+ℹ [6270/6276] Built C100a.Checked (211s)
+info: C100a/Checked.lean:29:0: 'C100a.checked' depends on axioms: [propext, Classical.choice, Quot.sound, checked._native.native_decide.ax_1_1]
+✔ [6272/6276] Built C100a.Result (1.4s)
+✔ [6274/6276] Built C100a (1.3s)
+Build completed successfully (6276 jobs).
+C100a.Joint.Goal.check_sound {g : Joint.Goal} {shared wing : ℕ} {p : Poly} (ok : g.check shared wing p = true)
+  (x : Bits) : Poly.val x p ≤ g.cap
+C100a.Joint.Pair.check_sound {s : Joint.Pair} {b : ℤ} {p : Poly} (h : s.check b p = true) (x : Bits) : Poly.val x p ≤ b
+C100a.triangle_density_le_of_check {cert : Cert} {witness : Joint.Pair} (ok : Joint.check witness cert = true)
+  (radial : Radial.verify cert = true) : triangleDensity ≤ cutoff
+C100a.joint_upper_bound {S : Set Plane} (hS : NullMeasurableSet S volume) (h : Avoids S) : upperBanachDensity S ≤ cutoff
+C100a.set_density_strict {S : Set Plane} (hS : NullMeasurableSet S volume) (h : Avoids S) :
+  upperBanachDensity S < 547646912173 / 10 ^ 12
+C100a.triangle_density_le_root : triangleDensity ≤ cutoff
+C100a.triangle_density_strict : triangleDensity < 547646912173 / 10 ^ 12
+'C100a.triangle_density_le_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C100a.triangle_density_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.C100a.Checked.0.C100a.checked._native.native_decide.ax_1_1,
+ _private.C100a.CheckedAxis.0.C100a.checkedAxis._native.native_decide.ax_1_1]
+All thirteen trust checks passed.
+"All eight finite checker examples passed."
+replaying C100aNative.Check
+replaying C100aNative.Cube
+replaying C100aNative.Jet
+replaying C100aNative.Radial
+replaying JointNative.Bridge
+replaying JointNative.Forest
+replaying JointNative.Loader
+replaying C100a.Angle
+replaying C100a.Axis
+replaying C100a.Banach
+replaying C100a.Checked
+replaying C100a.CheckedAxis
+replaying C100a.Decay
+replaying C100a.Endpoint
+replaying C100a.Energy
+replaying C100a.Finite
+replaying C100a.Geometry
+replaying C100a.Interpolation
+replaying C100a.Periodic
+replaying C100a.Placement
+replaying C100a.Polynomial
+replaying C100a.Radii
+replaying C100a.Result
+replaying C100a.Rotation
+replaying C100a.Separation
+replaying C100a.Spectrum
+replaying C100a.Square
+replaying C100a.Statistics
+replaying C100a.Torus
+Kernel replay passed for all declaration-bearing modules. Two native_decide assumptions remain.
+	Command being timed: "bash verify.sh"
+	User time (seconds): 407.80
+	System time (seconds): 50.24
+	Percent of CPU this job got: 111%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:50.45
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3094620
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 10
+	Minor (reclaiming a frame) page faults: 2652367
+	Voluntary context switches: 73933
+	Involuntary context switches: 34233
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 273912
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

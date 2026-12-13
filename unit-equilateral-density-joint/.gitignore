@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.ilean
+first-build.log
+axis-build.log
+finite-test.log
+export.log

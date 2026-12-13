@@ -1,0 +1,23 @@
+✔ [6219/6247] Built C100a.Finite (1.2s)
+✔ [6223/6249] Built C100a.Spectrum (1.3s)
+✔ [6225/6249] Built C100a.Angle (1.0s)
+✔ [6227/6253] Built C100a.Radii (1.7s)
+✔ [6232/6276] Built C100a.Torus (2.1s)
+✔ [6236/6276] Built C100a.Endpoint (1.6s)
+ℹ [6244/6276] Replayed C100a.CheckedAxis
+info: C100a/CheckedAxis.lean:17:0: 'C100a.checkedAxis' depends on axioms: [propext, Classical.choice, Quot.sound, checkedAxis._native.native_decide.ax_1_1]
+✔ [6246/6276] Built C100a.Rotation (1.6s)
+ℹ [6250/6276] Replayed C100a.Checked
+info: C100a/Checked.lean:29:0: 'C100a.checked' depends on axioms: [propext, Classical.choice, Quot.sound, checked._native.native_decide.ax_1_1]
+✔ [6252/6276] Built C100a.Interpolation (1.8s)
+✔ [6256/6276] Built C100a.Geometry (2.1s)
+✔ [6258/6276] Built C100a.Axis (1.5s)
+✔ [6260/6276] Built C100a.Statistics (1.8s)
+✔ [6262/6276] Built C100a.Placement (1.7s)
+✔ [6264/6276] Built C100a.Periodic (1.5s)
+✔ [6266/6276] Built C100a.Square (1.7s)
+✔ [6268/6276] Built C100a.Separation (1.7s)
+✔ [6270/6276] Built C100a.Banach (1.6s)
+✔ [6272/6276] Built C100a.Result (1.4s)
+✔ [6274/6276] Built C100a (1.3s)
+Build completed successfully (6276 jobs).
