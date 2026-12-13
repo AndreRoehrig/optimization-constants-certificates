@@ -39,4 +39,9 @@ for a fixed sample point, at most 2L other lifts lie on its ray
 with a given latent label, giving pair probability at most
 32000 h^2/(q^2 L^2) with L = r^3. This counting idea is theirs;
 the surrounding formalization and all other parts are as credited
-above. The limiting saving becomes 2/75556 = 1/37778.
+above. That version reached a limiting saving of 2/75556 = 1/37778.
+
+December 2026 update by Max Petersen (@mvp593). The determinant
+alternates the final Frobenius monomial, reducing the digit window
+from 1260 to 540. DigitDesign and GiraudinRows implement the change.
+The updated scales give every rational saving below 1/16178.

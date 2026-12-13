@@ -20,7 +20,7 @@ set_option exponentiation.threshold 10000
 set_option maxRecDepth 6000
 set_option maxHeartbeats 1500000
 
-abbrev Digits (r : ℕ) := Fin 1260 → Fin (giraudinRowWidth r)
+abbrev Digits (r : ℕ) := Fin 540 → Fin (giraudinRowWidth r)
 abbrev SampleLabel (r : ℕ) [Fact r.Prime] := NonzeroGaloisField3 r × Digits r
 
 private theorem uniform_sum_one (A : Type*) [Fintype A] [Nonempty A] :
@@ -30,7 +30,7 @@ private theorem uniform_sum_one (A : Type*) [Fintype A] [Nonempty A] :
   exact mul_one_div_cancel hc
 
 def latentWeight (r : ℕ) [Fact r.Prime] (_ : SampleLabel r) : ℝ :=
-  1 / (Fintype.card (NonzeroGaloisField3 r) : ℝ) * (1 / (giraudinRowWidth r : ℝ)^1260)
+  1 / (Fintype.card (NonzeroGaloisField3 r) : ℝ) * (1 / (giraudinRowWidth r : ℝ)^540)
 
 lemma latentWeight_nonneg (r : ℕ) [Fact r.Prime] (d : SampleLabel r) : 0 ≤ latentWeight r d := by
   unfold latentWeight
@@ -42,12 +42,12 @@ lemma latentWeight_sum (r : ℕ) [Fact r.Prime] : ∑ d, latentWeight r d = 1 :=
     unfold giraudinRowWidth
     positivity
   let : Nonempty (Digits r) := ⟨fun _ => ⟨0, hM⟩⟩
-  have hcard : (Fintype.card (Digits r) : ℝ) = (giraudinRowWidth r : ℝ)^1260 := by
+  have hcard : (Fintype.card (Digits r) : ℝ) = (giraudinRowWidth r : ℝ)^540 := by
     simp [Digits]
   simp only [latentWeight, Fintype.sum_prod_type, ← Finset.mul_sum]
   have hA := uniform_sum_one (NonzeroGaloisField3 r)
   have hD := uniform_sum_one (Digits r)
-  have hD' : (∑ y : Digits r, 1 / (giraudinRowWidth r : ℝ)^1260) = 1 := by
+  have hD' : (∑ y : Digits r, 1 / (giraudinRowWidth r : ℝ)^540) = 1 := by
     simpa only [hcard] using hD
   simp_rw [hD']
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
@@ -60,10 +60,10 @@ def sourceColumn {r : ℕ} [Fact r.Prime] (b : ℕ) (d : SampleLabel r) :
   giraudinSampleResidues b (fun _ => d.1.val) (fun _ => d.2) 0
 
 private theorem sourceDigits_local {r M : ℕ} [Fact r.Prime]
-    (x y : Fin 3 → GaloisField r 3) (u v : Fin 3 → Fin 1260 → Fin M)
+    (x y : Fin 3 → GaloisField r 3) (u v : Fin 3 → Fin 540 → Fin M)
     (i j k : Fin 3) (t : ℕ) (hx : x j = y k) (hu : u j = v k) :
     giraudinSampleDigits x u i j t = giraudinSampleDigits y v i k t := by
-  by_cases ht : t < 1260
+  by_cases ht : t < 540
   · have hh (s : Fin 3) : sourcePositionPolynomialMatrix r x s j =
         sourcePositionPolynomialMatrix r y s k := by
       simp [sourcePositionPolynomialMatrix, hx, row2OptionTerm]
@@ -578,7 +578,7 @@ private def labelVectors (A : Type*) : (Fin 3 → A) ≃ A × A × A where
 
 private theorem product_latentWeight {r : ℕ} [Fact r.Prime] (d : Fin 3 → SampleLabel r) :
     productWeight (latentWeight r) d = (1 / (Fintype.card (NonzeroGaloisField3 r) : ℝ)^3) *
-      (1 / (giraudinRowWidth r : ℝ)^3780) := by
+      (1 / (giraudinRowWidth r : ℝ)^1620) := by
   simp only [productWeight, Finset.prod_const, latentWeight, Finset.card_univ, Fintype.card_fin]
   rw [mul_pow, div_pow, div_pow, ← pow_mul]
   simp
@@ -594,13 +594,13 @@ private theorem actual_moment_via_latent {r b : ℕ} [Fact r.Prime] [Fact b.Prim
       (∑ d : Fin 3 → SampleLabel r,
         if giraudinShortDetEvent b (fun i => (d i).1.val) (fun i => (d i).2) then
           (1 / (Fintype.card (NonzeroGaloisField3 r) : ℝ)^3) *
-            (1 / (giraudinRowWidth r : ℝ)^3780) *
+            (1 / (giraudinRowWidth r : ℝ)^1620) *
             sampleDivisorWeight (B₂ := b) (fun i => (d i).1.val) (fun i => (d i).2)
         else 0) =
       ∑ z : (Fin 3 → NonzeroGaloisField3 r) × (Fin 3 → Digits r),
         if giraudinShortDetEvent b (fun i => (z.1 i).val) z.2 then
           (1 / (Fintype.card (NonzeroGaloisField3 r) : ℝ)^3) *
-            (1 / (giraudinRowWidth r : ℝ)^3780) *
+            (1 / (giraudinRowWidth r : ℝ)^1620) *
             sampleDivisorWeight (B₂ := b) (fun i => (z.1 i).val) z.2
         else 0 := by
     apply Fintype.sum_equiv (splitLabels r)
@@ -612,7 +612,7 @@ private theorem actual_moment_via_latent {r b : ℕ} [Fact r.Prime] [Fact b.Prim
       (∑ u : Fin 3 → Digits r,
         if giraudinShortDetEvent b (fun i => (z i).val) u then
           (1 / (Fintype.card (NonzeroGaloisField3 r) : ℝ)^3) *
-            (1 / (giraudinRowWidth r : ℝ)^3780) *
+            (1 / (giraudinRowWidth r : ℝ)^1620) *
             sampleDivisorWeight (B₂ := b) (fun i => (z i).val) u else 0) =
       (1 / (Fintype.card (NonzeroGaloisField3 r) : ℝ)^3) *
         giraudinShortDetMoment (q := b) (M := giraudinRowWidth r) b (fun i => (z i).val) := by
@@ -620,7 +620,7 @@ private theorem actual_moment_via_latent {r b : ℕ} [Fact r.Prime] [Fact b.Prim
       _ = ∑ u : Fin 3 → Digits r,
           (1 / (Fintype.card (NonzeroGaloisField3 r) : ℝ)^3) *
             (if giraudinShortDetEvent b (fun i => (z i).val) u then
-              (1 / (giraudinRowWidth r : ℝ)^3780) *
+              (1 / (giraudinRowWidth r : ℝ)^1620) *
                 sampleDivisorWeight (B₂ := b) (fun i => (z i).val) u else 0) := by
         apply Finset.sum_congr rfl
         intro u _
@@ -628,7 +628,7 @@ private theorem actual_moment_via_latent {r b : ℕ} [Fact r.Prime] [Fact b.Prim
       _ = (1 / (Fintype.card (NonzeroGaloisField3 r) : ℝ)^3) *
           ∑ u : Fin 3 → Digits r,
             (if giraudinShortDetEvent b (fun i => (z i).val) u then
-              (1 / (giraudinRowWidth r : ℝ)^3780) *
+              (1 / (giraudinRowWidth r : ℝ)^1620) *
                 sampleDivisorWeight (B₂ := b) (fun i => (z i).val) u else 0) := by
         rw [← Finset.mul_sum]
 
@@ -1308,10 +1308,10 @@ theorem exists_giraudin_sampling_law {r b : ℕ} (hr : 5 ≤ r) (hrb : r < b) :
       (OAI.Problem355.AuxiliarySampling.Law q
         (2 * giraudinMainModulus r b)) := by
   have hbase : 1 ≤ r * b := by nlinarith
-  have hpow : 1 ≤ (r * b) ^ 1258 := Nat.one_le_pow _ _ hbase
+  have hpow : 1 ≤ (r * b) ^ 538 := Nat.one_le_pow _ _ hbase
   have hmod : 10 ≤ giraudinMainModulus r b := by
     unfold giraudinMainModulus
-    rw [show 1259 = 1 + 1258 by norm_num, pow_add, pow_one]
+    rw [show 539 = 1 + 538 by norm_num, pow_add, pow_one]
     nlinarith [Nat.mul_le_mul_left (r * (r * b)) hpow]
   exact exists_slab_sampling_law (giraudinMainModulus r b) hmod
 

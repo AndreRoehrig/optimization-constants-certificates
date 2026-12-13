@@ -134,11 +134,11 @@ theorem lifted_small_event_le
 end Sampling
 
 /-- Main modulus of the composite encoding. -/
-abbrev giraudinMainModulus (r B₂ : ℕ) : ℕ := r * (r * B₂)^1259
+abbrev giraudinMainModulus (r B₂ : ℕ) : ℕ := r * (r * B₂)^539
 
 /-- Matrix of column residues, in the column-first convention of the action on tuples. -/
 def giraudinSampleResidues {r M : ℕ} [Fact r.Prime] (B₂ : ℕ)
-    (x : Fin 3 → GaloisField r 3) (u : Fin 3 → Fin 1260 → Fin M) :
+    (x : Fin 3 → GaloisField r 3) (u : Fin 3 → Fin 540 → Fin M) :
     Fin 3 → Fin 3 → ZMod (giraudinMainModulus r B₂) :=
   fun j i => ((giraudinSampleIntegerMatrix x ((r : ℤ) * B₂) u) i j : ℤ)
 
@@ -155,7 +155,7 @@ lemma det_residue_of_lift {h q L : ℕ} [NeZero h]
     _ = (Matrix.transpose C).det := by rw [hG, Matrix.det_mul, G.prop, one_mul]
 
 lemma det_giraudinSampleResidues {r M : ℕ} [Fact r.Prime] (B₂ : ℕ)
-    (x : Fin 3 → GaloisField r 3) (u : Fin 3 → Fin 1260 → Fin M) :
+    (x : Fin 3 → GaloisField r 3) (u : Fin 3 → Fin 540 → Fin M) :
     (Matrix.transpose (giraudinSampleResidues B₂ x u)).det =
       ((giraudinSampleIntegerMatrix x ((r : ℤ) * B₂) u).det :
         ZMod (giraudinMainModulus r B₂)) := by
@@ -163,11 +163,11 @@ lemma det_giraudinSampleResidues {r M : ℕ} [Fact r.Prime] (B₂ : ℕ)
 
 lemma giraudin_short_det_of_lift {r M B₂ q L : ℕ} [Fact r.Prime]
     [NeZero (giraudinMainModulus r B₂)] {shift : Fin 3 → ℤ}
-    {x : Fin 3 → GaloisField r 3} {u : Fin 3 → Fin 1260 → Fin M}
+    {x : Fin 3 → GaloisField r 3} {u : Fin 3 → Fin 540 → Fin M}
     {a : Fin 3 → IntegerSampling.Box (L * (giraudinMainModulus r B₂ * q)) 3 shift}
     (ha : (fun i => IntegerSampling.residue (giraudinMainModulus r B₂) (a i)) ∈
         orbitFinset (MainGroup (giraudinMainModulus r B₂)) (giraudinSampleResidues B₂ x u))
-    (ht : 2 * |(integralMatrix a).det| ≤ ((r : ℤ) * B₂)^1259) :
+    (ht : 2 * |(integralMatrix a).det| ≤ ((r : ℤ) * B₂)^539) :
     giraudinShortDetEvent B₂ x u := by
   refine ⟨_, ht, ?_⟩
   have hm := (ZMod.intCast_eq_intCast_iff _ _ (giraudinMainModulus r B₂)).1
@@ -178,10 +178,10 @@ lemma giraudin_short_det_of_lift {r M B₂ q L : ℕ} [Fact r.Prime]
 `S` can be the set of triples with distinct projections, but the conclusion holds for any subset. -/
 theorem giraudin_bad_lifts_off_short_det {r M B₂ q L : ℕ} [Fact r.Prime]
     [NeZero (giraudinMainModulus r B₂)] {shift : Fin 3 → ℤ}
-    {x : Fin 3 → GaloisField r 3} {u : Fin 3 → Fin 1260 → Fin M}
+    {x : Fin 3 → GaloisField r 3} {u : Fin 3 → Fin 540 → Fin M}
     (S : Finset (Fin 3 → IntegerSampling.Box (L * (giraudinMainModulus r B₂ * q)) 3 shift))
     (hJ : ¬ giraudinShortDetEvent B₂ x u) :
-    (S.filter (fun a => 2 * |(integralMatrix a).det| ≤ ((r : ℤ) * B₂)^1259)).filter
+    (S.filter (fun a => 2 * |(integralMatrix a).det| ≤ ((r : ℤ) * B₂)^539)).filter
       (fun a => (fun i => IntegerSampling.residue (giraudinMainModulus r B₂) (a i)) ∈
         orbitFinset (MainGroup (giraudinMainModulus r B₂)) (giraudinSampleResidues B₂ x u)) = ∅ := by
   apply Finset.eq_empty_iff_forall_notMem.mpr

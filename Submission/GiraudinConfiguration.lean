@@ -142,9 +142,9 @@ theorem exists_giraudin_configuration_for_large_prime (hγ : 0 ≤ γ) (hγ₁ :
   let h := giraudinMainModulus r b
   have hh10 : 10 ≤ h := by
     have hbase : 1 ≤ r * b := by nlinarith
-    have hpw : 0 < (r * b)^1258 := pow_pos (by omega) _
+    have hpw : 0 < (r * b)^538 := pow_pos (by omega) _
     unfold h giraudinMainModulus
-    rw [show 1259 = 1 + 1258 by norm_num, pow_add, pow_one]
+    rw [show 539 = 1 + 538 by norm_num, pow_add, pow_one]
     have hfactor : 2 ≤ r * (r * b) := by nlinarith
     nlinarith [Nat.mul_le_mul_left (r * (r * b)) (Nat.succ_le_of_lt hpw)]
   obtain ⟨q, hq, hqlo, hqhi, hcop, hdensity⟩ :=

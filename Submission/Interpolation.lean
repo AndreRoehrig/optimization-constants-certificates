@@ -86,14 +86,14 @@ theorem from_prime_family (η : ℚ) (hη : (η : ℝ) ≤ 2)
         ring
 
 /-- The size exponent for a sample-scale multiplier `r ^ γ`. With
-`B = r b ≍ r^6`, `h = r B^1259 ≍ r^7555`, `q ≍ h^6`, cutoff `τ ≍ B^1259 ≍ r^7554`
+`B = r b ≍ r^6`, `h = r B^539 ≍ r^3235`, `q ≍ h^6`, cutoff `τ ≍ B^539 ≍ r^3234`
 and lift multiplicity `L = r^3`, the lift box is `N = L h q`
-and the sample size is `r^γ √(N³/τ) ≍ r^γ · r^((3·3 + 21·7555 − 7554)/2)`. -/
+and the sample size is `r^γ √(N³/τ) ≍ r^γ · r^((3·3 + 21·3235 − 3234)/2)`. -/
 def giraudinAlpha (γ : ℝ) : ℝ :=
-  γ + (3 * 3 + 21 * (1 + 6 * 1259) - 6 * 1259) / 2
+  γ + (3 * 3 + 21 * (1 + 6 * 539) - 6 * 539) / 2
 
 /-- The parameter exponents simplify to the exact sample-size growth exponent. -/
-theorem giraudinAlpha_eq (γ : ℝ) : giraudinAlpha γ = γ + 75555 := by
+theorem giraudinAlpha_eq (γ : ℝ) : giraudinAlpha γ = γ + 32355 := by
   unfold giraudinAlpha
   ring
 
@@ -168,11 +168,11 @@ theorem bound_of_giraudin_prime_configurations
 #print axioms Heilbronn.Interpolation.bound_of_giraudin_prime_configurations
 
 /-- Exact exponent arithmetic for the ray-partner pair bound: at
-`γ = 75555/75557` the saving `2γ/α` is `1/37779`. -/
+`γ = 32355/32357` the saving `2γ/α` is `1/16179`. -/
 theorem giraudin_exponent :
-    let γ : ℚ := 75555 / 75557
-    let α : ℚ := γ + (3 * 3 + 21 * (1 + 6 * 1259) - 6 * 1259) / 2
-    2 * γ / α = 1 / 37779 ∧ (2 : ℚ) / 100866719 < 2 * γ / α := by
+    let γ : ℚ := 32355 / 32357
+    let α : ℚ := γ + (3 * 3 + 21 * (1 + 6 * 539) - 6 * 539) / 2
+    2 * γ / α = 1 / 16179 ∧ (2 : ℚ) / 100866719 < 2 * γ / α := by
   norm_num
 
 /-- The Chen record constant is the stated rational, without rounding. -/

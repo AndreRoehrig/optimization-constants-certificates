@@ -22,8 +22,8 @@ private theorem coordinate_abs_le (x : Fin 3 → ℤ) (i : Fin 3) :
 /-- Uniform composite row data for the two Smith forms in the construction. -/
 def compositeRowData {r B₂ : ℕ} (hr : r.Prime) (hB : B₂.Prime) (hrB : r ≠ B₂)
     (A : Matrix (Fin 3) (Fin 3) ℤ)
-    (a : PrimePowerData r 1260 (Matrix.transpose (matrixColumnResidues (r ^ 1260) A)))
-    (b : PrimePowerData B₂ 1259 (Matrix.transpose (matrixColumnResidues (B₂ ^ 1259) A))) :
+    (a : PrimePowerData r 540 (Matrix.transpose (matrixColumnResidues (r ^ 540) A)))
+    (b : PrimePowerData B₂ 539 (Matrix.transpose (matrixColumnResidues (B₂ ^ 539) A))) :
     ZeroDeterminantCount.RowData := by
   let E := r ^ a.e * B₂ ^ b.e
   let P := r ^ a.b * B₂ ^ b.b
@@ -98,8 +98,8 @@ theorem slab_fixed_det_count {r B₂ q N : ℕ} (hr : r.Prime) (hB : B₂.Prime)
     [Fact q.Prime] (hN : 1 ≤ N)
     (hparam : giraudinMainModulus r B₂ ^ 6 < q)
     (A₀ : Matrix (Fin 3) (Fin 3) ℤ)
-    (a : PrimePowerData r 1260 (Matrix.transpose (matrixColumnResidues (r ^ 1260) A₀)))
-    (b : PrimePowerData B₂ 1259 (Matrix.transpose (matrixColumnResidues (B₂ ^ 1259) A₀)))
+    (a : PrimePowerData r 540 (Matrix.transpose (matrixColumnResidues (r ^ 540) A₀)))
+    (b : PrimePowerData B₂ 539 (Matrix.transpose (matrixColumnResidues (B₂ ^ 539) A₀)))
     (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r B₂))
     (S : Finset (Matrix (Fin 3) (Fin 3) ℤ)) (t : ℤ) (ht : |t| < (q : ℤ))
     (hdet : ∀ A ∈ S, A.det = t)

@@ -500,16 +500,16 @@ theorem alternating_trace_digit_identity {F K : Type*} [Field F] [Field K]
   exact giraudin_trace_vandermonde_identity hdim hodd x y z
 
 /-- The parameter arithmetic agrees with the claimed rational exponent:
-with `k = 1260` and lift multiplicity `r^3`, the size exponent is
-`γ + 75555`, and `γ = 75555/75557` gives the saving `1/37779`. -/
+with `k = 540` and lift multiplicity `r^3`, the size exponent is
+`γ + 32355`, and `γ = 32355/32357` gives the saving `1/16179`. -/
 theorem eta_arithmetic :
-    (let k : ℚ := 1260
+    (let k : ℚ := 540
      let ρL : ℚ := 3
      let ρh : ℚ := 1 + 6 * (k - 1)
      let ρτ : ℚ := 6 * (k - 1)
-     let γ : ℚ := 75555 / 75557
+     let γ : ℚ := 32355 / 32357
      let α : ℚ := γ + (3 * ρL + 21 * ρh - ρτ) / 2
-     α = γ + 75555 ∧ 2 * γ / α = 1 / 37779) := by norm_num
+     α = γ + 32355 ∧ 2 * γ / α = 1 / 16179) := by norm_num
 
 end Heilbronn.Encoding
 

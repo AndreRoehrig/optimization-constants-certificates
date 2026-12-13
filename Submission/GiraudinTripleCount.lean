@@ -18,10 +18,10 @@ attribute [local instance] Classical.propDecidable
 abbrev SampleBox (N : ℕ) := Box N 3 (samplingShift N)
 
 /-- Determinant threshold, rounded down. -/
-def sampleCutoff (r B₂ : ℕ) : ℤ := ((r : ℤ) * B₂)^1259 / 2
+def sampleCutoff (r B₂ : ℕ) : ℤ := ((r : ℤ) * B₂)^539 / 2
 
 theorem sampleCutoff_iff {r B₂ : ℕ} {d : ℤ} :
-    |d| ≤ sampleCutoff r B₂ ↔ 2 * |d| ≤ ((r : ℤ) * B₂)^1259 := by
+    |d| ≤ sampleCutoff r B₂ ↔ 2 * |d| ≤ ((r : ℤ) * B₂)^539 := by
   unfold sampleCutoff
   rw [Int.le_ediv_iff_mul_le (by decide : (0 : ℤ) < 2), mul_comm]
 
@@ -58,10 +58,10 @@ lemma matrix_abs_bound {N : ℕ} (x : Fin 3 → SampleBox N) (i j : Fin 3) :
 theorem boxed_slab_fibre {r B₂ q L M : ℕ} [Fact r.Prime] [Fact B₂.Prime] [Fact q.Prime]
     [NeZero (giraudinMainModulus r B₂)] (hrB : r < B₂) (hL : 0 < L)
     (hparam : giraudinMainModulus r B₂ ^ 6 < q)
-    (x : Fin 3 → GaloisField r 3) (u : Fin 3 → Fin 1260 → Fin M)
-    (a : PrimePowerData r 1260 (Matrix.transpose (matrixColumnResidues (r ^ 1260)
+    (x : Fin 3 → GaloisField r 3) (u : Fin 3 → Fin 540 → Fin M)
+    (a : PrimePowerData r 540 (Matrix.transpose (matrixColumnResidues (r ^ 540)
       (giraudinSampleIntegerMatrix x ((r : ℤ) * B₂) u))))
-    (b : PrimePowerData B₂ 1259 (Matrix.transpose (matrixColumnResidues (B₂ ^ 1259)
+    (b : PrimePowerData B₂ 539 (Matrix.transpose (matrixColumnResidues (B₂ ^ 539)
       (giraudinSampleIntegerMatrix x ((r : ℤ) * B₂) u))))
     (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r B₂))
     (t : ℤ) (ht : |t| < (q : ℤ)) :
@@ -114,11 +114,11 @@ theorem boxed_slab_fibre {r B₂ q L M : ℕ} [Fact r.Prime] [Fact B₂.Prime] [
 
 /-- The Corollary 3.4 majorant on the sampled integer matrix, without the event indicator. -/
 def sampleDivisorWeight {r B₂ M : ℕ} [Fact r.Prime]
-    (x : Fin 3 → GaloisField r 3) (u : Fin 3 → Fin 1260 → Fin M) : ℝ := by
+    (x : Fin 3 → GaloisField r 3) (u : Fin 3 → Fin 540 → Fin M) : ℝ := by
   classical
   let A := giraudinSampleIntegerMatrix x ((r : ℤ) * B₂) u
-  exact (∑ i ∈ Finset.range 1261, if i ≤ integerMatrixMinorDepth r 1260 A then (r : ℝ)^i else 0) *
-    ∑ j ∈ Finset.range 1260, if j ≤ integerMatrixMinorDepth B₂ 1260 A then (B₂ : ℝ)^j else 0
+  exact (∑ i ∈ Finset.range 541, if i ≤ integerMatrixMinorDepth r 540 A then (r : ℝ)^i else 0) *
+    ∑ j ∈ Finset.range 540, if j ≤ integerMatrixMinorDepth B₂ 540 A then (B₂ : ℝ)^j else 0
 
 /-- Conditional bad-triple mass, with exactly the short-residue indicator. -/
 theorem conditional_sample_triple {r B₂ q L M : ℕ} [Fact r.Prime] [Fact B₂.Prime]
@@ -126,7 +126,7 @@ theorem conditional_sample_triple {r B₂ q L M : ℕ} [Fact r.Prime] [Fact B₂
     (hL : 0 < L) (hM : 0 < M) (hparam : giraudinMainModulus r B₂ ^ 6 < q)
     (hwidth : 2 * sampleCutoff r B₂ < (giraudinMainModulus r B₂ : ℤ))
     (hτq : sampleCutoff r B₂ < (q : ℤ))
-    (x : Fin 3 → GaloisField r 3) (hx : x 0 ≠ 0) (u : Fin 3 → Fin 1260 → Fin M)
+    (x : Fin 3 → GaloisField r 3) (hx : x 0 ≠ 0) (u : Fin 3 → Fin 540 → Fin M)
     (aux : AuxiliarySampling.Law q (2 * giraudinMainModulus r B₂)) :
     let h := giraudinMainModulus r B₂
     let O := orbitFinset (MainGroup h) (giraudinSampleResidues B₂ x u)

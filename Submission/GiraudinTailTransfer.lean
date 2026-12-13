@@ -15,15 +15,15 @@ left-associated truncated-tail predicate used by the counting lemma. -/
 theorem giraudin_joint_depth_adaptive_iff_explicit_tail
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 1260 → Fin M) (pivotInvP : ZMod (p ^ K))
-    (hM : 0 < M) (hj : j ≤ 1260)
-    (reference : Fin 2 → Fin 1260 → Fin M)
-    (f : Fin 1260 → Fin 2 → Fin M) :
+    (first : Fin 540 → Fin M) (pivotInvP : ZMod (p ^ K))
+    (hM : 0 < M) (hj : j ≤ 540)
+    (reference : Fin 2 → Fin 540 → Fin M)
+    (f : Fin 540 → Fin 2 → Fin M) :
     giraudinJointDepthAdaptiveCondition (p := p) (q := q)
         (M := M) (K := K) (j := j) (cutoff := j + ell)
         x (B₂ : ℤ) first pivotInvP hM hj reference f ↔
       let base : Fin 2 → ℤ := fun i =>
-        ∑ u ∈ Finset.range 1260,
+        ∑ u ∈ Finset.range 540,
           positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
       let target : Fin 2 → ℤ := fun i =>
         (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -51,7 +51,7 @@ theorem giraudin_joint_depth_adaptive_iff_explicit_tail
         else True) ((List.ofFn f).reverse) := by
   classical
   let base : Fin 2 → ℤ := fun i =>
-    ∑ u ∈ Finset.range 1260,
+    ∑ u ∈ Finset.range 540,
       positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
   let target : Fin 2 → ℤ := fun i =>
     (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -110,21 +110,21 @@ by exact finite-cardinality equivalence. -/
 theorem giraudin_joint_depth_adaptive_probability_le
     {p q M K j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 1260 → Fin M) (pivotInvP : ZMod (p ^ K))
-    (hM : 0 < M) (hj : j ≤ 1260) (hphase : j + ell ≤ 1260)
+    (first : Fin 540 → Fin M) (pivotInvP : ZMod (p ^ K))
+    (hM : 0 < M) (hj : j ≤ 540) (hphase : j + ell ≤ 540)
     (hwidth : p * M < q) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂)
-    (reference : Fin 2 → Fin 1260 → Fin M) :
-    let Event : (Fin 1260 → Fin 2 → Fin M) → Prop := fun f =>
+    (reference : Fin 2 → Fin 540 → Fin M) :
+    let Event : (Fin 540 → Fin 2 → Fin M) → Prop := fun f =>
       giraudinJointDepthAdaptiveCondition (p := p) (q := q)
         (M := M) (K := K) (j := j) (cutoff := j + ell)
         x (B₂ : ℤ) first pivotInvP hM hj reference f
     letI : DecidablePred Event := Classical.decPred _
     (@Fintype.card {f // Event f}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) /
-      (M : ℚ)^2520 ≤ (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
+      (M : ℚ)^1080 ≤ (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
   classical
   let base : Fin 2 → ℤ := fun i =>
-    ∑ u ∈ Finset.range 1260,
+    ∑ u ∈ Finset.range 540,
       positiveSourceDigits x 2 i.succ u * ((p : ℤ) * B₂) ^ u
   let target : Fin 2 → ℤ := fun i =>
     (((pivotInvP * giraudinResidueMatrix (q := p ^ K) x
@@ -141,7 +141,7 @@ theorem giraudin_joint_depth_adaptive_probability_le
   let c : List (Fin 2 → Fin M) → Fin 2 → ℤ := fun history i =>
     base i + adaptiveHistoryWeightedSum (p : ℤ) B₂ history default i
   let y : List (Fin 2 → Fin M) → Fin 2 → ℤ := fun _ i => target i
-  let Tail : (Fin 1260 → Fin 2 → Fin M) → Prop := fun f =>
+  let Tail : (Fin 540 → Fin 2 → Fin M) → Prop := fun f =>
     AdaptiveList (fun history choice =>
       if history.length < j then
         ∀ i, (p : ZMod q) ^ (history.length + 1) *
@@ -151,7 +151,7 @@ theorem giraudin_joint_depth_adaptive_probability_le
           ((p : ℤ) ^ (history.length + 1) * B₂ ^ history.length) ≡
           y history i [ZMOD (p : ℤ) ^ (history.length + 2)]
       else True) ((List.ofFn f).reverse)
-  let Event : (Fin 1260 → Fin 2 → Fin M) → Prop := fun f =>
+  let Event : (Fin 540 → Fin 2 → Fin M) → Prop := fun f =>
     giraudinJointDepthAdaptiveCondition (p := p) (q := q)
       (M := M) (K := K) (j := j) (cutoff := j + ell)
       x (B₂ : ℤ) first pivotInvP hM hj reference f
@@ -172,7 +172,7 @@ theorem giraudin_joint_depth_adaptive_probability_le
     x B₂ first pivotInvP hM hj hphase hwidth hdiv hB reference
   change (@Fintype.card {f // Event f}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) /
-      (M : ℚ)^2520 ≤ _
+      (M : ℚ)^1080 ≤ _
   rw [hcard]
   exact hprob
 
@@ -184,41 +184,41 @@ cutoff lies within the actual source depth. -/
 theorem giraudin_joint_depth_fiber_probability_le
     {p q M K capP capQ j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 1260 → Fin M) (hM : 0 < M)
+    (first : Fin 540 → Fin M) (hM : 0 < M)
     (pivotInvP : ZMod (p ^ K))
     (hinvP₀ : pivotInvP * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
     (pivotInvQ : ZMod (q ^ j))
     (hinvQ : pivotInvQ * giraudinResidueMatrix (q := q ^ j) x
       ((p : ℤ) * (q : ℤ)) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
-    (hwidth : p * M < q) (hj : j ≤ 1260) (hKcap : K ≤ capP)
+    (hwidth : p * M < q) (hj : j ≤ 540) (hKcap : K ≤ capP)
     (hjcap : j ≤ capQ) (hcut : j + ell + 1 ≤ K)
-    (hphase : j + ell ≤ 1260) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂)
-    (hne : ∃ rest : Fin 2 → Fin 1260 → Fin M,
+    (hphase : j + ell ≤ 540) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂)
+    (hne : ∃ rest : Fin 2 → Fin 540 → Fin M,
       K ≤ integerMatrixMinorDepth p capP
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst first rest))) ∧
       j ≤ integerMatrixMinorDepth q capQ
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)))) :
-    let Event : (Fin 2 → Fin 1260 → Fin M) → Prop := fun rest =>
+    let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
       K ≤ integerMatrixMinorDepth p capP
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst first rest))) ∧
       j ≤ integerMatrixMinorDepth q capQ
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)))
     letI : DecidablePred Event := Classical.decPred _
     (@Fintype.card {rest // Event rest}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) /
-      (M : ℚ)^2520 ≤ (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
+      (M : ℚ)^1080 ≤ (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
   classical
-  let Event : (Fin 2 → Fin 1260 → Fin M) → Prop := fun rest =>
+  let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
     K ≤ integerMatrixMinorDepth p capP
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst first rest))) ∧
       j ≤ integerMatrixMinorDepth q capQ
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)))
   obtain ⟨reference, hcard⟩ := giraudin_joint_depth_fiber_card_le
     (p := p) (q := q) (M := M) (K := K) (capP := capP) (capQ := capQ)
@@ -230,32 +230,32 @@ theorem giraudin_joint_depth_fiber_probability_le
     x B₂ first pivotInvP hM hj hphase hwidth hdiv hB reference
   have hcard' : @Fintype.card {rest // Event rest}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) ≤
-      Fintype.card {f : Fin 1260 → Fin 2 → Fin M //
+      Fintype.card {f : Fin 540 → Fin 2 → Fin M //
         giraudinJointDepthAdaptiveCondition (p := p) (q := q)
           (M := M) (K := K) (j := j) (cutoff := j + ell)
           x (B₂ : ℤ) first pivotInvP hM hj reference f} := by
     simpa only [Event] using hcard
   have hcardQ : (@Fintype.card {rest // Event rest}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) ≤
-      (Fintype.card {f : Fin 1260 → Fin 2 → Fin M //
+      (Fintype.card {f : Fin 540 → Fin 2 → Fin M //
         giraudinJointDepthAdaptiveCondition (p := p) (q := q)
           (M := M) (K := K) (j := j) (cutoff := j + ell)
           x (B₂ : ℤ) first pivotInvP hM hj reference f} : ℚ) := by
     exact_mod_cast hcard'
-  have hden : 0 < (M : ℚ)^2520 := by positivity
+  have hden : 0 < (M : ℚ)^1080 := by positivity
   change (@Fintype.card {rest // Event rest}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) /
-      (M : ℚ)^2520 ≤ _
+      (M : ℚ)^1080 ≤ _
   rw [div_le_iff₀ hden]
   calc
     (@Fintype.card {rest // Event rest}
         (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) ≤
-        (Fintype.card {f : Fin 1260 → Fin 2 → Fin M //
+        (Fintype.card {f : Fin 540 → Fin 2 → Fin M //
           giraudinJointDepthAdaptiveCondition (p := p) (q := q)
             (M := M) (K := K) (j := j) (cutoff := j + ell)
             x (B₂ : ℤ) first pivotInvP hM hj reference f} : ℚ) := hcardQ
     _ ≤ ((1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell)) *
-        (M : ℚ)^2520 := (div_le_iff₀ hden).mp hprob
+        (M : ℚ)^1080 := (div_le_iff₀ hden).mp hprob
 
 #print axioms Heilbronn.Giraudin.giraudin_joint_depth_fiber_probability_le
 
@@ -264,47 +264,47 @@ joint event is inhabited: an empty event has probability zero. -/
 theorem giraudin_joint_depth_fiber_probability_le_of_pivots
     {p q M K capP capQ j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 1260 → Fin M) (hM : 0 < M)
+    (first : Fin 540 → Fin M) (hM : 0 < M)
     (pivotInvP : ZMod (p ^ K))
     (hinvP₀ : pivotInvP * giraudinResidueMatrix (q := p ^ K) x
       ((p : ℤ) * B₂) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
     (pivotInvQ : ZMod (q ^ j))
     (hinvQ : pivotInvQ * giraudinResidueMatrix (q := q ^ j) x
       ((p : ℤ) * (q : ℤ)) first (fun _ _ => ⟨0, hM⟩) 0 0 = 1)
-    (hwidth : p * M < q) (hj : j ≤ 1260) (hKcap : K ≤ capP)
+    (hwidth : p * M < q) (hj : j ≤ 540) (hKcap : K ≤ capP)
     (hjcap : j ≤ capQ) (hcut : j + ell + 1 ≤ K)
-    (hphase : j + ell ≤ 1260) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
-    let Event : (Fin 2 → Fin 1260 → Fin M) → Prop := fun rest =>
+    (hphase : j + ell ≤ 540) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
+    let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
       K ≤ integerMatrixMinorDepth p capP
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst first rest))) ∧
       j ≤ integerMatrixMinorDepth q capQ
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)))
     letI : DecidablePred Event := Classical.decPred _
     (@Fintype.card {rest // Event rest}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) /
-      (M : ℚ)^2520 ≤ (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
+      (M : ℚ)^1080 ≤ (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
   classical
-  let Event : (Fin 2 → Fin 1260 → Fin M) → Prop := fun rest =>
+  let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
     K ≤ integerMatrixMinorDepth p capP
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst first rest))) ∧
       j ≤ integerMatrixMinorDepth q capQ
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)))
   let : DecidablePred Event := Classical.decPred _
   by_cases hne : ∃ rest, Event rest
   · exact giraudin_joint_depth_fiber_probability_le
       x B₂ first hM pivotInvP hinvP₀ pivotInvQ hinvQ hwidth hj hKcap hjcap
       hcut hphase hdiv hB hne
-  · have hempty : IsEmpty {rest : Fin 2 → Fin 1260 → Fin M // Event rest} :=
+  · have hempty : IsEmpty {rest : Fin 2 → Fin 540 → Fin M // Event rest} :=
       ⟨fun z => hne ⟨z.val, z.property⟩⟩
-    have hzero : Fintype.card {rest : Fin 2 → Fin 1260 → Fin M // Event rest} = 0 :=
+    have hzero : Fintype.card {rest : Fin 2 → Fin 540 → Fin M // Event rest} = 0 :=
       Fintype.card_eq_zero_iff.mpr hempty
     change (@Fintype.card {rest // Event rest}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) /
-      (M : ℚ)^2520 ≤ _
+      (M : ℚ)^1080 ≤ _
     rw [hzero]
     norm_num
     positivity
@@ -316,21 +316,21 @@ fiber transfer follow from the deterministic source/auxiliary pivot lemma. -/
 theorem giraudin_joint_depth_fiber_probability_le_of_nonzero_first
     {p q M K capP capQ j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 1260 → Fin M) (hM : 0 < M) (hx : x 0 ≠ 0)
-    (hwidth : p * M < q) (hjpos : 0 < j) (hj : j ≤ 1260)
+    (first : Fin 540 → Fin M) (hM : 0 < M) (hx : x 0 ≠ 0)
+    (hwidth : p * M < q) (hjpos : 0 < j) (hj : j ≤ 540)
     (hKcap : K ≤ capP) (hjcap : j ≤ capQ) (hcut : j + ell + 1 ≤ K)
-    (hphase : j + ell ≤ 1260) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
-    let Event : (Fin 2 → Fin 1260 → Fin M) → Prop := fun rest =>
+    (hphase : j + ell ≤ 540) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
+    let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
       K ≤ integerMatrixMinorDepth p capP
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst first rest))) ∧
       j ≤ integerMatrixMinorDepth q capQ
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)))
     letI : DecidablePred Event := Classical.decPred _
     (@Fintype.card {rest // Event rest}
       (@Subtype.fintype _ Event (Classical.decPred _) inferInstance) : ℚ) /
-      (M : ℚ)^2520 ≤ (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
+      (M : ℚ)^1080 ≤ (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
   have hKpos : 0 < K := by omega
   have hpM : p ≤ p * M := by
     calc
@@ -351,34 +351,34 @@ prefix-count bound used by the global fiber-summing argument. -/
 theorem giraudin_joint_depth_fiber_card_le_of_nonzero_first
     {p q M K capP capQ j ell : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (first : Fin 1260 → Fin M) (hM : 0 < M) (hx : x 0 ≠ 0)
-    (hwidth : p * M < q) (hj : j ≤ 1260)
+    (first : Fin 540 → Fin M) (hM : 0 < M) (hx : x 0 ≠ 0)
+    (hwidth : p * M < q) (hj : j ≤ 540)
     (hKcap : K ≤ capP) (hjcap : j ≤ capQ) (hcut : j + ell + 1 ≤ K)
-    (hphase : j + ell ≤ 1260) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
-    let Event : (Fin 2 → Fin 1260 → Fin M) → Prop := fun rest =>
+    (hphase : j + ell ≤ 540) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
+    let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
       K ≤ integerMatrixMinorDepth p capP
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst first rest))) ∧
       j ≤ integerMatrixMinorDepth q capQ
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)))
     letI : DecidablePred Event := Classical.decPred _
     Fintype.card {rest // Event rest} ≤
-      (M / p)^(2 * ell) * M^(2 * (1260 - (j + ell))) := by
+      (M / p)^(2 * ell) * M^(2 * (540 - (j + ell))) := by
   classical
-  let Event : (Fin 2 → Fin 1260 → Fin M) → Prop := fun rest =>
+  let Event : (Fin 2 → Fin 540 → Fin M) → Prop := fun rest =>
     K ≤ integerMatrixMinorDepth p capP
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst first rest))) ∧
       j ≤ integerMatrixMinorDepth q capQ
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)))
   let : DecidablePred Event := Classical.decPred _
   have hKpos : 0 < K := by omega
   obtain ⟨pivotInvP, hinvP⟩ :=
     (giraudin_source_pivot_isUnit (B₂ := B₂) x first 0 hM hKpos hx).exists_left_inv
   have hprob :
-      (Fintype.card {rest // Event rest} : ℚ) / (M : ℚ)^2520 ≤
+      (Fintype.card {rest // Event rest} : ℚ) / (M : ℚ)^1080 ≤
         (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
     by_cases hjpos : 0 < j
     · exact giraudin_joint_depth_fiber_probability_le_of_nonzero_first
@@ -394,10 +394,10 @@ theorem giraudin_joint_depth_fiber_card_le_of_nonzero_first
       exact giraudin_joint_depth_fiber_probability_le_of_pivots
         x B₂ first hM pivotInvP hinvP (1 : ZMod (q ^ 0)) hinvQ
         hwidth hj hKcap hjcap hcut hphase hdiv hB
-  have hden : (0 : ℚ) < (M : ℚ)^2520 := by positivity
+  have hden : (0 : ℚ) < (M : ℚ)^1080 := by positivity
   have hboundQ : (Fintype.card {rest // Event rest} : ℚ) ≤
       ((1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell)) *
-        (M : ℚ)^2520 := (div_le_iff₀ hden).mp hprob
+        (M : ℚ)^1080 := (div_le_iff₀ hden).mp hprob
   have hdivQ : ((M / p : ℕ) : ℚ) * (p : ℚ) = (M : ℚ) := by
     exact_mod_cast (Nat.div_mul_cancel hdiv)
   have hpQ : (0 : ℚ) < p := Nat.cast_pos.mpr (Fact.out : Nat.Prime p).pos
@@ -405,14 +405,14 @@ theorem giraudin_joint_depth_fiber_card_le_of_nonzero_first
     apply (div_eq_iff (by positivity : (p : ℚ) ≠ 0)).2
     nlinarith [hdivQ]
   have hscale : ((M / p : ℕ) : ℚ)^(2 * ell) *
-      (M : ℚ)^(2 * (1260 - (j + ell))) =
+      (M : ℚ)^(2 * (540 - (j + ell))) =
       ((1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell)) *
-        (M : ℚ)^2520 := by
+        (M : ℚ)^1080 := by
     rw [← hMdiv]
     rw [div_pow, div_pow]
     field_simp
     rw [← pow_add]
-    have hexp : 2 * ell + 2 * (1260 - (j + ell)) + 2 * j = 2520 := by omega
+    have hexp : 2 * ell + 2 * (540 - (j + ell)) + 2 * j = 1080 := by omega
     rw [← pow_add, hexp]
     have hpPow : (p : ℚ)^(2 * ell) ≠ 0 := by positivity
     have hcancel : (p : ℚ)^(2 * ell) * (1 / (p : ℚ))^(2 * ell) = 1 := by
@@ -422,7 +422,7 @@ theorem giraudin_joint_depth_fiber_card_le_of_nonzero_first
     rw [hcancel, one_mul]
   have hboundQ' : (Fintype.card {rest // Event rest} : ℚ) ≤
       ((M / p : ℕ) : ℚ)^(2 * ell) *
-        (M : ℚ)^(2 * (1260 - (j + ell))) := hboundQ.trans_eq hscale.symm
+        (M : ℚ)^(2 * (540 - (j + ell))) := hboundQ.trans_eq hscale.symm
   exact_mod_cast hboundQ'
 
 #print axioms Heilbronn.Giraudin.giraudin_joint_depth_fiber_card_le_of_nonzero_first
@@ -435,36 +435,36 @@ theorem giraudin_joint_depth_three_column_card_le_of_nonzero_first
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ) (hM : 0 < M)
     (hx : x 0 ≠ 0) (hwidth : p * M < q)
     (hKcap : K ≤ capP) (hjcap : j ≤ capQ)
-    (hcut : j + ell + 1 ≤ K) (hphase : j + ell ≤ 1260)
+    (hcut : j + ell + 1 ≤ K) (hphase : j + ell ≤ 540)
     (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
-    let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun u =>
+    let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
       K ≤ integerMatrixMinorDepth p capP
         (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) u) ∧
       j ≤ integerMatrixMinorDepth q capQ
         (giraudinSampleIntegerMatrix x ((p : ℤ) * q) u)
     letI : DecidablePred Event := Classical.decPred _
     Fintype.card {u // Event u} ≤
-      M^1260 * ((M / p)^(2 * ell) * M^(2 * (1260 - (j + ell)))) := by
+      M^540 * ((M / p)^(2 * ell) * M^(2 * (540 - (j + ell)))) := by
   classical
-  let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun u =>
+  let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
     K ≤ integerMatrixMinorDepth p capP
       (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) u) ∧
     j ≤ integerMatrixMinorDepth q capQ
       (giraudinSampleIntegerMatrix x ((p : ℤ) * q) u)
   let : DecidablePred Event := Classical.decPred _
   let split := giraudin_split_first M
-  let β := Fin 1260 → Fin M
-  let γ := Fin 2 → Fin 1260 → Fin M
+  let β := Fin 540 → Fin M
+  let γ := Fin 2 → Fin 540 → Fin M
   let Fiber (first : β) := {rest : γ // Event (split.symm (first, rest))}
   have hfiber : ∀ first, Fintype.card (Fiber first) ≤
-      (M / p)^(2 * ell) * M^(2 * (1260 - (j + ell))) := by
+      (M / p)^(2 * ell) * M^(2 * (540 - (j + ell))) := by
     intro first
     let P : γ → Prop := fun rest =>
       K ≤ integerMatrixMinorDepth p capP
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst first rest))) ∧
       j ≤ integerMatrixMinorDepth q capQ
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)))
     have hpred (rest : γ) : Event (split.symm (first, rest)) ↔ P rest := by
       have hfirst : giraudinJoinFirst first rest 0 = first := by
@@ -487,16 +487,16 @@ theorem giraudin_joint_depth_three_column_card_le_of_nonzero_first
       Fintype.card (Fiber first) = Fintype.card {rest // P rest} := hcongr
       _ = @Fintype.card {rest // P rest}
         (@Subtype.fintype γ P dClassical inferInstance) := hdec.symm
-      _ ≤ (M / p)^(2 * ell) * M^(2 * (1260 - (j + ell))) := by
+      _ ≤ (M / p)^(2 * ell) * M^(2 * (540 - (j + ell))) := by
         simpa [P] using hbound
   have hcount := card_subtype_le_card_base_mul_of_equiv_fibers
-    split Event ((M / p)^(2 * ell) * M^(2 * (1260 - (j + ell)))) hfiber
-  have hbase : Fintype.card β = M^1260 := by simp [β]
+    split Event ((M / p)^(2 * ell) * M^(2 * (540 - (j + ell)))) hfiber
+  have hbase : Fintype.card β = M^540 := by simp [β]
   change Fintype.card {u // Event u} ≤
-    M^1260 * ((M / p)^(2 * ell) * M^(2 * (1260 - (j + ell))))
+    M^540 * ((M / p)^(2 * ell) * M^(2 * (540 - (j + ell))))
   calc
     _ ≤ Fintype.card β *
-      ((M / p)^(2 * ell) * M^(2 * (1260 - (j + ell)))) := hcount
+      ((M / p)^(2 * ell) * M^(2 * (540 - (j + ell)))) := hcount
     _ = _ := by rw [hbase]
 
 #print axioms Heilbronn.Giraudin.giraudin_joint_depth_three_column_card_le_of_nonzero_first
@@ -509,18 +509,18 @@ theorem giraudin_joint_depth_probability_le_variable_cutoff
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ) (hM : 0 < M)
     (hx : x 0 ≠ 0) (hwidth : p * M < q)
     (hKcap : K ≤ capP) (hjcap : j ≤ capQ)
-    (hcut : j + ell + 1 ≤ K) (hphase : j + ell ≤ 1260)
+    (hcut : j + ell + 1 ≤ K) (hphase : j + ell ≤ 540)
     (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
-    let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun u =>
+    let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
       K ≤ integerMatrixMinorDepth p capP
         (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) u) ∧
       j ≤ integerMatrixMinorDepth q capQ
         (giraudinSampleIntegerMatrix x ((p : ℤ) * q) u)
     letI : DecidablePred Event := Classical.decPred _
-    (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^3780 ≤
+    (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^1620 ≤
       (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
   classical
-  let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun u =>
+  let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
     K ≤ integerMatrixMinorDepth p capP
       (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) u) ∧
     j ≤ integerMatrixMinorDepth q capQ
@@ -529,17 +529,17 @@ theorem giraudin_joint_depth_probability_le_variable_cutoff
   have hcount := giraudin_joint_depth_three_column_card_le_of_nonzero_first
     x B₂ hM hx hwidth hKcap hjcap hcut hphase hdiv hB
   have hcountQ : (Fintype.card {u // Event u} : ℚ) ≤
-      (M : ℚ)^1260 * (((M / p : ℕ) : ℚ)^(2 * ell) *
-        (M : ℚ)^(2 * (1260 - (j + ell)))) := by
+      (M : ℚ)^540 * (((M / p : ℕ) : ℚ)^(2 * ell) *
+        (M : ℚ)^(2 * (540 - (j + ell)))) := by
     exact_mod_cast hcount
-  have hden : 0 < (M : ℚ)^3780 := by positivity
+  have hden : 0 < (M : ℚ)^1620 := by positivity
   rw [div_le_iff₀ hden]
   calc
     (Fintype.card {u // Event u} : ℚ) ≤
-        (M : ℚ)^1260 * (((M / p : ℕ) : ℚ)^(2 * ell) *
-          (M : ℚ)^(2 * (1260 - (j + ell)))) := hcountQ
+        (M : ℚ)^540 * (((M / p : ℕ) : ℚ)^(2 * ell) *
+          (M : ℚ)^(2 * (540 - (j + ell)))) := hcountQ
     _ = ((1 / (M : ℚ))^(2 * j) *
-        (1 / (p : ℚ))^(2 * ell)) * (M : ℚ)^3780 := by
+        (1 / (p : ℚ))^(2 * ell)) * (M : ℚ)^1620 := by
       have hpQ : (0 : ℚ) < p := Nat.cast_pos.mpr (Fact.out : Nat.Prime p).pos
       have hdivQ : ((M / p : ℕ) : ℚ) * (p : ℚ) = (M : ℚ) := by
         exact_mod_cast (Nat.div_mul_cancel hdiv)
@@ -550,7 +550,7 @@ theorem giraudin_joint_depth_probability_le_variable_cutoff
       rw [div_pow, div_pow]
       field_simp
       rw [← pow_add]
-      have hexp : 2 * ell + 2 * (1260 - (j + ell)) + 2 * j = 2520 := by omega
+      have hexp : 2 * ell + 2 * (540 - (j + ell)) + 2 * j = 1080 := by omega
       rw [← pow_add, hexp]
       have hpPow : (p : ℚ)^(2 * ell) ≠ 0 := by positivity
       have hcancel : (p : ℚ)^(2 * ell) * (1 / (p : ℚ))^(2 * ell) = 1 := by
@@ -568,36 +568,36 @@ our actual three-column sample. -/
 theorem giraudin_auxiliary_depth_probability_le
     {p q M capQ j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) (hwidth : p * M < q)
-    (hj : j ≤ 1260) (hjpos : 0 < j) (hjcap : j ≤ capQ) :
-    let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun a =>
+    (hj : j ≤ 540) (hjpos : 0 < j) (hjcap : j ≤ capQ) :
+    let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun a =>
       j ≤ integerMatrixMinorDepth q capQ
         (giraudinSampleIntegerMatrix x ((p : ℤ) * q) a)
     letI : DecidablePred Event := Classical.decPred _
-    (Fintype.card {a // Event a} : ℚ) / (M : ℚ)^3780 ≤
+    (Fintype.card {a // Event a} : ℚ) / (M : ℚ)^1620 ≤
       1 / (M : ℚ)^(2 * j) := by
   classical
-  let EventU : (Fin 3 → Fin 1260 → Fin M) → Prop := fun a =>
+  let EventU : (Fin 3 → Fin 540 → Fin M) → Prop := fun a =>
     j ≤ integerMatrixMinorDepth q capQ
       (giraudinSampleIntegerMatrix x ((p : ℤ) * q) a)
   letI : DecidablePred EventU := Classical.decPred _
   dsimp only
-  change (Fintype.card {a // EventU a} : ℚ) / (M : ℚ)^3780 ≤ _
-  let EventS : (Fin 1260 → Fin M) → (Fin 2 → Fin 1260 → Fin M) → Prop :=
+  change (Fintype.card {a // EventU a} : ℚ) / (M : ℚ)^1620 ≤ _
+  let EventS : (Fin 540 → Fin M) → (Fin 2 → Fin 540 → Fin M) → Prop :=
     fun first rest =>
       ∀ r s u v, r ≠ s → u ≠ v →
-        (q ^ j : ℤ) ∣ (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+        (q ^ j : ℤ) ∣ (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) r u *
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) s v -
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) r v *
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst first rest)) s u)
-  let EventPair : (Fin 1260 → Fin M) × (Fin 2 → Fin 1260 → Fin M) → Prop :=
+  let EventPair : (Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M) → Prop :=
     fun z => EventS z.1 z.2
   letI : DecidablePred EventPair := Classical.decPred _
-  let e : (Fin 3 → Fin 1260 → Fin M) ≃
-      ((Fin 1260 → Fin M) × (Fin 2 → Fin 1260 → Fin M)) := {
+  let e : (Fin 3 → Fin 540 → Fin M) ≃
+      ((Fin 540 → Fin M) × (Fin 2 → Fin 540 → Fin M)) := {
     toFun := fun a => ⟨a 0, fun i t => a i.succ t⟩
     invFun := fun z => Fin.cases z.1 (fun i => z.2 i)
     left_inv := by intro a; funext i; fin_cases i <;> rfl
@@ -605,15 +605,15 @@ theorem giraudin_auxiliary_depth_probability_le
   have hevent : ∀ a, EventU a ↔ EventS (e a).1 (e a).2 := by
     intro a
     change j ≤ integerMatrixMinorDepth q capQ
-      (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+      (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst (a 0) (fun i t => a i.succ t)))) ↔ _
     have htail := integerMatrixMinorDepth_tail_iff q capQ j
-      (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+      (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst (a 0) (fun i t => a i.succ t))) )
       hjcap
     simpa [EventS, e] using htail.symm
   let es : {a // EventU a} ≃
-      Σ first : Fin 1260 → Fin M, {rest : Fin 2 → Fin 1260 → Fin M // EventPair (first, rest)} := {
+      Σ first : Fin 540 → Fin M, {rest : Fin 2 → Fin 540 → Fin M // EventPair (first, rest)} := {
     toFun := fun a => ⟨(e a.1).1, ⟨(e a.1).2, (hevent a.1).mp a.2⟩⟩
     invFun := fun z => ⟨e.symm ⟨z.1, z.2.1⟩, (hevent _).mpr z.2.2⟩
     left_inv := by intro a; apply Subtype.ext; simp
@@ -632,7 +632,7 @@ theorem giraudin_auxiliary_depth_probability_le
   have hprob := giraudin_integer_minor_event_global_probability_le
     (p := p) (q := q) (M := M) (j := j) x hM hwidth hj hjpos
     (lt_of_le_of_lt (Nat.le_mul_of_pos_right p hM) hwidth)
-  change (Fintype.card {a // EventU a} : ℚ) / (M : ℚ)^3780 ≤ _
+  change (Fintype.card {a // EventU a} : ℚ) / (M : ℚ)^1620 ≤ _
   rw [hcard]
   simpa [EventPair, EventS] using hprob
 
@@ -645,22 +645,22 @@ any deep source-cutoff assumption. -/
 theorem giraudin_joint_depth_probability_le_of_auxiliary
     {p q M capP capQ i j B₂ : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) (hwidth : p * M < q)
-    (hj : j ≤ 1260) (hjpos : 0 < j) (hjcap : j ≤ capQ) :
-    let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun a =>
+    (hj : j ≤ 540) (hjpos : 0 < j) (hjcap : j ≤ capQ) :
+    let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun a =>
       i ≤ integerMatrixMinorDepth p capP
           (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) a) ∧
       j ≤ integerMatrixMinorDepth q capQ
           (giraudinSampleIntegerMatrix x ((p : ℤ) * q) a)
     letI : DecidablePred Event := Classical.decPred _
-    (Fintype.card {a // Event a} : ℚ) / (M : ℚ)^3780 ≤
+    (Fintype.card {a // Event a} : ℚ) / (M : ℚ)^1620 ≤
       1 / (M : ℚ)^(2 * j) := by
   classical
-  let EventJ : (Fin 3 → Fin 1260 → Fin M) → Prop := fun a =>
+  let EventJ : (Fin 3 → Fin 540 → Fin M) → Prop := fun a =>
     i ≤ integerMatrixMinorDepth p capP
         (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) a) ∧
       j ≤ integerMatrixMinorDepth q capQ
         (giraudinSampleIntegerMatrix x ((p : ℤ) * q) a)
-  let EventA : (Fin 3 → Fin 1260 → Fin M) → Prop := fun a =>
+  let EventA : (Fin 3 → Fin 540 → Fin M) → Prop := fun a =>
     j ≤ integerMatrixMinorDepth q capQ
       (giraudinSampleIntegerMatrix x ((p : ℤ) * q) a)
   letI : DecidablePred EventJ := Classical.decPred _
@@ -674,17 +674,17 @@ theorem giraudin_joint_depth_probability_le_of_auxiliary
     intro z w h
     have hv : z.1 = w.1 := congrArg (fun t : {a // EventA a} => t.1) h
     exact Subtype.ext hv
-  have hden : (0 : ℚ) < (M : ℚ)^3780 := by positivity
+  have hden : (0 : ℚ) < (M : ℚ)^1620 := by positivity
   have haux' : (Fintype.card {a // EventA a} : ℚ) ≤
-      (1 / (M : ℚ)^(2 * j)) * (M : ℚ)^3780 := by
+      (1 / (M : ℚ)^(2 * j)) * (M : ℚ)^1620 := by
     rw [div_le_iff₀ hden] at haux
     exact haux
-  change (Fintype.card {a // EventJ a} : ℚ) / (M : ℚ)^3780 ≤ _
+  change (Fintype.card {a // EventJ a} : ℚ) / (M : ℚ)^1620 ≤ _
   rw [div_le_iff₀ hden]
   calc
     (Fintype.card {a // EventJ a} : ℚ) ≤
         (Fintype.card {a // EventA a} : ℚ) := by exact_mod_cast hcard
-    _ ≤ (1 / (M : ℚ)^(2 * j)) * (M : ℚ)^3780 := haux'
+    _ ≤ (1 / (M : ℚ)^(2 * j)) * (M : ℚ)^1620 := haux'
 
 #print axioms Heilbronn.Giraudin.giraudin_joint_depth_probability_le_of_auxiliary
 
@@ -695,36 +695,36 @@ level tail estimates. -/
 theorem giraudin_joint_depth_probability_le_one
     {p q M capP capQ i B₂ : ℕ} [Fact p.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) :
-    let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun a =>
+    let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun a =>
       i ≤ integerMatrixMinorDepth p capP
           (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) a) ∧
       0 ≤ integerMatrixMinorDepth q capQ
           (giraudinSampleIntegerMatrix x ((p : ℤ) * q) a)
     letI : DecidablePred Event := Classical.decPred _
-    (Fintype.card {a // Event a} : ℚ) / (M : ℚ)^3780 ≤ 1 := by
+    (Fintype.card {a // Event a} : ℚ) / (M : ℚ)^1620 ≤ 1 := by
   classical
-  let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun a =>
+  let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun a =>
     i ≤ integerMatrixMinorDepth p capP
         (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) a) ∧
       0 ≤ integerMatrixMinorDepth q capQ
         (giraudinSampleIntegerMatrix x ((p : ℤ) * q) a)
   letI : DecidablePred Event := Classical.decPred _
-  have hcard : Fintype.card {a // Event a} ≤ Fintype.card (Fin 3 → Fin 1260 → Fin M) :=
+  have hcard : Fintype.card {a // Event a} ≤ Fintype.card (Fin 3 → Fin 540 → Fin M) :=
     Fintype.card_le_of_injective (fun z : {a // Event a} => z.1) (by
       intro z w h
       exact Subtype.ext h)
-  have hden : (0 : ℚ) < (M : ℚ)^3780 := by positivity
+  have hden : (0 : ℚ) < (M : ℚ)^1620 := by positivity
   rw [div_le_iff₀ hden]
-  have hcardQ : (Fintype.card {a // Event a} : ℚ) ≤ (M : ℚ)^3780 := by
+  have hcardQ : (Fintype.card {a // Event a} : ℚ) ≤ (M : ℚ)^1620 := by
     calc
       (Fintype.card {a // Event a} : ℚ) ≤
-          (Fintype.card (Fin 3 → Fin 1260 → Fin M) : ℚ) := by exact_mod_cast hcard
-      _ = ((M ^ 1260) ^ 3 : ℕ) := by simp
-      _ = (M : ℚ)^3780 := by
-        exact_mod_cast (show (M ^ 1260) ^ 3 = M ^ 3780 by
+          (Fintype.card (Fin 3 → Fin 540 → Fin M) : ℚ) := by exact_mod_cast hcard
+      _ = ((M ^ 540) ^ 3 : ℕ) := by simp
+      _ = (M : ℚ)^1620 := by
+        exact_mod_cast (show (M ^ 540) ^ 3 = M ^ 1620 by
           calc
-            (M ^ 1260) ^ 3 = M ^ (1260 * 3) := (pow_mul M 1260 3).symm
-            _ = M ^ 3780 := by norm_num)
+            (M ^ 540) ^ 3 = M ^ (540 * 3) := (pow_mul M 540 3).symm
+            _ = M ^ 1620 := by norm_num)
   nlinarith
 
 #print axioms Heilbronn.Giraudin.giraudin_joint_depth_probability_le_one
@@ -738,18 +738,18 @@ the source level exceeds it. -/
 theorem giraudin_actual_joint_depth_probability_le
     {p q M capP capQ i j B₂ : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) (hx : x 0 ≠ 0)
-    (hwidth : p * M < q) (hi : i ≤ 1260) (hj : j ≤ 1260)
+    (hwidth : p * M < q) (hi : i ≤ 540) (hj : j ≤ 540)
     (hicap : i ≤ capP) (hjcap : j ≤ capQ)
     (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
-    let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun u =>
+    let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
       i ≤ integerMatrixMinorDepth p capP
         (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) u) ∧
       j ≤ integerMatrixMinorDepth q capQ
         (giraudinSampleIntegerMatrix x ((p : ℤ) * q) u)
-    (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^3780 ≤
+    (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^1620 ≤
       (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * (i - j - 1)) := by
   classical
-  let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun u =>
+  let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
     i ≤ integerMatrixMinorDepth p capP
       (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) u) ∧
     j ≤ integerMatrixMinorDepth q capQ
@@ -758,7 +758,7 @@ theorem giraudin_actual_joint_depth_probability_le
     (Classical.decPred _) (by infer_instance)
   by_cases hij : j < i
   · have hcut : j + (i - j - 1) + 1 ≤ i := by omega
-    have hphase : j + (i - j - 1) ≤ 1260 := by omega
+    have hphase : j + (i - j - 1) ≤ 540 := by omega
     have h := giraudin_joint_depth_probability_le_variable_cutoff
       (p := p) (q := q) (M := M) (K := i) (capP := capP) (capQ := capQ)
       (j := j) (ell := i - j - 1) x B₂ hM hx hwidth hicap hjcap
@@ -777,11 +777,11 @@ theorem giraudin_actual_joint_depth_probability_le
           1 / (M : ℚ)^(2 * j) := by
         rw [hpow, pow_zero, mul_one, div_pow]
         simp
-      have h' : (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^3780 ≤
+      have h' : (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^1620 ≤
           1 / (M : ℚ)^(2 * j) := by
         rw [← hcard]
         simpa only [Event] using h
-      change (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^3780 ≤ _
+      change (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^1620 ≤ _
       rw [hEq]
       exact h'
     · have hjzero : j = 0 := by omega
@@ -791,12 +791,12 @@ theorem giraudin_actual_joint_depth_probability_le
       have h := giraudin_joint_depth_probability_le_one
         (p := p) (q := q) (M := M) (capP := capP) (capQ := capQ)
         (i := 0) (B₂ := B₂) x hM
-      have h' : (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^3780 ≤ 1 := by
+      have h' : (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^1620 ≤ 1 := by
         rw [← hcard]
         simpa only [Event] using h
       have hEq : (1 / (M : ℚ))^(2 * 0) *
           (1 / (p : ℚ))^(2 * (0 - 0 - 1)) = 1 := by norm_num
-      change (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^3780 ≤ _
+      change (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^1620 ≤ _
       rw [hEq]
       exact h'
 
@@ -812,10 +812,10 @@ theorem giraudin_sample_depth_moment_le_actual_joint_tails
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
     (hM : 0 < M) (hx : x 0 ≠ 0) (hwidth : p * M < q)
     (hdiv : p ∣ M) (hB : ¬ p ∣ B₂)
-    (k l Q R : ℕ) (hk : k ≤ 1261) (hl : l ≤ 1261)
+    (k l Q R : ℕ) (hk : k ≤ 541) (hl : l ≤ 541)
     (hcapP : k ≤ capP + 1) (hcapQ : l ≤ capQ + 1) :
-    (∑ u ∈ (Finset.univ : Finset (Fin 3 → Fin 1260 → Fin M)),
-      (1 / (M : ℝ)^3780) *
+    (∑ u ∈ (Finset.univ : Finset (Fin 3 → Fin 540 → Fin M)),
+      (1 / (M : ℝ)^1620) *
         ((∑ i ∈ Finset.range k,
           if i ≤ integerMatrixMinorDepth p capP
             (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) u) then
@@ -833,23 +833,23 @@ theorem giraudin_sample_depth_moment_le_actual_joint_tails
     (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * (i - j - 1))
   apply giraudin_sample_depth_moment_le_of_joint_probabilities
     (p := p) (q := q) (M := M) (capP := capP) (capQ := capQ)
-    x B₂ (N := M^3780) rfl k l Q R tailQ
+    x B₂ (N := M^1620) rfl k l Q R tailQ
   intro i hi j hj
-  have hii : i ≤ 1260 := by have := Finset.mem_range.mp hi; omega
-  have hjj : j ≤ 1260 := by have := Finset.mem_range.mp hj; omega
+  have hii : i ≤ 540 := by have := Finset.mem_range.mp hi; omega
+  have hjj : j ≤ 540 := by have := Finset.mem_range.mp hj; omega
   have hici : i ≤ capP := by have := Finset.mem_range.mp hi; omega
   have hjcj : j ≤ capQ := by have := Finset.mem_range.mp hj; omega
   have hbound := giraudin_actual_joint_depth_probability_le
     (p := p) (q := q) (M := M) (capP := capP) (capQ := capQ)
     (i := i) (j := j) (B₂ := B₂) x hM hx hwidth hii hjj hici hjcj hdiv hB
-  have hden : ((M^3780 : ℕ) : ℚ) = (M : ℚ)^3780 := by norm_cast
+  have hden : ((M^1620 : ℕ) : ℚ) = (M : ℚ)^1620 := by norm_cast
   have hbound' :
-      (Fintype.card {u : Fin 3 → Fin 1260 → Fin M //
+      (Fintype.card {u : Fin 3 → Fin 540 → Fin M //
         i ≤ integerMatrixMinorDepth p capP
           (giraudinSampleIntegerMatrix x ((p : ℤ) * B₂) u) ∧
         j ≤ integerMatrixMinorDepth q capQ
           (giraudinSampleIntegerMatrix x ((p : ℤ) * q) u)} : ℚ) /
-        ((M^3780 : ℕ) : ℚ) ≤ tailQ i j := by
+        ((M^1620 : ℕ) : ℚ) ≤ tailQ i j := by
     rw [hden]
     simpa only [tailQ] using hbound
   exact hbound'

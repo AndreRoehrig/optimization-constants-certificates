@@ -50,7 +50,7 @@ theorem composite_smith_orbit_lower_bound {r q k l : ℕ}
 
 /-- The paper's main modulus is the product of its two specified prime powers. -/
 lemma giraudin_main_modulus_factor (r q : ℕ) :
-    giraudinMainModulus r q = r ^ 1260 * q ^ 1259 := by
+    giraudinMainModulus r q = r ^ 540 * q ^ 539 := by
   rw [giraudinMainModulus, mul_pow, ← mul_assoc, ← pow_succ']
 
 /-- Reduction of integer-sample columns at an arbitrary modulus. -/
@@ -71,8 +71,8 @@ lemma matrixColumnResidues_orbit_card_congr {m n : ℕ} [NeZero m] [NeZero n]
   rfl
 
 lemma giraudinResidueMatrix_pivot_eq {r M q : ℕ} [Fact r.Prime]
-    (x : Fin 3 → GaloisField r 3) (B : ℤ) (first : Fin 1260 → Fin M)
-    (rest rest' : Fin 2 → Fin 1260 → Fin M) :
+    (x : Fin 3 → GaloisField r 3) (B : ℤ) (first : Fin 540 → Fin M)
+    (rest rest' : Fin 2 → Fin 540 → Fin M) :
     giraudinResidueMatrix (q := q) x B first rest 0 0 =
       giraudinResidueMatrix (q := q) x B first rest' 0 0 := by
   simp only [giraudinResidueMatrix_apply, giraudinSampleDigits, show (0 : Fin 3) ≠ 2 by decide,
@@ -81,19 +81,19 @@ lemma giraudinResidueMatrix_pivot_eq {r M q : ℕ} [Fact r.Prime]
 /-- Prime-power Smith data actually exist for both reductions of the sample. -/
 theorem giraudin_prime_power_sample_data {r B₂ M : ℕ} [Fact r.Prime] [Fact B₂.Prime]
     (hrB : r < B₂) (hM : 0 < M) (x : Fin 3 → GaloisField r 3) (hx : x 0 ≠ 0)
-    (u : Fin 3 → Fin 1260 → Fin M) :
+    (u : Fin 3 → Fin 540 → Fin M) :
     let A := giraudinSampleIntegerMatrix x ((r : ℤ) * B₂) u
-    Nonempty (PrimePowerData r 1260 (Matrix.transpose (matrixColumnResidues (r ^ 1260) A))) ∧
-    Nonempty (PrimePowerData B₂ 1259 (Matrix.transpose (matrixColumnResidues (B₂ ^ 1259) A))) := by
+    Nonempty (PrimePowerData r 540 (Matrix.transpose (matrixColumnResidues (r ^ 540) A))) ∧
+    Nonempty (PrimePowerData B₂ 539 (Matrix.transpose (matrixColumnResidues (B₂ ^ 539) A))) := by
   intro A
   constructor
   · apply PrimePowerData.nonempty_of_unit (Fact.out : r.Prime)
-    change IsUnit (giraudinResidueMatrix (q := r ^ 1260) x ((r : ℤ) * B₂)
+    change IsUnit (giraudinResidueMatrix (q := r ^ 540) x ((r : ℤ) * B₂)
       (u 0) (fun i t => u i.succ t) 0 0)
     rw [giraudinResidueMatrix_pivot_eq _ _ _ _ (fun _ _ => ⟨0, hM⟩)]
     exact giraudin_source_pivot_isUnit x (u 0) 0 hM (by decide) hx
   · apply PrimePowerData.nonempty_of_unit (Fact.out : B₂.Prime)
-    change IsUnit (giraudinResidueMatrix (q := B₂ ^ 1259) x ((r : ℤ) * B₂)
+    change IsUnit (giraudinResidueMatrix (q := B₂ ^ 539) x ((r : ℤ) * B₂)
       (u 0) (fun i t => u i.succ t) 0 0)
     rw [giraudinResidueMatrix_pivot_eq _ _ _ _ (fun _ _ => ⟨0, hM⟩)]
     exact giraudin_auxiliary_pivot_isUnit x (u 0) hM (by decide) hrB
@@ -130,38 +130,38 @@ private lemma smith_cast_exponents {p k : ℕ}
 /-- The actual orbit bound, with the `D` and `E` factors from the two Smith forms. -/
 theorem giraudin_sample_orbit_lower_bound {r B₂ M : ℕ} [Fact r.Prime] [Fact B₂.Prime]
     [NeZero (giraudinMainModulus r B₂)] (hrB : r < B₂)
-    (x : Fin 3 → GaloisField r 3) (u : Fin 3 → Fin 1260 → Fin M)
-    (a : PrimePowerData r 1260 (Matrix.transpose (matrixColumnResidues (r ^ 1260)
+    (x : Fin 3 → GaloisField r 3) (u : Fin 3 → Fin 540 → Fin M)
+    (a : PrimePowerData r 540 (Matrix.transpose (matrixColumnResidues (r ^ 540)
       (giraudinSampleIntegerMatrix x ((r : ℤ) * B₂) u))))
-    (b : PrimePowerData B₂ 1259 (Matrix.transpose (matrixColumnResidues (B₂ ^ 1259)
+    (b : PrimePowerData B₂ 539 (Matrix.transpose (matrixColumnResidues (B₂ ^ 539)
       (giraudinSampleIntegerMatrix x ((r : ℤ) * B₂) u)))) :
     (21 / 64 : ℝ)^2 * (giraudinMainModulus r B₂ : ℝ)^8 /
       (((r ^ a.b * B₂ ^ b.b : ℕ) : ℝ)^3 * ((r ^ a.e * B₂ ^ b.e : ℕ) : ℝ)^2) ≤
       ((orbitFinset (MainGroup (giraudinMainModulus r B₂)) (giraudinSampleResidues B₂ x u)).card : ℝ) := by
   have hr : r.Prime := Fact.out
   have hB : B₂.Prime := Fact.out
-  let hc := Nat.coprime_pow_primes 1260 1259 hr hB hrB.ne
+  let hc := Nat.coprime_pow_primes 540 539 hr hB hrB.ne
   let A := giraudinSampleIntegerMatrix x ((r : ℤ) * B₂) u
-  let C := matrixColumnResidues (r ^ 1260 * B₂ ^ 1259) A
-  have ha : projectCols (crtLeft hc) C = matrixColumnResidues (r ^ 1260) A :=
+  let C := matrixColumnResidues (r ^ 540 * B₂ ^ 539) A
+  have ha : projectCols (crtLeft hc) C = matrixColumnResidues (r ^ 540) A :=
     projectCols_matrixColumnResidues _ A
-  have hb : projectCols (crtRight hc) C = matrixColumnResidues (B₂ ^ 1259) A :=
+  have hb : projectCols (crtRight hc) C = matrixColumnResidues (B₂ ^ 539) A :=
     projectCols_matrixColumnResidues _ A
-  let a' : PrimePowerData r 1260 (Matrix.transpose (projectCols (crtLeft hc) C)) :=
+  let a' : PrimePowerData r 540 (Matrix.transpose (projectCols (crtLeft hc) C)) :=
     (congrArg Matrix.transpose ha).symm ▸ a
-  let b' : PrimePowerData B₂ 1259 (Matrix.transpose (projectCols (crtRight hc) C)) :=
+  let b' : PrimePowerData B₂ 539 (Matrix.transpose (projectCols (crtRight hc) C)) :=
     (congrArg Matrix.transpose hb).symm ▸ b
   have h₁ : a'.b = a.b ∧ a'.e = a.e := smith_cast_exponents (congrArg Matrix.transpose ha).symm a
   have h₂ : b'.b = b.b ∧ b'.e = b.e := smith_cast_exponents (congrArg Matrix.transpose hb).symm b
   have h := composite_smith_orbit_lower_bound hr hB (by decide) (by decide) hc C a' b'
   rw [h₁.1, h₁.2, h₂.1, h₂.2] at h
-  let : NeZero (r ^ 1260 * B₂ ^ 1259) := ⟨mul_ne_zero (pow_ne_zero _ hr.ne_zero) (pow_ne_zero _ hB.ne_zero)⟩
+  let : NeZero (r ^ 540 * B₂ ^ 539) := ⟨mul_ne_zero (pow_ne_zero _ hr.ne_zero) (pow_ne_zero _ hB.ne_zero)⟩
   have hcard := matrixColumnResidues_orbit_card_congr (giraudin_main_modulus_factor r B₂) A
   change (21 / 64 : ℝ)^2 * (giraudinMainModulus r B₂ : ℝ)^8 /
       (((r ^ a.b * B₂ ^ b.b : ℕ) : ℝ)^3 * ((r ^ a.e * B₂ ^ b.e : ℕ) : ℝ)^2) ≤
       ((orbitFinset _ (matrixColumnResidues _ A)).card : ℝ)
   rw [hcard]
-  have hm : (giraudinMainModulus r B₂ : ℝ) = ((r ^ 1260 * B₂ ^ 1259 : ℕ) : ℝ) :=
+  have hm : (giraudinMainModulus r B₂ : ℝ) = ((r ^ 540 * B₂ ^ 539 : ℕ) : ℝ) :=
     congrArg (fun n : ℕ => (n : ℝ)) (giraudin_main_modulus_factor r B₂)
   rw [hm]
   exact h
@@ -170,20 +170,20 @@ theorem giraudin_sample_orbit_lower_bound {r B₂ M : ℕ} [Fact r.Prime] [Fact 
 used in the checked Corollary 3.4. -/
 theorem giraudin_smith_divisor_le_moment_weight {r B₂ : ℕ} (hr : r.Prime) (hB : B₂.Prime)
     (A : Matrix (Fin 3) (Fin 3) ℤ)
-    (a : PrimePowerData r 1260 (Matrix.transpose (matrixColumnResidues (r ^ 1260) A)))
-    (b : PrimePowerData B₂ 1259 (Matrix.transpose (matrixColumnResidues (B₂ ^ 1259) A))) :
+    (a : PrimePowerData r 540 (Matrix.transpose (matrixColumnResidues (r ^ 540) A)))
+    (b : PrimePowerData B₂ 539 (Matrix.transpose (matrixColumnResidues (B₂ ^ 539) A))) :
     ((r ^ a.b * B₂ ^ b.b : ℕ) : ℝ) ≤
-      (∑ i ∈ Finset.range 1261, if i ≤ integerMatrixMinorDepth r 1260 A then (r : ℝ)^i else 0) *
-      (∑ j ∈ Finset.range 1260, if j ≤ integerMatrixMinorDepth B₂ 1260 A then (B₂ : ℝ)^j else 0) := by
+      (∑ i ∈ Finset.range 541, if i ≤ integerMatrixMinorDepth r 540 A then (r : ℝ)^i else 0) *
+      (∑ j ∈ Finset.range 540, if j ≤ integerMatrixMinorDepth B₂ 540 A then (B₂ : ℝ)^j else 0) := by
   have ha := smith_b_le_integer_minor_depth hr A le_rfl a
-  have hb := smith_b_le_integer_minor_depth hB A (by decide : 1259 ≤ 1260) b
+  have hb := smith_b_le_integer_minor_depth hB A (by decide : 539 ≤ 540) b
   simp only [Nat.cast_mul, Nat.cast_pow]
   apply mul_le_mul _ _ (by positivity) (by positivity)
   · simpa only [ite_eq_left ha] using
-      Finset.single_le_sum (f := fun i => if i ≤ integerMatrixMinorDepth r 1260 A then (r : ℝ)^i else 0)
+      Finset.single_le_sum (f := fun i => if i ≤ integerMatrixMinorDepth r 540 A then (r : ℝ)^i else 0)
         (fun i _ => by split_ifs <;> positivity) (Finset.mem_range.mpr (Nat.lt_succ_of_le a.b_le_k))
   · simpa only [ite_eq_left hb] using
-      Finset.single_le_sum (f := fun j => if j ≤ integerMatrixMinorDepth B₂ 1260 A then (B₂ : ℝ)^j else 0)
+      Finset.single_le_sum (f := fun j => if j ≤ integerMatrixMinorDepth B₂ 540 A then (B₂ : ℝ)^j else 0)
         (fun j _ => by split_ifs <;> positivity) (Finset.mem_range.mpr (Nat.lt_succ_of_le b.b_le_k))
 
 end

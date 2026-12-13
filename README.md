@@ -1,31 +1,30 @@
-# Heilbronn triangle lower bound: every rational saving below `2/75556`
+# Heilbronn triangle lower bound for every rational saving below 1/16178
 
-`Submission.lean` proves `Race.bound` at `η = 2305843009213693952/87110137202074930194211` (just below the limit `2/75556`; the previous formalized saving `4611686018427387904/714254471769520018650107` and `1/37779` are both strictly smaller) for the [Big O Speedrun Heilbronn triangle problem](https://bigospeedrun.com/other/heilbronn-triangle). There is a constant `c > 0` such that for every sufficiently large `n` there is a set of exactly `n` points in the unit square with every triangle on three distinct points having area at least `c · n^(-2+η)`. Lean checks (`Race.saving_improves`) that `1/37779` (pompompur-in #350) is strictly smaller.
+`Submission.lean` proves `Race.bound` at `η = 2305843009213693952/37303928203059140787811`. For all sufficiently large n, there exist n points in the unit square such that every triangle has area at least `c n^(-2+η)` for a fixed `c > 0`. The theorem `Race.saving_improves` compares this rational with 1/37779. The family theorem `Heilbronn.Giraudin.giraudin_bound_of_lt` covers every rational `0 ≤ η < 1/16178`. The endpoint is open in this argument.
 
-`Heilbronn.Giraudin.giraudin_bound_of_lt` proves the same claim for every rational `0 ≤ η < 2/75556` (that is, `η < 1/37778`). It chooses the sample-size parameter `γ = 75555η/(2−η)`, uses the fact that the normalized deletion budget tends to zero for `γ < 1`, and interpolates at saving `2γ/(75555+γ)`. The limiting exponent itself is not claimed.
+## Shortening the digit window
+
+Write `V(x,y,z) = (y-x)(z-x)(z-y)`. The first two digits produce `V(x,y,z) V(x^p,y^p,z^p)`, invariant under all permutations. Hence the six determinant terms alternate the last factor alone. The alternating sum of `-6 X²Y` is `6 V(X,Y,Z)`. Taking `X=x^(p²)` and likewise for Y and Z gives six times the norm of V. The cubic trace gives the original coefficient `18 Norm(V)`.
+
+`Submission/DigitDesign.lean` implements this monomial with four entries. The triples below list exponent, height and signed coefficient.
+
+| Row | Options |
+| --- | --- |
+| 1 | `(2,0,1)` |
+| 2 | `(1,1,6)` |
+| 3 | `(2,0,-1)`, `(0,1,-1)` |
+
+Only the second option in row 3 can reach total height two. The height-zero entries are preserved. The control term in row 2 cannot contribute since rows 1 and 3 together reach at most height one. `alternate_top_monomial` in `Submission/GiraudinRows.lean` proves the alternation identity.
+
+The target position falls to `4 + 5·5 + 30·5 + 180·2 = 539`, giving a window of 540 positions. With `B ≍ r⁶`, `h = r B^539`, `q ≍ h⁶`, lift multiplicity `r³` and cutoff `τ ≍ B^539`, the sample size exponent is `γ + 32355`. The saving `2γ/(γ+32355)` tends to `1/16178` as γ increases to one.
 
 ## Credits
 
-This is a modified version of Max Petersen's (mvp593) Lean formalization of David Niedbala Giraudin's [*A composite modulus and Frobenius digits in the Heilbronn triangle construction*](https://hexagonmath.org/pdf/2611.00095v1), from mvp593/math (Apache-2.0). Almost all of the proof is theirs. It reuses parts of [OpenAI's Lean development](https://github.com/openai/math/tree/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Geometry/HeilbronnTriangle) and a coefficient-bound lemma from Ivan Blinov's Lean work. See `NOTICE` for source credits. `Submission/HeilbronnStatement.lean` is copied unchanged from the verifier.
-
-## What changed
-
-The deletion argument bounds the probability that two sampled lifts are proportional, that is, lie on one ray through the origin. Two changes sharpen this bound.
-
-1. **Slab-cap factor.** Each lift has conditional mass exactly `1/(s·L³)`, where `s` is the slab-cap size; the earlier proof used only `1/L³`. The slab law's `q² ≤ 2000·(2h)²·s` turns the `1/s` into `8000·h²/q²`.
-2. **Ray partners counted by residue classes.** Fix a sample point `z`. The other lifts on its ray are integer multiples of one direction vector, so each is fixed by its third coordinate `t`. For each latent label, `t` lies in at most 2 residue classes mod `h·q`:
-   * mod `h`, the label fixes the residue of the whole point, so `t` is fixed;
-   * mod `q`, the ray's residues lie on a line through 0, which meets the slab cap in at most 2 points.
-
-   The interval `[N, 2N)` with `N = L·h·q` holds at most `L` values of `t` in each class (`GiraudinRayPartners.lean`). So one ray carries mass at most `2(L+1)/(s·L³)`, and the pair probability is at most `32000·h²/(q²·L²)`, independent of `N`.
-
-With these, the lift multiplicity shrinks from Max Petersen's `r^3358·b^3358·q³` to `r³`. The size exponent drops from `γ + 619515/2` to `γ + 75555`, and the limit saving rises from `4/619517` to `2/75556 = 1/37778`. An intermediate version with only change 1 reached `2/158659`.
-
-New file: `Submission/GiraudinRayPartners.lean`. Modified files: `Submission.lean` and, under `Submission/`, `GiraudinPairCount`, `GiraudinSampleLaw`, `GiraudinScales`, `GiraudinConfiguration`, `GiraudinCardinality`, `Interpolation`, `GiraudinFamily` and `EncodingIdentity`.
+This work extends Max Petersen's (@mvp593) Lean formalization of David Niedbala Giraudin's [composite modulus and Frobenius digit construction](https://hexagonmath.org/pdf/2611.00095v1). It incorporates [pompompur-in's ray-partner counting improvement](https://github.com/bigospeedrun/verifier/issues/350), retaining the slab-cap mass and counting ray partners by residue classes. It reuses parts of [OpenAI's Lean development](https://github.com/openai/math/tree/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Geometry/HeilbronnTriangle) and a coefficient bound from Ivan Blinov. See `NOTICE` for details. The problem statement is unchanged from the verifier.
 
 ## Rebuild
 
-With the pinned Lean 4.34.1 toolchain and Mathlib revision:
+With the pinned Lean 4.34.1 toolchain and Mathlib revision, run
 
 ```sh
 lake exe cache get

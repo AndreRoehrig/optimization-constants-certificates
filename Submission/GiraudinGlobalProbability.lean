@@ -17,14 +17,14 @@ position matrix. -/
 theorem giraudin_residue_matrix_at_source_prime_zero
     {p M : ℕ} [Fact p.Prime] (x : Fin 3 → GaloisField p 3)
     (B : ℤ) (hB : (p : ℤ) ∣ B)
-    (first : Fin 1260 → Fin M) (rest : Fin 2 → Fin 1260 → Fin M) :
+    (first : Fin 540 → Fin M) (rest : Fin 2 → Fin 540 → Fin M) :
     ∀ i j : Fin 3,
       giraudinResidueMatrix (q := p) x B first rest i j =
         (sourcePositionPolynomialMatrix p x i j).coeff 0 := by
   intro i j
   rw [giraudinResidueMatrix_apply]
   obtain ⟨c, rfl⟩ := hB
-  have hdigits : ∀ v < 1260,
+  have hdigits : ∀ v < 540,
       (giraudinSampleDigits x (giraudinJoinFirst first rest) i j v : ZMod p) =
         (sourcePositionPolynomialMatrix p x i j).coeff v := by
     intro v hv
@@ -78,18 +78,18 @@ uniform sample-space cardinality. -/
 theorem giraudin_actual_mixed_three_column_probability_le_of_nonzero_first
     {p q M K j ell B₂ : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) (hx : x 0 ≠ 0)
-    (hwidth : p * M < q) (hj : 0 < j) (hphase : j + ell ≤ 1260)
+    (hwidth : p * M < q) (hj : 0 < j) (hphase : j + ell ≤ 540)
     (hK : 1262 ≤ K) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
-    let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun u =>
+    let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
       giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ)
         (u 0) (fun i t => u i.succ t) ∧
       giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x
         (u 0) (fun i t => u i.succ t)
     letI : DecidablePred Event := Classical.decPred _
-    (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^3780 ≤
+    (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^1620 ≤
       (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
   classical
-  let Event : (Fin 3 → Fin 1260 → Fin M) → Prop := fun u =>
+  let Event : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
     giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ)
       (u 0) (fun i t => u i.succ t) ∧
     giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x
@@ -98,17 +98,17 @@ theorem giraudin_actual_mixed_three_column_probability_le_of_nonzero_first
   have hcount := giraudin_actual_mixed_three_column_card_le_of_nonzero_first
     x hM hx hwidth hj hphase hK hdiv hB
   have hcountQ : (Fintype.card {u // Event u} : ℚ) ≤
-      (M : ℚ)^1260 * (((M / p : ℕ) : ℚ)^(2 * ell) *
-        (M : ℚ)^(2 * (1260 - (j + ell)))) := by
+      (M : ℚ)^540 * (((M / p : ℕ) : ℚ)^(2 * ell) *
+        (M : ℚ)^(2 * (540 - (j + ell)))) := by
     exact_mod_cast hcount
-  have hden : 0 < (M : ℚ)^3780 := by positivity
+  have hden : 0 < (M : ℚ)^1620 := by positivity
   rw [div_le_iff₀ hden]
   calc
     (Fintype.card {u // Event u} : ℚ) ≤
-        (M : ℚ)^1260 * (((M / p : ℕ) : ℚ)^(2 * ell) *
-          (M : ℚ)^(2 * (1260 - (j + ell)))) := hcountQ
+        (M : ℚ)^540 * (((M / p : ℕ) : ℚ)^(2 * ell) *
+          (M : ℚ)^(2 * (540 - (j + ell)))) := hcountQ
     _ = ((1 / (M : ℚ))^(2 * j) *
-        (1 / (p : ℚ))^(2 * ell)) * (M : ℚ)^3780 := by
+        (1 / (p : ℚ))^(2 * ell)) * (M : ℚ)^1620 := by
       have hpQ : (0 : ℚ) < p := Nat.cast_pos.mpr (Fact.out : Nat.Prime p).pos
       have hdivQ : ((M / p : ℕ) : ℚ) * (p : ℚ) = (M : ℚ) := by
         exact_mod_cast (Nat.div_mul_cancel hdiv)
@@ -119,7 +119,7 @@ theorem giraudin_actual_mixed_three_column_probability_le_of_nonzero_first
       rw [div_pow, div_pow]
       field_simp
       rw [← pow_add]
-      have hexp : 2 * ell + 2 * (1260 - (j + ell)) + 2 * j = 2520 := by omega
+      have hexp : 2 * ell + 2 * (540 - (j + ell)) + 2 * j = 1080 := by omega
       rw [← pow_add, hexp]
       have hpPow : (p : ℚ)^(2 * ell) ≠ 0 := by positivity
       have hcancel : (p : ℚ)^(2 * ell) * (1 / (p : ℚ))^(2 * ell) = 1 := by
@@ -134,26 +134,26 @@ theorem giraudin_actual_mixed_three_column_probability_le_of_nonzero_first
 actually define the two prime-power divisibility tails. -/
 def giraudinActualIntegerMixedMinorEvent {p q M K j : ℕ}
     [Fact p.Prime] [Fact q.Prime] (x : Fin 3 → GaloisField p 3)
-    (B₂ : ℕ) (u : Fin 3 → Fin 1260 → Fin M) : Prop :=
+    (B₂ : ℕ) (u : Fin 3 → Fin 540 → Fin M) : Prop :=
   ((∀ r s a b, r ≠ s → a ≠ b →
     (p ^ K : ℤ) ∣
-      (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+      (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
         (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) r a *
-       integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+       integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
         (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) s b -
-       integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+       integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
         (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) r b *
-       integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+       integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
         (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) s a)) ∧
   (∀ r s a b, r ≠ s → a ≠ b →
     (q ^ j : ℤ) ∣
-      (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+      (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) r a *
-       integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+       integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) s b -
-       integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+       integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) r b *
-       integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+       integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
         (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) s a)))
 
 /-- The globally averaged mixed bound also holds for the integer-minor event.
@@ -162,20 +162,20 @@ checked reduction/converse lemmas in `GiraudinLift`. -/
 theorem giraudin_actual_mixed_integer_minor_probability_le_of_nonzero_first
     {p q M K j ell B₂ : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hM : 0 < M) (hx : x 0 ≠ 0)
-    (hwidth : p * M < q) (hj : 0 < j) (hphase : j + ell ≤ 1260)
+    (hwidth : p * M < q) (hj : 0 < j) (hphase : j + ell ≤ 540)
     (hK : 1262 ≤ K) (hdiv : p ∣ M) (hB : ¬ p ∣ B₂) :
     let Event := giraudinActualIntegerMixedMinorEvent x B₂
       (p := p) (q := q) (M := M) (K := K) (j := j)
     letI : DecidablePred Event := Classical.decPred _;
-    (Fintype.card {u : Fin 3 → Fin 1260 → Fin M // Event u} : ℚ) /
-      (M : ℚ)^3780 ≤ (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
+    (Fintype.card {u : Fin 3 → Fin 540 → Fin M // Event u} : ℚ) /
+      (M : ℚ)^1620 ≤ (1 / (M : ℚ))^(2 * j) * (1 / (p : ℚ))^(2 * ell) := by
   classical
-  let ModEvent : (Fin 3 → Fin 1260 → Fin M) → Prop := fun u =>
+  let ModEvent : (Fin 3 → Fin 540 → Fin M) → Prop := fun u =>
     giraudinSourceMinorEvent (p := p) (M := M) (K := K) x (B₂ : ℤ)
       (u 0) (fun i t => u i.succ t) ∧
     giraudinAuxiliaryMinorEvent (p := p) (q := q) (M := M) (j := j) x
       (u 0) (fun i t => u i.succ t)
-  let Event : (Fin 3 → Fin 1260 → Fin M) → Prop :=
+  let Event : (Fin 3 → Fin 540 → Fin M) → Prop :=
     giraudinActualIntegerMixedMinorEvent x B₂ (p := p) (q := q)
       (M := M) (K := K) (j := j)
   letI : DecidablePred ModEvent := Classical.decPred _
@@ -199,7 +199,7 @@ theorem giraudin_actual_mixed_integer_minor_probability_le_of_nonzero_first
     Fintype.card_congr (Equiv.subtypeEquiv (Equiv.refl _) (fun u => (hequiv u).symm))
   have hprob := giraudin_actual_mixed_three_column_probability_le_of_nonzero_first
     x hM hx hwidth hj hphase hK hdiv hB
-  change (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^3780 ≤ _
+  change (Fintype.card {u // Event u} : ℚ) / (M : ℚ)^1620 ≤ _
   rw [hcard]
   exact hprob
 
@@ -211,19 +211,19 @@ valuation level `ell` without changing its strong source event. -/
 theorem giraudin_integer_mixed_event_source_tail
     {p q M K j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (u : Fin 3 → Fin 1260 → Fin M) (hEvent :
+    (u : Fin 3 → Fin 540 → Fin M) (hEvent :
       giraudinActualIntegerMixedMinorEvent x B₂
         (p := p) (q := q) (M := M) (K := K) (j := j) u)
     (ell : ℕ) (hell : ell ≤ K) :
     (∀ r s a b, r ≠ s → a ≠ b →
       (p ^ ell : ℤ) ∣
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) r a *
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) s b -
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) r b *
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) s a)) := by
   have hpow : (p ^ ell : ℤ) ∣ (p ^ K : ℤ) := by
     refine ⟨(p : ℤ) ^ (K - ell), ?_⟩
@@ -240,7 +240,7 @@ Giraudin divisor-moment estimate. -/
 theorem giraudin_integer_mixed_event_source_rank_one_mod_prime
     {p q M K j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (u : Fin 3 → Fin 1260 → Fin M) (hEvent :
+    (u : Fin 3 → Fin 540 → Fin M) (hEvent :
       giraudinActualIntegerMixedMinorEvent x B₂
         (p := p) (q := q) (M := M) (K := K) (j := j) u)
     (hK : 1 ≤ K) :
@@ -261,13 +261,13 @@ theorem giraudin_integer_mixed_event_source_rank_one_mod_prime
       _ = (p : ℤ) * (p : ℤ) ^ (K - 1) := by simp
   have hdiv : ∀ r s a b, r ≠ s → a ≠ b →
       (p : ℤ) ∣
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) r a *
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) s b -
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) r b *
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * B₂)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * B₂)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) s a) := by
     intro r s a b hrs hab
     exact dvd_trans hpow (hEvent.1 r s a b hrs hab)
@@ -281,7 +281,7 @@ three source coordinates φ to agree. -/
 theorem giraudin_integer_mixed_event_forces_phi_eq
     {p q M K j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (hx : ∀ a, x a ≠ 0) (B₂ : ℕ)
-    (u : Fin 3 → Fin 1260 → Fin M)
+    (u : Fin 3 → Fin 540 → Fin M)
     (hEvent : giraudinActualIntegerMixedMinorEvent x B₂
       (p := p) (q := q) (M := M) (K := K) (j := j) u)
     (hK : 1 ≤ K) :
@@ -314,7 +314,7 @@ theorem giraudin_mixed_event_joint_label_support
     {p q M K j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (B₂ : ℕ) (hM : 0 < M) (hK : 1 ≤ K)
     [DecidablePred (fun z : (Fin 3 → NonzeroGaloisField3 p) ×
-        (Fin 3 → Fin 1260 → Fin M) =>
+        (Fin 3 → Fin 540 → Fin M) =>
       giraudinActualIntegerMixedMinorEvent (fun a => (z.1 a).1) B₂
         (p := p) (q := q) (M := M) (K := K) (j := j) z.2)]
     [DecidablePred (fun x : Fin 3 → NonzeroGaloisField3 p =>
@@ -322,7 +322,7 @@ theorem giraudin_mixed_event_joint_label_support
         Heilbronn.Encoding.galoisField3Phi p (x a).1 =
           Heilbronn.Encoding.galoisField3Phi p (x b).1)] :
     let Label := NonzeroGaloisField3 p
-    let Outcome := Fin 3 → Fin 1260 → Fin M
+    let Outcome := Fin 3 → Fin 540 → Fin M
     let Event : (Fin 3 → Label) → Outcome → Prop := fun x u =>
       giraudinActualIntegerMixedMinorEvent (fun a => (x a).1) B₂
         (p := p) (q := q) (M := M) (K := K) (j := j) u
@@ -336,7 +336,7 @@ theorem giraudin_mixed_event_joint_label_support
         (Fintype.card (Fin 3 → Label) : ℝ) := by
   classical
   let Label := NonzeroGaloisField3 p
-  let Outcome := Fin 3 → Fin 1260 → Fin M
+  let Outcome := Fin 3 → Fin 540 → Fin M
   let Event : (Fin 3 → Label) → Outcome → Prop := fun x u =>
     giraudinActualIntegerMixedMinorEvent (fun a => (x a).1) B₂
       (p := p) (q := q) (M := M) (K := K) (j := j) u
@@ -360,19 +360,19 @@ theorem giraudin_mixed_event_joint_probability_le
     {p q M K j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (B₂ : ℕ) (hM : 0 < M) (hK : 1 ≤ K)
     [DecidablePred (fun z : (Fin 3 → NonzeroGaloisField3 p) ×
-        (Fin 3 → Fin 1260 → Fin M) =>
+        (Fin 3 → Fin 540 → Fin M) =>
       giraudinActualIntegerMixedMinorEvent (fun a => (z.1 a).1) B₂
         (p := p) (q := q) (M := M) (K := K) (j := j) z.2)] :
     (Fintype.card {z : (Fin 3 → NonzeroGaloisField3 p) ×
-      (Fin 3 → Fin 1260 → Fin M) //
+      (Fin 3 → Fin 540 → Fin M) //
         giraudinActualIntegerMixedMinorEvent (fun a => (z.1 a).1) B₂
           (p := p) (q := q) (M := M) (K := K) (j := j) z.2} : ℝ) /
       ((Fintype.card (Fin 3 → NonzeroGaloisField3 p) : ℝ) *
-        Fintype.card (Fin 3 → Fin 1260 → Fin M)) ≤
+        Fintype.card (Fin 3 → Fin 540 → Fin M)) ≤
       ((p^2 : ℕ) : ℝ)^2 /
         (Fintype.card (NonzeroGaloisField3 p) : ℝ)^2 := by
   classical
-  letI : Nonempty (Fin 3 → Fin 1260 → Fin M) :=
+  letI : Nonempty (Fin 3 → Fin 540 → Fin M) :=
     ⟨fun _ _ => ⟨0, hM⟩⟩
   have hsupport := giraudin_mixed_event_joint_label_support
     (p := p) (q := q) (M := M) (K := K) (j := j) B₂ hM hK
@@ -420,7 +420,7 @@ auxiliary prime. -/
 theorem giraudin_integer_mixed_event_aux_rank_one_mod_prime
     {p q M K j : ℕ} [Fact p.Prime] [Fact q.Prime]
     (x : Fin 3 → GaloisField p 3) (B₂ : ℕ)
-    (u : Fin 3 → Fin 1260 → Fin M) (hEvent :
+    (u : Fin 3 → Fin 540 → Fin M) (hEvent :
       giraudinActualIntegerMixedMinorEvent x B₂
         (p := p) (q := q) (M := M) (K := K) (j := j) u)
     (hj : 1 ≤ j) :
@@ -441,13 +441,13 @@ theorem giraudin_integer_mixed_event_aux_rank_one_mod_prime
       _ = (q : ℤ) * (q : ℤ) ^ (j - 1) := by simp
   have hdiv : ∀ r s a b, r ≠ s → a ≠ b →
       (q : ℤ) ∣
-        (integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+        (integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) r a *
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) s b -
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) r b *
-         integerDigitEvaluationMatrix 1260 ((p : ℤ) * q)
+         integerDigitEvaluationMatrix 540 ((p : ℤ) * q)
           (giraudinSampleDigits x (giraudinJoinFirst (u 0) (fun i t => u i.succ t))) s a) := by
     intro r s a b hrs hab
     exact dvd_trans hpow (hEvent.2 r s a b hrs hab)

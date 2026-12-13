@@ -8,15 +8,15 @@ import Submission.GiraudinLift
 
 namespace Heilbronn.Giraudin
 
-/-- The source's exact row-three digit range at `k = 1260`. -/
-def giraudinRowWidth (r : ℕ) : ℕ := 4800 * 1260^2 * r^3
+/-- The source's exact row-three digit range at `k = 540`. -/
+def giraudinRowWidth (r : ℕ) : ℕ := 4800 * 540^2 * r^3
 
 /-- The source's prime-search threshold `Q = 600 k² r² M`. -/
 def giraudinPrimeSearchBound (r : ℕ) : ℕ :=
-  600 * 1260^2 * r^2 * giraudinRowWidth r
+  600 * 540^2 * r^2 * giraudinRowWidth r
 
 /-- The fixed coefficient in Giraudin's main-prime search interval. -/
-def giraudinPrimeConstant : ℕ := 600 * 1260^2 * 4800 * 1260^2
+def giraudinPrimeConstant : ℕ := 600 * 540^2 * 4800 * 540^2
 
 /-- The main-prime search bound is exactly a constant times `r^5`. -/
 theorem giraudinPrimeSearchBound_eq (r : ℕ) :
@@ -49,14 +49,14 @@ theorem exists_giraudin_auxiliary_prime (r : ℕ) (hr : 0 < r) :
   have hM : 0 < giraudinRowWidth r := by
     dsimp [giraudinRowWidth]
     positivity
-  have hfactor : 2 ≤ 600 * 1260^2 * r := by omega
+  have hfactor : 2 ≤ 600 * 540^2 * r := by omega
   have hQfactor : giraudinPrimeSearchBound r =
-      (600 * 1260^2 * r) * (r * giraudinRowWidth r) := by
+      (600 * 540^2 * r) * (r * giraudinRowWidth r) := by
     unfold giraudinPrimeSearchBound
     rw [giraudinRowWidth]
     ring
   have hprod : r * giraudinRowWidth r <
-      (600 * 1260^2 * r) * (r * giraudinRowWidth r) := by
+      (600 * 540^2 * r) * (r * giraudinRowWidth r) := by
     have hA : 0 < r * giraudinRowWidth r := Nat.mul_pos hr hM
     have hA2 : r * giraudinRowWidth r < 2 * (r * giraudinRowWidth r) := by omega
     exact lt_of_lt_of_le hA2 (Nat.mul_le_mul_right _ hfactor)
@@ -70,31 +70,31 @@ choice `M = 4800·1260²·r³` and `B = r B₂`. -/
 theorem giraudin_parameter_bounds (r q : ℕ) (hr : 0 < r)
     (hlo : giraudinPrimeSearchBound r < q)
     (hhi : q ≤ 2 * giraudinPrimeSearchBound r) :
-    100 * (6 * (1260 : ℤ)^2 * (r : ℤ)^3 *
+    100 * (6 * (540 : ℤ)^2 * (r : ℤ)^3 *
       (giraudinRowWidth r : ℤ)) ≤ (r : ℤ) * q - 1 ∧
     2 * (q : ℤ) * r ≤ (giraudinRowWidth r : ℤ)^2 := by
-  have hQ : 600 * (1260 : ℤ)^2 * (r : ℤ)^2 *
+  have hQ : 600 * (540 : ℤ)^2 * (r : ℤ)^2 *
       (giraudinRowWidth r : ℤ) < (q : ℤ) := by
     have h := hlo
     simp [giraudinPrimeSearchBound] at h
     exact_mod_cast h
   have hQupper : (q : ℤ) ≤
-      1200 * (1260 : ℤ)^2 * (r : ℤ)^2 *
+      1200 * (540 : ℤ)^2 * (r : ℤ)^2 *
         (giraudinRowWidth r : ℤ) := by
-    have hnat : q ≤ 1200 * 1260^2 * r^2 * giraudinRowWidth r := by
+    have hnat : q ≤ 1200 * 540^2 * r^2 * giraudinRowWidth r := by
       have h := hhi
       simp [giraudinPrimeSearchBound, giraudinRowWidth] at h ⊢
       nlinarith [h]
     exact_mod_cast hnat
   have hM : (giraudinRowWidth r : ℤ) =
-      4800 * (1260 : ℤ)^2 * (r : ℤ)^3 := by
+      4800 * (540 : ℤ)^2 * (r : ℤ)^3 := by
     simp [giraudinRowWidth]
   have hrz : 0 < (r : ℤ) := by exact_mod_cast hr
   have hbase := CompositeWindow.giraudin_base_bound
-    (k := 1260) (r := (r : ℤ)) (M := (giraudinRowWidth r : ℤ))
+    (k := 540) (r := (r : ℤ)) (M := (giraudinRowWidth r : ℤ))
     (B₂ := (q : ℤ)) (B := (r : ℤ) * q) hrz hQ rfl
   have htheta := CompositeWindow.giraudin_theta_bound
-    (k := 1260) (r := (r : ℤ)) (M := (giraudinRowWidth r : ℤ))
+    (k := 540) (r := (r : ℤ)) (M := (giraudinRowWidth r : ℤ))
     (B₂ := (q : ℤ)) hrz hM hQupper
   exact ⟨by simpa using hbase, htheta⟩
 
@@ -305,35 +305,35 @@ theorem giraudin_mixed_tail_weight_index_identity (r q M j s : ℕ) :
   rw [hindex]
   ring
 
-/-- For one auxiliary depth, the actual mixed-tail weights over all 1261
+/-- For one auxiliary depth, the actual mixed-tail weights over all 541
 source levels are bounded by the initial and reciprocal-prime sums in the
 source's divisor-moment estimate. -/
-theorem giraudin_actual_tail_inner_sum_bound (r q M j : ℕ) (hj : j < 1260)
+theorem giraudin_actual_tail_inner_sum_bound (r q M j : ℕ) (hj : j < 540)
     (hr : 0 < r) :
-    (∑ i ∈ Finset.range 1261,
+    (∑ i ∈ Finset.range 541,
       (r : ℝ)^i * ((q : ℝ) / (M : ℝ)^2)^j *
         (1 / (r : ℝ))^(2 * (i - j - 1))) ≤
       ((q : ℝ) / (M : ℝ)^2)^j *
         (1 + (∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1)) +
-          ∑ s ∈ Finset.range 1260,
+          ∑ s ∈ Finset.range 540,
             (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1))) := by
   let a : ℝ := ((q : ℝ) / (M : ℝ)^2)^j
   let f : ℕ → ℝ := fun i => (r : ℝ)^i * a *
     (1 / (r : ℝ))^(2 * (i - j - 1))
-  have hsplit := giraudin_moment_range_index_split f j 1261 (by omega)
+  have hsplit := giraudin_moment_range_index_split f j 541 (by omega)
   have hzero : f 0 = a := by
     simp [f]
   have hinitial : ∀ i < j + 1, f (i + 1) = a * (r : ℝ)^(i + 1) := by
     intro i hi
     have hexp : (i + 1) - j - 1 = 0 := by omega
     simp [f, hexp, mul_comm]
-  have htailCount : 1261 - (j + 2) ≤ 1260 := by omega
+  have htailCount : 541 - (j + 2) ≤ 540 := by omega
   have hqreal : 0 ≤ (q : ℝ) := by exact_mod_cast Nat.zero_le q
   have ha : 0 ≤ a := pow_nonneg
     (div_nonneg hqreal (sq_nonneg (M : ℝ))) j
   have htail :
-      (∑ s ∈ Finset.range (1261 - (j + 2)), f (j + 2 + s)) ≤
-        a * ∑ s ∈ Finset.range 1260,
+      (∑ s ∈ Finset.range (541 - (j + 2)), f (j + 2 + s)) ≤
+        a * ∑ s ∈ Finset.range 540,
           (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1)) := by
     have heq : ∀ s, f (j + 2 + s) = a *
         ((r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1))) := by
@@ -344,14 +344,14 @@ theorem giraudin_actual_tail_inner_sum_bound (r q M j : ℕ) (hj : j < 1260)
       rw [hindex]
       ring
     calc
-      _ = a * ∑ s ∈ Finset.range (1261 - (j + 2)),
+      _ = a * ∑ s ∈ Finset.range (541 - (j + 2)),
           (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1)) := by
         simp_rw [heq]
         rw [Finset.mul_sum]
-      _ ≤ a * ∑ s ∈ Finset.range 1260,
+      _ ≤ a * ∑ s ∈ Finset.range 540,
           (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1)) := by
         apply mul_le_mul_of_nonneg_left _ ha
-        rw [show 1260 = (1261 - (j + 2)) + (1260 - (1261 - (j + 2))) by omega,
+        rw [show 540 = (541 - (j + 2)) + (540 - (541 - (j + 2))) by omega,
           Finset.sum_range_add]
         simp only [le_add_iff_nonneg_right]
         apply Finset.sum_nonneg
@@ -371,61 +371,61 @@ theorem giraudin_actual_tail_inner_sum_bound (r q M j : ℕ) (hj : j < 1260)
   rw [hsplit, hzero]
   calc
     a + (∑ i ∈ Finset.range (j + 1), f (i + 1)) +
-        (∑ s ∈ Finset.range (1261 - (j + 2)), f (j + 2 + s)) ≤
+        (∑ s ∈ Finset.range (541 - (j + 2)), f (j + 2 + s)) ≤
       a + a * ∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1) +
-        a * ∑ s ∈ Finset.range 1260,
+        a * ∑ s ∈ Finset.range 540,
           (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1)) := by
       linarith
     _ = a * (1 + (∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1)) +
-        ∑ s ∈ Finset.range 1260,
+        ∑ s ∈ Finset.range 540,
           (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1))) := by ring
 
-/-- Combining the fixed-depth actual-tail estimate over all 1260 auxiliary
+/-- Combining the fixed-depth actual-tail estimate over all 540 auxiliary
 levels gives the exact arithmetic expression bounded by the source's
 `2 + 6r` estimate. -/
 theorem giraudin_actual_tail_double_sum_bound (r q M : ℕ)
     (hr : 2 ≤ r) (hM : 0 < M)
-    (hgeom : ∑ j ∈ Finset.range 1260,
+    (hgeom : ∑ j ∈ Finset.range 540,
       (((r : ℝ) * q) / (M : ℝ)^2)^j ≤ 2) :
-    (∑ j ∈ Finset.range 1260,
-      ∑ i ∈ Finset.range 1261,
+    (∑ j ∈ Finset.range 540,
+      ∑ i ∈ Finset.range 541,
         (r : ℝ)^i * ((q : ℝ) / (M : ℝ)^2)^j *
           (1 / (r : ℝ))^(2 * (i - j - 1))) ≤
       2 + 6 * (r : ℝ) := by
   have hrpos : 0 < r := by omega
   have hsum :
-      (∑ j ∈ Finset.range 1260,
-        ∑ i ∈ Finset.range 1261,
+      (∑ j ∈ Finset.range 540,
+        ∑ i ∈ Finset.range 541,
           (r : ℝ)^i * ((q : ℝ) / (M : ℝ)^2)^j *
             (1 / (r : ℝ))^(2 * (i - j - 1))) ≤
-        ∑ j ∈ Finset.range 1260,
+        ∑ j ∈ Finset.range 540,
           ((q : ℝ) / (M : ℝ)^2)^j *
             (1 + (∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1)) +
-              ∑ s ∈ Finset.range 1260,
+              ∑ s ∈ Finset.range 540,
                 (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1))) := by
     apply Finset.sum_le_sum
     intro j hj
     exact giraudin_actual_tail_inner_sum_bound r q M j
       (Finset.mem_range.mp hj) hrpos
-  have hbase := giraudin_moment_initial_series_bound r q M 1260 hr hM hgeom
+  have hbase := giraudin_moment_initial_series_bound r q M 540 hr hM hgeom
   have hqnonneg : 0 ≤ (q : ℝ) := by exact_mod_cast Nat.zero_le q
   have hMnonneg : 0 ≤ (M : ℝ) := by positivity
   have hratio_nonneg : 0 ≤ (q : ℝ) / (M : ℝ)^2 :=
     div_nonneg hqnonneg (sq_nonneg (M : ℝ))
   have hfinite :
-      (∑ j ∈ Finset.range 1260, ((q : ℝ) / (M : ℝ)^2)^j *
+      (∑ j ∈ Finset.range 540, ((q : ℝ) / (M : ℝ)^2)^j *
         ((∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1)) +
-          ∑ s ∈ Finset.range 1260,
+          ∑ s ∈ Finset.range 540,
             (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1)))) ≤
         6 * (r : ℝ) := by
-    have hterm : ∀ j ∈ Finset.range 1260,
+    have hterm : ∀ j ∈ Finset.range 540,
         ((q : ℝ) / (M : ℝ)^2)^j *
           ((∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1)) +
-            ∑ s ∈ Finset.range 1260,
+            ∑ s ∈ Finset.range 540,
               (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1))) ≤
           3 * (r : ℝ) * (((r : ℝ) * q) / (M : ℝ)^2)^j := by
       intro j hj
-      have hi := giraudin_moment_inner_sum_le r j 1260 hr
+      have hi := giraudin_moment_inner_sum_le r j 540 hr
       have hfactor := giraudin_moment_weight_identity
         (r : ℝ) (q : ℝ) (M : ℝ) j
       calc
@@ -436,60 +436,60 @@ theorem giraudin_actual_tail_double_sum_bound (r q M : ℕ)
           rw [hfactor]
           ring
     calc
-      _ ≤ ∑ j ∈ Finset.range 1260,
+      _ ≤ ∑ j ∈ Finset.range 540,
           3 * (r : ℝ) * (((r : ℝ) * q) / (M : ℝ)^2)^j := by
         apply Finset.sum_le_sum
         intro j hj
         exact hterm j hj
       _ = 3 * (r : ℝ) *
-          ∑ j ∈ Finset.range 1260, (((r : ℝ) * q) / (M : ℝ)^2)^j := by
+          ∑ j ∈ Finset.range 540, (((r : ℝ) * q) / (M : ℝ)^2)^j := by
         rw [Finset.mul_sum]
       _ ≤ 6 * (r : ℝ) := by
         have hmul := mul_le_mul_of_nonneg_left hgeom
           (by positivity : 0 ≤ 3 * (r : ℝ))
         nlinarith
   have hrewrite :
-      (∑ j ∈ Finset.range 1260,
+      (∑ j ∈ Finset.range 540,
         ((q : ℝ) / (M : ℝ)^2)^j *
           (1 + (∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1)) +
-            ∑ s ∈ Finset.range 1260,
+            ∑ s ∈ Finset.range 540,
               (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1)))) =
-      (∑ j ∈ Finset.range 1260, ((q : ℝ) / (M : ℝ)^2)^j) +
-        ∑ j ∈ Finset.range 1260, ((q : ℝ) / (M : ℝ)^2)^j *
+      (∑ j ∈ Finset.range 540, ((q : ℝ) / (M : ℝ)^2)^j) +
+        ∑ j ∈ Finset.range 540, ((q : ℝ) / (M : ℝ)^2)^j *
           ((∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1)) +
-            ∑ s ∈ Finset.range 1260,
+            ∑ s ∈ Finset.range 540,
               (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1))) := by
     let a : ℕ → ℝ := fun j => ((q : ℝ) / (M : ℝ)^2)^j
     let X : ℕ → ℝ := fun j =>
       ∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1)
     let Y : ℕ → ℝ := fun j =>
-      ∑ s ∈ Finset.range 1260,
+      ∑ s ∈ Finset.range 540,
         (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1))
-    change (∑ j ∈ Finset.range 1260, a j * (1 + X j + Y j)) =
-      (∑ j ∈ Finset.range 1260, a j) +
-        ∑ j ∈ Finset.range 1260, a j * (X j + Y j)
+    change (∑ j ∈ Finset.range 540, a j * (1 + X j + Y j)) =
+      (∑ j ∈ Finset.range 540, a j) +
+        ∑ j ∈ Finset.range 540, a j * (X j + Y j)
     calc
-      _ = ∑ j ∈ Finset.range 1260,
+      _ = ∑ j ∈ Finset.range 540,
           (a j + (a j * X j + a j * Y j)) := by
         apply Finset.sum_congr rfl
         intro j hj
         ring
-      _ = (∑ j ∈ Finset.range 1260, a j) +
-          ∑ j ∈ Finset.range 1260, (a j * X j + a j * Y j) :=
+      _ = (∑ j ∈ Finset.range 540, a j) +
+          ∑ j ∈ Finset.range 540, (a j * X j + a j * Y j) :=
         Finset.sum_add_distrib
       _ = _ := by
         have hsum :
-            (∑ j ∈ Finset.range 1260, (a j * X j + a j * Y j)) =
-              ∑ j ∈ Finset.range 1260, a j * (X j + Y j) := by
+            (∑ j ∈ Finset.range 540, (a j * X j + a j * Y j)) =
+              ∑ j ∈ Finset.range 540, a j * (X j + Y j) := by
           apply Finset.sum_congr rfl
           intro j hj
           ring
-        exact congrArg (fun z => (∑ j ∈ Finset.range 1260, a j) + z) hsum
+        exact congrArg (fun z => (∑ j ∈ Finset.range 540, a j) + z) hsum
   calc
-    _ ≤ ∑ j ∈ Finset.range 1260,
+    _ ≤ ∑ j ∈ Finset.range 540,
         ((q : ℝ) / (M : ℝ)^2)^j *
           (1 + (∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1)) +
-            ∑ s ∈ Finset.range 1260,
+            ∑ s ∈ Finset.range 540,
               (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1))) := hsum
     _ = _ := hrewrite
     _ ≤ 2 + 6 * (r : ℝ) := add_le_add hbase hfinite
@@ -559,18 +559,18 @@ moment estimate. -/
 theorem giraudin_actual_parameter_moment_arithmetic_bound (r q n : ℕ)
     (hr : 2 ≤ r) (hlo : giraudinPrimeSearchBound r < q)
     (hhi : q ≤ 2 * giraudinPrimeSearchBound r) :
-    (∑ j ∈ Finset.range 1260,
+    (∑ j ∈ Finset.range 540,
         ((q : ℝ) / (giraudinRowWidth r : ℝ)^2)^j) +
-      ∑ j ∈ Finset.range 1260,
+      ∑ j ∈ Finset.range 540,
         ((q : ℝ) / (giraudinRowWidth r : ℝ)^2)^j *
           ((∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1)) +
             ∑ s ∈ Finset.range n,
               (r : ℝ)^(j + 2 + s) * (1 / (r : ℝ))^(2 * (s + 1))) ≤
       2 + 6 * (r : ℝ) := by
   exact giraudin_moment_finite_arithmetic_bound r q (giraudinRowWidth r)
-    1260 n hr (by
+    540 n hr (by
       dsimp [giraudinRowWidth]
-      positivity) (giraudin_theta_geometric_sum r q 1260 (by omega) hlo hhi)
+      positivity) (giraudin_theta_geometric_sum r q 540 (by omega) hlo hhi)
 
 /-- Choosing the auxiliary prime by Bertrand makes the deterministic
 composite-modulus exclusion hold simultaneously for every independent choice
@@ -579,12 +579,12 @@ theorem exists_giraudin_composite_excluding_samples (p : ℕ)
     [Fact p.Prime] (hp : 5 ≤ p) (x : Fin 3 → GaloisField p 3)
     (h01 : x 0 ≠ x 1) (h02 : x 0 ≠ x 2) (h12 : x 1 ≠ x 2) :
     ∃ q, Nat.Prime q ∧ ∀ u : GiraudinDigitSample (giraudinRowWidth p),
-      ((p : ℤ) * q) ^ 1259 < 2 * |(integerDigitEvaluationMatrix 1260
+      ((p : ℤ) * q) ^ 539 < 2 * |(integerDigitEvaluationMatrix 540
         ((p : ℤ) * q) (giraudinSampleDigits x u)).det| := by
   have hp0 : 0 < p := (Fact.out : Nat.Prime p).pos
   obtain ⟨q, hq, hlo, hhi, hwidth⟩ :=
     exists_giraudin_auxiliary_prime p hp0
-  have hQ : 600 * (1260 : ℤ)^2 * (p : ℤ)^2 *
+  have hQ : 600 * (540 : ℤ)^2 * (p : ℤ)^2 *
       (giraudinRowWidth p : ℤ) < (q : ℤ) := by
     have h := hlo
     simp [giraudinPrimeSearchBound] at h
@@ -619,9 +619,9 @@ theorem exists_large_giraudin_pair_with_moment_bound (R n : ℕ) :
       giraudinPrimeSearchBound r < q ∧
       q ≤ 2 * giraudinPrimeSearchBound r ∧
       r * giraudinRowWidth r < q ∧
-      (∑ j ∈ Finset.range 1260,
+      (∑ j ∈ Finset.range 540,
           ((q : ℝ) / (giraudinRowWidth r : ℝ)^2)^j) +
-        ∑ j ∈ Finset.range 1260,
+        ∑ j ∈ Finset.range 540,
           ((q : ℝ) / (giraudinRowWidth r : ℝ)^2)^j *
             ((∑ i ∈ Finset.range (j + 1), (r : ℝ)^(i + 1)) +
               ∑ s ∈ Finset.range n,
