@@ -4,7 +4,7 @@
 
 [Read the proof](PROOF.md) · [Check the precise theorem in Lean](lean/C85/Catalogue.lean) · [Rebuild and replay](lean/README.md)
 
-For bounded operators on an infinite-dimensional complex Hilbert space $H$, let $m_H(\varepsilon)$ be the infimum of $\|D\|\|X\|$ subject to $\|DX-XD-I\|\le\varepsilon$. I prove that the exponent in the catalogue is **exactly 1**. In fact, the limit exists.
+For bounded operators on an infinite-dimensional complex Hilbert space $H$, let $m_H(\varepsilon)$ be the infimum of $`\|D\|\|X\|`$ subject to $`\|DX-XD-I\|\le\varepsilon`$. I prove that the exponent in the catalogue is **exactly 1**. In fact, the limit exists.
 
 ```math
 \lim_{\varepsilon\downarrow0}

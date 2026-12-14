@@ -11,7 +11,7 @@ For an infinite-dimensional complex Hilbert space $H$, put
 m_H(\varepsilon)=\inf\{\|D\|\|X\|:D,X\in B(H),\ \|DX-XD-I\|\le\varepsilon\}.
 ```
 
-**Theorem.** For every integer $K\ge 1$, for all sufficiently small $\varepsilon>0$,
+**Theorem.** For every integer $K\ge 1$, for all sufficiently small $\varepsilon\gt 0$,
 ```math
 \frac12\log(1/\varepsilon)\ \le\ m_H(\varepsilon)\ \le\ C_K(\log(1/\varepsilon))^{1+2/K}.
 ```
@@ -31,7 +31,7 @@ A return edge that closes a directed cycle of length $k$ first affects the diago
 
 ## 1. From a change of basis to a commutator
 
-Fix $n\ge 2$ and write $t=1/n$. Work with formal power series in a central variable $z$ modulo $z^{n+1}$. The map $\mathcal D=t z^3\,d/dz$ is a derivation on this quotient since it raises degree by two. We can also compute the series to all orders, since each coefficient depends on finitely many previous coefficients. Only the first $n$ positive degrees enter the commutator. Write $[A,B]=AB-BA$.
+Fix $n\ge 2$ and write $t=1/n$. Work with formal power series in a central variable $z$ modulo $z^{n+1}$. The map $`\mathcal D=t z^3\,d/dz`$ is a derivation on this quotient since it raises degree by two. We can also compute the series to all orders, since each coefficient depends on finitely many previous coefficients. Only the first $n$ positive degrees enter the commutator. Write $[A,B]=AB-BA$.
 
 Suppose $u,v,w$ are operators of norm $O_K(1)$ on a Hilbert space $E$, and $F(0)=I$ satisfies
 ```math
@@ -43,7 +43,7 @@ Write $F=I-\sum_{j=0}^{n-1}c_j z^{j+1}$ and $c_{-1}=0$. At order one we have $w=
 =\mathbf 1_{j=0}I. \tag{2}
 ```
 
-Here is the conversion to Tao's matrices, included to fix the order of the factors. On $E^n$ let $J$ be the lower shift with blocks $I$, $J_u$ the lower shift with blocks $u$, $V$ the diagonal with blocks $v$, and $U$ the upper shift with $U_{i,i+1}=iI$ for $1\le i<n$. For a column $b_i=c_{n-i}$, $1\le i\le n$, write $C_b$ for the matrix with last column $b$ and all other columns zero. Use the conventions $b_0=b_{n+1}=0$ and $(bu)_i=b_i u$. Set
+Here is the conversion to Tao's matrices, included to fix the order of the factors. On $E^n$ let $J$ be the lower shift with blocks $I$, $J_u$ the lower shift with blocks $u$, $V$ the diagonal with blocks $v$, and $U$ the upper shift with $U_{i,i+1}=iI$ for $1\le i\lt n$. For a column $b_i=c_{n-i}$, $1\le i\le n$, write $C_b$ for the matrix with last column $b$ and all other columns zero. Use the conventions $b_0=b_{n+1}=0$ and $`(bu)_i=b_i u`$. Set
 ```math
 X_0=J+C_b,\qquad D_0=n(J_u+V)+U+n C_{bu}.
 ```
@@ -54,7 +54,7 @@ r_i=n\left([v,b_i]+[u,b_{i-1}]+(i/n)b_{i+1}
 ```
 Indeed, $[U,J]$ has diagonal $I,\ldots,I,(1-n)I$ and $[J_u+V,J]=0$. The terms in column $n-1$ of $[J_u,C_b]+[C_{bu},J]$ cancel, leaving $[u,b_{i-1}]$ in column $n$. The remaining brackets with $C_b$ give exactly the other three nonconstant terms. Equation (2) makes $r_i=0$ for $i=2,\ldots,n$.
 
-Suppose for some $0<\rho\le 1$ we have
+Suppose for some $0\lt \rho\le 1$ we have
 ```math
 \|c_j\|\le 4\rho^{-(j+1)},\qquad 0\le j\le n-1. \tag{4}
 ```
@@ -62,7 +62,7 @@ Put $q=2/\rho$, $S_{ii}=q^{i-n}I$ with other entries zero, $X=SX_0S^{-1}$ and $D
 ```math
 \sum_{j=0}^{n-1}q^{-j}\|c_j\|\le 8/\rho.
 ```
-The estimate acquires a factor $\|u\|$ for $C_{bu}$. Thus $\|X\|=O_K(\rho^{-1})$ and $\|D\|=O_K(n\rho^{-1})$. By (3) and (4), $\|r_1\|=O_K(n\rho^{-n-1})$. This sole error is in position $(1,n)$, so
+The estimate acquires a factor $`\|u\|`$ for $C_{bu}$. Thus $`\|X\|=O_K(\rho^{-1})`$ and $`\|D\|=O_K(n\rho^{-1})`$. By (3) and (4), $`\|r_1\|=O_K(n\rho^{-n-1})`$. This sole error is in position $(1,n)$, so
 ```math
 \|D\|\|X\|=O_K(n\rho^{-2}),\qquad
 \|[D,X]-I\|=q^{1-n}\|r_1\|=O_K(n\rho^{-2}2^{-n}). \tag{5}
@@ -81,7 +81,7 @@ G=I+\sum_{m=1}^n G_m z^m,\quad
 with every $\Lambda_m$ diagonal and every $G_m$ for $m\ge 1$ having zero diagonal. Put $G_0=I$ and set negative indices to zero. The coefficient equations are
 ```math
 \begin{aligned}
-\Lambda_m&=\operatorname{diag}(B G_{m-1}),\\
+\Lambda_m&=\operatorname{diag}(B G_{m-1}),\\[2pt]
 (a_y-a_x)(G_m)_{xy}
 &=\left(BG_{m-1}-t(m-2)G_{m-2}
   -\sum_{r=1}^{m-1}G_{m-r}\Lambda_r\right)_{xy}\qquad (x\ne y).
@@ -89,15 +89,15 @@ with every $\Lambda_m$ diagonal and every $G_m$ for $m\ge 1$ having zero diagona
 ```
 Here $\operatorname{diag}$ retains the diagonal as a matrix. The derivative makes no diagonal contribution, including at $m=2$ where its multiplier is zero. Equation (7) gives existence and uniqueness by induction.
 
-**Cycle coefficient.** Regard $B_{xy}$ as the weight on an edge $y\to x$. Every monomial in $(G_m)_{xy}$ follows a directed walk from $y$ to $x$ of length at most $m$. Every monomial in $(\Lambda_m)_{yy}$ follows a closed walk at $y$ of length at most $m$. These statements follow together from (7). Multiplication by $B$ appends an edge, the derivative term preserves the walk while spending two degrees, and a factor $(\Lambda_r)_{yy}$ prepends a closed walk at $y$.
+**Cycle coefficient.** Regard $B_{xy}$ as the weight on an edge $y\to x$. Every monomial in $`(G_m)_{xy}`$ follows a directed walk from $y$ to $x$ of length at most $m$. Every monomial in $`(\Lambda_m)_{yy}`$ follows a closed walk at $y$ of length at most $m$. These statements follow together from (7). Multiplication by $B$ appends an edge, the derivative term preserves the walk while spending two degrees, and a factor $`(\Lambda_r)_{yy}`$ prepends a closed walk at $y$.
 
-In particular a simple directed cycle $C$ of length $k\ge 2$ through $y$ contributes to $(\Lambda_k)_{yy}$ the term
+In particular a simple directed cycle $C$ of length $k\ge 2$ through $y$ contributes to $`(\Lambda_k)_{yy}`$ the term
 ```math
 \frac{\prod_{e\in C} B_e}{\prod_{x\in C,\ x\ne y}(a_y-a_x)}. \tag{8}
 ```
 Here the numerator ranges over the edges and the denominator over the other vertices. To see this, start the cycle at $y$. No derivative term can enter a walk of full length. No factor $\Lambda_r$ in the second line of (7) can occur, since it would return to $y$ before the end. Each successive off-diagonal step divides by $a_y-a_x$, and the final step in the first line of (7) closes the cycle. This accounts for the product exactly once.
 
-**Uniform bound.** Suppose block sizes are bounded by $d$, the gaps between distinct labels are at least $\eta>0$, and the maximum absolute row sum of $B$ is at most $M\ge 1$. We can take $\eta\le 1$. Then there is $L=L(d,\eta,M)$ independent of $n$ such that
+**Uniform bound.** Suppose block sizes are bounded by $d$, the gaps between distinct labels are at least $\eta\gt 0$, and the maximum absolute row sum of $B$ is at most $M\ge 1$. We can take $\eta\le 1$. Then there is $L=L(d,\eta,M)$ independent of $n$ such that
 ```math
 \|G_m\|,\ \|\Lambda_m\|\le L^m\qquad (1\le m\le n). \tag{9}
 ```
@@ -116,7 +116,7 @@ S=\{0,\ldots,M-1\}\times\{1,\ldots,K\}.
 ```
 On arm $i$ the forward edges go from the center to $(i,1)$, then to $(i,2)$ and so on. Give these edges weight one. From each $(i,j)$ there is also a return edge to the center, with weight to be chosen. Write $C_{ij}$ for the simple cycle closed by this edge. It has length $j+1$.
 
-The common vertex set is $Z=\{0,1\}\times\mathbb N$. Fix any bijection $\theta:S\times\mathbb N\to\mathbb N$. For each center $z=(b,r)$ use the vertices
+The common vertex set is $`Z=\{0,1\}\times\mathbb N`$. Fix any bijection $\theta:S\times\mathbb N\to\mathbb N$. For each center $z=(b,r)$ use the vertices
 ```math
 (1-b,\theta((i,j),r))\qquad ((i,j)\in S)
 ```
@@ -124,7 +124,7 @@ as its noncentral positions. Centers of color zero give the blocks of $v$, and c
 
 ![A block with forward and return arrows and the two roles of one vertex](cycles.svg)
 
-*Figure 1. The left panel shows the three possible returns on one arm. The right panel follows a vertex from its role on one arm to its role as a center. The full construction uses the stated value of $M$.* [Drawing code](draw.py)
+**Figure 1.** The left panel shows the three possible returns on one arm. The right panel follows a vertex from its role on one arm to its role as a center. The full construction uses the stated value of $M$. [Drawing code](draw.py)
 
 Define $u$ on $\ell^2(Z)$ to be diagonal with real labels
 ```math
@@ -146,7 +146,7 @@ In one block with center $c$, define
 ```math
 P_{ij}(y)=\prod_{x\in C_{ij},\ x\ne y}(a_y-a_x).
 ```
-To increase the degree-$(j+1)$ diagonal coefficient at $c$ by $s_c$, add to the return weight from $(i,j)$ the quantity
+To increase the diagonal coefficient of degree $j+1$ at $c$ by $s_c$, add to the return weight from $(i,j)$ the quantity
 ```math
 \frac{s_c}{M}P_{ij}(c). \tag{11}
 ```
@@ -154,13 +154,13 @@ Indeed, a closed walk using that return must first reach depth $j$ from the cent
 ```math
 h_y=
 \begin{cases}
-P_{ij}(c)/(M P_{ij}(y)),&y\in C_{ij},\ y\ne c,\\
+P_{ij}(c)/(M P_{ij}(y)),&y\in C_{ij},\ y\ne c,\\[2pt]
 0,&\text{if the depth of }y\text{ exceeds }j .
 \end{cases}
 ```
 In the first case use the unique arm $i$ containing $y$. The vertices on a single cycle have distinct depths. Hence $|P_{ij}(y)|\ge 1$ and $|P_{ij}(c)|\le(4K+4)^j$. Both the multiplier in (11) and $|h_y|$ are bounded in absolute value by $1/2$.
 
-Let $e_y$ be the current degree-$(j+1)$ coefficient of $\Delta$ at $y$, before this adjustment. Define $\sigma_y=(-1)^b$ for $y=(b,r)$. After the adjustment the coefficient is
+Let $e_y$ be the current coefficient of degree $j+1$ in $\Delta$ at $y$, before this adjustment. Define $\sigma_y=(-1)^b$ for $y=(b,r)$. After the adjustment the coefficient is
 ```math
 e_y+\sigma_y(s_y-h_y s_{p(y)}).
 ```
@@ -170,7 +170,7 @@ The map on bounded real families given by
 ```
 contracts distances in the supremum norm by at least a factor of two. It has a fixed point with $\sup_y |s_y|\le 2\sup_y|e_y|$. This works even if the parent map has cycles.
 
-To justify boundedness, start with all return weights zero. If the current weights are bounded by a constant depending only on $K$, then so are the coefficients up to degree $K+1$ by (7), since the blocks have fixed finite size and $0<t\le 1$. This bounds $e$ and thus $s$. Formula (11) preserves boundedness with a new constant depending only on $K$. There are just $K$ stages. The resulting $v,w$ are bounded direct sums with norms $O_K(1)$, and (10) holds.
+To justify boundedness, start with all return weights zero. If the current weights are bounded by a constant depending only on $K$, then so are the coefficients up to degree $K+1$ by (7), since the blocks have fixed finite size and $0\lt t\le 1$. This bounds $e$ and thus $s$. Formula (11) preserves boundedness with a new constant depending only on $K$. There are just $K$ stages. The resulting $v,w$ are bounded direct sums with norms $O_K(1)$, and (10) holds.
 
 Applying (9) to the completed blocks gives a common constant $L=L_K\ge 1$ bounding the positive-degree coefficients of $G^v,G^w,\Lambda^v,\Lambda^w$ by $L^m$ in degree $m$ through degree $n$. The diagonal series all refer to the same vertex basis. This is where we use the common diagonal $u$ and the two different partitions.
 
@@ -188,21 +188,21 @@ All inverses exist because the constant terms are $I$. To verify (1), use (6) an
 ```math
 \begin{aligned}
 (u+zv+z^2 I)G^vR-\mathcal D(G^vR)
- &=G^v\big((\Lambda^v+z^2 I)R-\Delta R\big)\\
+ &=G^v\big((\Lambda^v+z^2 I)R-\Delta R\big)\\[2pt]
  &=G^vR\Lambda^w .
 \end{aligned}
 ```
 Substituting $G^vR=F G^w$ and using (6) for $w$ gives (1) by right cancellation.
 
-For $Y=\sum_{j=0}^n Y_j z^j$ use the submultiplicative norm $\|Y\|_\rho=\sum_j\rho^j\|Y_j\|$. Choose $L=L_K\ge 1$ as at the end of Section 4 and put
+For $Y=\sum_{j=0}^n Y_j z^j$ use the submultiplicative norm $`\|Y\|_\rho=\sum_j\rho^j\|Y_j\|`$. Choose $L=L_K\ge 1$ as at the end of Section 4 and put
 ```math
 \rho=\frac{1}{8L^3}n^{-1/K}.
 ```
-Both $\|G^v-I\|_\rho$ and $\|G^w-I\|_\rho$ are bounded by $L\rho/(1-L\rho)\le 1/7$. For $j>K+1$ we have $\|\Delta_j\|\le 2L^j$. Consequently
+Both $`\|G^v-I\|_\rho`$ and $`\|G^w-I\|_\rho`$ are bounded by $L\rho/(1-L\rho)\le 1/7$. For $j\gt K+1$ we have $`\|\Delta_j\|\le 2L^j`$. Consequently
 ```math
 \|P\|_\rho\le \frac{2n L^2(L\rho)^{K}}{1-L\rho}\le 1.
 ```
-By the geometric series for $(G^w)^{-1}$ we have $\|(G^w)^{-1}\|_\rho\le7/6$. Thus $\|R\|_\rho\le e$ and $\|F\|_\rho\le(8/7)e(7/6)<4$. This is (4).
+By the geometric series for $(G^w)^{-1}$ we have $`\|(G^w)^{-1}\|_\rho\le7/6`$. Thus $`\|R\|_\rho\le e`$ and $`\|F\|_\rho\le(8/7)e(7/6)\lt 4`$. This is (4).
 
 **How the formalization handles series.** Lean uses full formal series. At each fixed degree the coefficients are bounded operators by (7). The stronger geometric bound is needed only up to the degrees used in the estimate. Set $d=z^{-2}\Delta$ so $d_0=\cdots=d_{K-1}=0$. The diagonal factor is computed by the recurrence
 ```math
@@ -212,7 +212,7 @@ This gives the same differential equation without using an exponential of operat
 ```math
 \sum_{i=0}^{m-1}(2B)^i B^{m-i}+B^m=(2B)^m
 ```
-for this recurrence, multiplication and right division. They give a bound of the form $\|F_m\|\le(C_K p)^m$ through degree $n$. The [quantitative theorem](lean/C85/Quantitative.lean) uses a similarity ratio $2C_Kp$.
+for this recurrence, multiplication and right division. They give a bound of the form $`\|F_m\|\le(C_K p)^m`$ through degree $n$. The [quantitative theorem](lean/C85/Quantitative.lean) uses a similarity ratio $2C_Kp$.
 
 ## 6. Conclusion
 
@@ -225,7 +225,7 @@ For a general infinite-dimensional $H$, tensor these operators with $I_H$ and us
 
 For each fixed $K$, take $n=\lceil32\log(1/\varepsilon)\rceil$ for sufficiently small $\varepsilon$. Then $C_K n^{1+2/K}2^{-n}\le\varepsilon$. This proves the asserted upper bound.
 
-For completeness, Popa's lower bound follows by rescaling a feasible pair so that $\|D\|=1$ and $\|X\|=M$ is the original norm product. Such rescaling is possible for $\varepsilon<1$. Expanding $[D^j,X]$ as a sum of $j$ terms with one factor $[D,X]$ shows that
+For completeness, Popa's lower bound follows by rescaling a feasible pair so that $`\|D\|=1`$ and $`\|X\|=M`$ is the original norm product. Such rescaling is possible for $\varepsilon\lt 1$. Expanding $[D^j,X]$ as a sum of $j$ terms with one factor $[D,X]$ shows that
 ```math
 \|[D^j,X]-jD^{j-1}\|\le j\varepsilon,\qquad
 \|D^{j-1}\|\le\varepsilon+\frac{2M}{j}\|D^j\|.
