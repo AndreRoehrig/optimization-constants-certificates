@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="650" viewBox="0 0 1140 650" role="img" aria-labelledby="title desc">
+<title id="title">Directed cycles and overlapping blocks</title>
+<desc id="desc">Three cycles share a single forward path. Each vertex is a center in one partition and a noncentral point in the other.</desc>
+<rect width="1140" height="650" fill="#fcfcfa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<path d="M561 28 V618" stroke="#c6d1da" stroke-width="1.5"/>
+<text x="280" y="48" fill="#152b40" font-size="26" font-weight="700" text-anchor="middle">One arm of a block</text>
+<text x="280" y="83" fill="#435972" font-size="18" font-weight="400" text-anchor="middle">For K = 3 the same path supports three cycles.</text>
+<path d="M75.00,301.00 Q145.00,301.00 215.00,301.00" fill="none" stroke="#126391" stroke-width="3"/>
+<polygon points="154.00,301.00 138.00,294.00 138.00,308.00" fill="#126391"/>
+<path d="M215.00,301.00 Q285.00,301.00 355.00,301.00" fill="none" stroke="#126391" stroke-width="3"/>
+<polygon points="294.00,301.00 278.00,294.00 278.00,308.00" fill="#126391"/>
+<path d="M355.00,301.00 Q425.00,301.00 495.00,301.00" fill="none" stroke="#126391" stroke-width="3"/>
+<polygon points="434.00,301.00 418.00,294.00 418.00,308.00" fill="#126391"/>
+<path d="M215.00,301.00 Q145.00,199.00 75.00,301.00" fill="none" stroke="#b04720" stroke-width="3" stroke-dasharray="7 5"/>
+<polygon points="136.00,250.00 152.00,257.00 152.00,243.00" fill="#b04720"/>
+<text x="186" y="234.0" fill="#b04720" font-size="17" font-weight="700" text-anchor="middle">Order 2</text>
+<path d="M355.00,301.00 Q215.00,525.00 75.00,301.00" fill="none" stroke="#b04720" stroke-width="3" stroke-dasharray="7 5"/>
+<polygon points="206.00,413.00 222.00,420.00 222.00,406.00" fill="#b04720"/>
+<text x="215" y="444.0" fill="#b04720" font-size="17" font-weight="700" text-anchor="middle">Order 3</text>
+<path d="M495.00,301.00 Q285.00,-17.00 75.00,301.00" fill="none" stroke="#b04720" stroke-width="3" stroke-dasharray="7 5"/>
+<polygon points="276.00,142.00 292.00,149.00 292.00,135.00" fill="#b04720"/>
+<text x="285" y="126.0" fill="#b04720" font-size="17" font-weight="700" text-anchor="middle">Order 4</text>
+<circle cx="75.00" cy="301.00" r="20" fill="#152b40" stroke="#152b40" stroke-width="3"/>
+<text x="75" y="307" fill="white" font-size="18" font-weight="700" text-anchor="middle">c</text>
+<circle cx="215.00" cy="301.00" r="20" fill="white" stroke="#152b40" stroke-width="3"/>
+<text x="215" y="307" fill="#152b40" font-size="18" font-weight="700" text-anchor="middle">1</text>
+<circle cx="355.00" cy="301.00" r="20" fill="white" stroke="#152b40" stroke-width="3"/>
+<text x="355" y="307" fill="#152b40" font-size="18" font-weight="700" text-anchor="middle">2</text>
+<circle cx="495.00" cy="301.00" r="20" fill="white" stroke="#152b40" stroke-width="3"/>
+<text x="495" y="307" fill="#152b40" font-size="18" font-weight="700" text-anchor="middle">3</text>
+<text x="285" y="496" fill="#435972" font-size="17" font-weight="400" text-anchor="middle">Each number is the depth on this arm.</text>
+<path d="M53.00,535.00 Q80.00,535.00 107.00,535.00" fill="none" stroke="#126391" stroke-width="3"/>
+<polygon points="89.00,535.00 73.00,528.00 73.00,542.00" fill="#126391"/>
+<text x="119" y="541" fill="#126391" font-size="17" font-weight="600" text-anchor="start">Weight 1</text>
+<path d="M269.00,535.00 Q296.00,535.00 323.00,535.00" fill="none" stroke="#b04720" stroke-width="3" stroke-dasharray="7 5"/>
+<polygon points="305.00,535.00 289.00,528.00 289.00,542.00" fill="#b04720"/>
+<text x="335" y="541" fill="#b04720" font-size="17" font-weight="600" text-anchor="start">Return edge</text>
+<text x="280" y="593" fill="#435972" font-size="17" font-weight="400" text-anchor="middle">Closing the path at depth j first changes</text>
+<text x="280" y="619" fill="#435972" font-size="17" font-weight="400" text-anchor="middle">the diagonal coefficient of order j + 1.</text>
+<text x="846" y="48" fill="#152b40" font-size="26" font-weight="700" text-anchor="middle">One vertex, two roles</text>
+<text x="846" y="83" fill="#435972" font-size="18" font-weight="400" text-anchor="middle">The same vertex y occurs in both partitions.</text>
+<rect x="610" y="115" width="478" height="189" rx="18" fill="#e8f3f8" stroke="#126391" stroke-width="2"/>
+<text x="635" y="149" fill="#126391" font-size="18" font-weight="700" text-anchor="start">Block of v</text>
+<text x="1063" y="149" fill="#152b40" font-size="17" font-weight="400" text-anchor="end">y is on an arm</text>
+<path d="M700 232 L775 214" stroke="#126391" stroke-width="2"/>
+<path d="M775 214 L850 196" stroke="#126391" stroke-width="2"/>
+<path d="M850 196 L925 178" stroke="#126391" stroke-width="2"/>
+<circle cx="775.00" cy="214.00" r="7" fill="white" stroke="#126391" stroke-width="3"/>
+<circle cx="850.00" cy="196.00" r="7" fill="white" stroke="#126391" stroke-width="3"/>
+<circle cx="925.00" cy="178.00" r="7" fill="white" stroke="#126391" stroke-width="3"/>
+<path d="M700 232 L775 232" stroke="#126391" stroke-width="2"/>
+<path d="M775 232 L850 232" stroke="#126391" stroke-width="2"/>
+<path d="M850 232 L925 232" stroke="#126391" stroke-width="2"/>
+<circle cx="775.00" cy="232.00" r="7" fill="white" stroke="#126391" stroke-width="3"/>
+<circle cx="850.00" cy="232.00" r="7" fill="white" stroke="#126391" stroke-width="3"/>
+<circle cx="925.00" cy="232.00" r="7" fill="white" stroke="#126391" stroke-width="3"/>
+<path d="M700 232 L775 250" stroke="#126391" stroke-width="2"/>
+<path d="M775 250 L850 268" stroke="#126391" stroke-width="2"/>
+<path d="M850 268 L925 286" stroke="#126391" stroke-width="2"/>
+<circle cx="775.00" cy="250.00" r="7" fill="white" stroke="#126391" stroke-width="3"/>
+<circle cx="850.00" cy="268.00" r="7" fill="white" stroke="#126391" stroke-width="3"/>
+<circle cx="925.00" cy="286.00" r="7" fill="white" stroke="#126391" stroke-width="3"/>
+<circle cx="700.00" cy="232.00" r="25" fill="#152b40" stroke="#152b40" stroke-width="3"/>
+<text x="700" y="238" fill="white" font-size="17" font-weight="700" text-anchor="middle">p(y)</text>
+<circle cx="850.00" cy="232.00" r="19" fill="#f9d374" stroke="#152b40" stroke-width="3"/>
+<text x="850" y="238" fill="#152b40" font-size="18" font-weight="700" text-anchor="middle">y</text>
+<rect x="610" y="346" width="478" height="189" rx="18" fill="#fcf0e8" stroke="#b04720" stroke-width="2"/>
+<text x="635" y="380" fill="#b04720" font-size="18" font-weight="700" text-anchor="start">Block of w</text>
+<text x="1063" y="380" fill="#152b40" font-size="17" font-weight="400" text-anchor="end">y is the center</text>
+<path d="M851 463 L784 446" stroke="#b04720" stroke-width="2"/>
+<path d="M784 446 L717 429" stroke="#b04720" stroke-width="2"/>
+<path d="M717 429 L650 412" stroke="#b04720" stroke-width="2"/>
+<circle cx="784.00" cy="446.00" r="7" fill="white" stroke="#b04720" stroke-width="3"/>
+<circle cx="717.00" cy="429.00" r="7" fill="white" stroke="#b04720" stroke-width="3"/>
+<circle cx="650.00" cy="412.00" r="7" fill="white" stroke="#b04720" stroke-width="3"/>
+<path d="M851 463 L784 480" stroke="#b04720" stroke-width="2"/>
+<path d="M784 480 L717 497" stroke="#b04720" stroke-width="2"/>
+<path d="M717 497 L650 514" stroke="#b04720" stroke-width="2"/>
+<circle cx="784.00" cy="480.00" r="7" fill="white" stroke="#b04720" stroke-width="3"/>
+<circle cx="717.00" cy="497.00" r="7" fill="white" stroke="#b04720" stroke-width="3"/>
+<circle cx="650.00" cy="514.00" r="7" fill="white" stroke="#b04720" stroke-width="3"/>
+<path d="M851 463 L918 463" stroke="#b04720" stroke-width="2"/>
+<path d="M918 463 L985 463" stroke="#b04720" stroke-width="2"/>
+<path d="M985 463 L1052 463" stroke="#b04720" stroke-width="2"/>
+<circle cx="918.00" cy="463.00" r="7" fill="white" stroke="#b04720" stroke-width="3"/>
+<circle cx="985.00" cy="463.00" r="7" fill="white" stroke="#b04720" stroke-width="3"/>
+<circle cx="1052.00" cy="463.00" r="7" fill="white" stroke="#b04720" stroke-width="3"/>
+<circle cx="851.00" cy="463.00" r="19" fill="#f9d374" stroke="#152b40" stroke-width="3"/>
+<text x="851" y="469" fill="#152b40" font-size="18" font-weight="700" text-anchor="middle">y</text>
+<path d="M850 282 V442" stroke="#9e7515" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="850" y="577" fill="#435972" font-size="17" font-weight="400" text-anchor="middle">Every block has M arms. Only a few are shown.</text>
+<text x="850" y="609" fill="#435972" font-size="17" font-weight="400" text-anchor="middle">The correction reaching y has at most half</text>
+<text x="850" y="631" fill="#435972" font-size="17" font-weight="400" text-anchor="middle">the magnitude of the adjustment at p(y).</text>
+</g></svg>

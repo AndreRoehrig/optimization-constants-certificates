@@ -1,0 +1,48 @@
+Replaying C85/Arms
+replaying C85.Arms
+Replaying C85/Basis
+replaying C85.Basis
+Replaying C85/Bounds
+replaying C85.Bounds
+Replaying C85/Catalogue
+replaying C85.Catalogue
+Replaying C85/Change
+replaying C85.Change
+Replaying C85/Family
+replaying C85.Family
+Replaying C85/Flow
+replaying C85.Flow
+Replaying C85/Gauge
+replaying C85.Gauge
+Replaying C85/Growth
+replaying C85.Growth
+Replaying C85/Lift
+replaying C85.Lift
+Replaying C85/Limit
+replaying C85.Limit
+Replaying C85/Lower
+replaying C85.Lower
+Replaying C85/Match
+replaying C85.Match
+Replaying C85/Normal
+replaying C85.Normal
+Replaying C85/Quantitative
+replaying C85.Quantitative
+Replaying C85/Reduction
+replaying C85.Reduction
+Replaying C85/Rows
+replaying C85.Rows
+Replaying C85/Series
+replaying C85.Series
+Replaying C85/Template
+replaying C85.Template
+C85.catalogue_equality : ∀ (H : Type) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [CompleteSpace H],
+  ¬Module.Finite ℂ H →
+    Filter.limsup
+        (fun ε => Real.log (sInf {r | ∃ D X, ‖D * X - X * D - 1‖ ≤ ε ∧ r = ‖D‖ * ‖X‖}) / Real.log (Real.log (1 / ε)))
+        (nhdsWithin 0 (Set.Ioi 0)) =
+      1
+'C85.catalogue_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C85.exponent_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C85.popa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C85.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
