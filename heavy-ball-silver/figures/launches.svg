@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="550" viewBox="0 0 1120 550" role="img" aria-labelledby="title desc">
+<title id="title">How to tell the two passes apart</title><desc id="desc">Two scalar launches six nodes apart. The first reaches nearly the same height at nodes 20 and 81, while the second separates the two samples.</desc>
+<rect width="1120" height="550" fill="#FDFCF8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="40.00" y="40.00" text-anchor="start" font-size="15" font-weight="700" fill="#007976">01     /     STAGGERED LAUNCHES</text>
+<text x="40.00" y="83.00" text-anchor="start" font-size="30" font-weight="700" fill="#132D3B">How to tell the two passes apart</text>
+<text x="44.00" y="125.00" text-anchor="start" font-size="17" font-weight="700" fill="#132D3B">Height above zero</text>
+<text x="675.00" y="125.00" text-anchor="start" font-size="17" font-weight="700" fill="#132D3B">The two heights together</text>
+<polyline points="77.00,423.00 602.37,423.00" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="65.00" y="428.00" text-anchor="end" font-size="14" font-weight="400" fill="#465F6A">0</text>
+<polyline points="752.00,423.00 1015.50,423.00" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="752.00,423.00 752.00,159.50" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="741.00" y="428.00" text-anchor="end" font-size="14" font-weight="400" fill="#465F6A">0</text>
+<text x="752.00" y="445.00" text-anchor="middle" font-size="14" font-weight="400" fill="#465F6A">0</text>
+<polyline points="77.00,345.50 602.37,345.50" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="65.00" y="350.50" text-anchor="end" font-size="14" font-weight="400" fill="#465F6A">10</text>
+<polyline points="752.00,345.50 1015.50,345.50" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="829.50,423.00 829.50,159.50" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="741.00" y="350.50" text-anchor="end" font-size="14" font-weight="400" fill="#465F6A">10</text>
+<text x="829.50" y="445.00" text-anchor="middle" font-size="14" font-weight="400" fill="#465F6A">10</text>
+<polyline points="77.00,268.00 602.37,268.00" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="65.00" y="273.00" text-anchor="end" font-size="14" font-weight="400" fill="#465F6A">20</text>
+<polyline points="752.00,268.00 1015.50,268.00" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="907.00,423.00 907.00,159.50" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="741.00" y="273.00" text-anchor="end" font-size="14" font-weight="400" fill="#465F6A">20</text>
+<text x="907.00" y="445.00" text-anchor="middle" font-size="14" font-weight="400" fill="#465F6A">20</text>
+<polyline points="77.00,190.50 602.37,190.50" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="65.00" y="195.50" text-anchor="end" font-size="14" font-weight="400" fill="#465F6A">30</text>
+<polyline points="752.00,190.50 1015.50,190.50" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="984.50,423.00 984.50,159.50" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="741.00" y="195.50" text-anchor="end" font-size="14" font-weight="400" fill="#465F6A">30</text>
+<text x="984.50" y="445.00" text-anchor="middle" font-size="14" font-weight="400" fill="#465F6A">30</text>
+<polyline points="77.00,160.00 77.00,423.00" fill="none" stroke="#D4DEDF" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="77.00" y="445.00" text-anchor="middle" font-size="15" font-weight="600" fill="#465F6A">0</text>
+<polyline points="175.20,160.00 175.20,423.00" fill="none" stroke="#A3372D" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="175.20" y="445.00" text-anchor="middle" font-size="15" font-weight="600" fill="#A3372D">20</text>
+<polyline points="273.40,160.00 273.40,423.00" fill="none" stroke="#D4DEDF" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="273.40" y="445.00" text-anchor="middle" font-size="15" font-weight="600" fill="#465F6A">40</text>
+<polyline points="371.60,160.00 371.60,423.00" fill="none" stroke="#D4DEDF" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="371.60" y="445.00" text-anchor="middle" font-size="15" font-weight="600" fill="#465F6A">60</text>
+<polyline points="474.71,160.00 474.71,423.00" fill="none" stroke="#A3372D" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="474.71" y="445.00" text-anchor="middle" font-size="15" font-weight="600" fill="#A3372D">81</text>
+<polyline points="568.00,160.00 568.00,423.00" fill="none" stroke="#D4DEDF" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="568.00" y="445.00" text-anchor="middle" font-size="15" font-weight="600" fill="#465F6A">100</text>
+<polyline points="77.00,423.00 81.91,415.25 86.82,407.51 91.73,399.78 96.64,392.08 101.55,384.40 106.46,376.76 111.37,369.17 116.28,361.63 121.19,354.15 126.10,346.74 131.01,339.41 135.92,332.15 140.83,324.98 145.74,317.91 150.65,310.94 155.56,304.08 160.47,297.34 165.38,290.72 170.29,284.23 175.20,277.87 180.11,271.66 185.02,265.59 189.93,259.68 194.84,253.93 199.75,248.34 204.66,242.92 209.57,237.68 214.48,232.62 219.39,227.74 224.30,223.06 229.21,218.57 234.12,214.28 239.03,210.20 243.94,206.32 248.85,202.65 253.76,199.20 258.67,195.97 263.58,192.96 268.49,190.17 273.40,187.61 278.31,185.28 283.22,183.19 288.13,181.32 293.04,179.70 297.95,178.31 302.86,177.16 307.77,176.25 312.68,175.58 317.59,175.15 322.50,174.96 327.41,175.02 332.32,175.32 337.23,175.86 342.14,176.64 347.05,177.66 351.96,178.92 356.87,180.42 361.78,182.16 366.69,184.13 371.60,186.34 376.51,188.77 381.42,191.44 386.33,194.33 391.24,197.44 396.15,200.78 401.06,204.33 405.97,208.09 410.88,212.07 415.79,216.25 420.70,220.63 425.61,225.21 430.52,229.98 435.43,234.94 440.34,240.09 445.25,245.41 450.16,250.91 455.07,256.57 459.98,262.40 464.89,268.38 469.80,274.52 474.71,280.80 479.62,287.22 484.53,293.77 489.44,300.45 494.35,307.24 499.26,314.15 504.17,321.17 509.08,328.28 513.99,335.49 518.90,342.79 523.81,350.16 528.72,357.60 533.63,365.11 538.54,372.67 543.45,380.28 548.36,387.94 553.27,395.63 558.18,403.34 563.09,411.08 568.00,418.82 572.91,423.00 577.82,423.00 582.73,423.00 587.64,423.00 592.55,423.00 597.46,423.00 602.37,423.00" fill="none" stroke="#132D3B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="77.00,423.00 81.91,423.00 86.82,423.00 91.73,423.00 96.64,423.00 101.55,423.00 106.46,423.00 111.37,415.25 116.28,407.51 121.19,399.78 126.10,392.08 131.01,384.40 135.92,376.76 140.83,369.17 145.74,361.63 150.65,354.15 155.56,346.74 160.47,339.41 165.38,332.15 170.29,324.98 175.20,317.91 180.11,310.94 185.02,304.08 189.93,297.34 194.84,290.72 199.75,284.23 204.66,277.87 209.57,271.66 214.48,265.59 219.39,259.68 224.30,253.93 229.21,248.34 234.12,242.92 239.03,237.68 243.94,232.62 248.85,227.74 253.76,223.06 258.67,218.57 263.58,214.28 268.49,210.19 273.40,206.32 278.31,202.65 283.22,199.20 288.13,195.97 293.04,192.96 297.95,190.17 302.86,187.61 307.77,185.28 312.68,183.18 317.59,181.32 322.50,179.69 327.41,178.30 332.32,177.15 337.23,176.24 342.14,175.57 347.05,175.15 351.96,174.96 356.87,175.02 361.78,175.31 366.69,175.85 371.60,176.64 376.51,177.66 381.42,178.92 386.33,180.42 391.24,182.15 396.15,184.13 401.06,186.33 405.97,188.77 410.88,191.43 415.79,194.32 420.70,197.44 425.61,200.77 430.52,204.32 435.43,208.08 440.34,212.06 445.25,216.24 450.16,220.62 455.07,225.20 459.98,229.97 464.89,234.93 469.80,240.08 474.71,245.40 479.62,250.90 484.53,256.56 489.44,262.39 494.35,268.37 499.26,274.51 504.17,280.79 509.08,287.21 513.99,293.76 518.90,300.44 523.81,307.23 528.72,314.14 533.63,321.16 538.54,328.27 543.45,335.48 548.36,342.78 553.27,350.15 558.18,357.59 563.09,365.10 568.00,372.66 572.91,380.27 577.82,387.93 582.73,395.61 587.64,403.33 592.55,411.06 597.46,418.81 602.37,423.00" fill="none" stroke="#007976" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="637.00,128.00 637.00,471.00" fill="none" stroke="#D4DEDF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="752.00,423.00 759.75,423.00 767.49,423.00 775.22,423.00 782.92,423.00 790.60,423.00 798.24,423.00 805.83,415.25 813.37,407.51 820.85,399.78 828.26,392.08 835.59,384.40 842.85,376.76 850.02,369.17 857.09,361.63 864.06,354.15 870.92,346.74 877.66,339.41 884.28,332.15 890.77,324.98 897.13,317.91 903.34,310.94 909.41,304.08 915.32,297.34 921.07,290.72 926.66,284.23 932.08,277.87 937.32,271.66 942.38,265.59 947.26,259.68 951.94,253.93 956.43,248.34 960.72,242.92 964.80,237.68 968.68,232.62 972.35,227.74 975.80,223.06 979.03,218.57 982.04,214.28 984.83,210.19 987.39,206.32 989.72,202.65 991.81,199.20 993.68,195.97 995.30,192.96 996.69,190.17 997.84,187.61 998.75,185.28 999.42,183.18 999.85,181.32 1000.04,179.69 999.98,178.30 999.68,177.15 999.14,176.24 998.36,175.57 997.34,175.15 996.08,174.96 994.58,175.02 992.84,175.31 990.87,175.85 988.66,176.64 986.23,177.66 983.56,178.92 980.67,180.42 977.56,182.15 974.22,184.13 970.67,186.33 966.91,188.77 962.93,191.43 958.75,194.32 954.37,197.44 949.79,200.77 945.02,204.32 940.06,208.08 934.91,212.06 929.59,216.24 924.09,220.62 918.43,225.20 912.60,229.97 906.62,234.93 900.48,240.08 894.20,245.40 887.78,250.90 881.23,256.56 874.55,262.39 867.76,268.37 860.85,274.51 853.83,280.79 846.72,287.21 839.51,293.76 832.21,300.44 824.84,307.23 817.40,314.14 809.89,321.16 802.33,328.27 794.72,335.48 787.06,342.78 779.37,350.15 771.66,357.59 763.92,365.10 756.18,372.66 752.00,380.27 752.00,387.93 752.00,395.61 752.00,403.33 752.00,411.06 752.00,418.81 752.00,423.00" fill="none" stroke="#007976" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="175.20" cy="277.87" r="5" fill="#132D3B"/>
+<circle cx="175.20" cy="317.91" r="5" fill="#007976"/>
+<circle cx="897.13" cy="317.91" r="5" fill="#A3372D"/>
+<text x="916.13" y="330.91" text-anchor="start" font-size="16" font-weight="700" fill="#A3372D">20</text>
+<circle cx="474.71" cy="280.80" r="5" fill="#132D3B"/>
+<circle cx="474.71" cy="245.40" r="5" fill="#007976"/>
+<circle cx="894.20" cy="245.40" r="5" fill="#A3372D"/>
+<text x="857.20" y="237.40" text-anchor="start" font-size="16" font-weight="700" fill="#A3372D">81</text>
+<text x="88.00" y="475.00" text-anchor="start" font-size="15" font-weight="600" fill="#465F6A">Node</text>
+<polyline points="262.00,469.00 289.00,469.00" fill="none" stroke="#132D3B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="299.00" y="475.00" text-anchor="start" font-size="15" font-weight="600" fill="#132D3B">First launch</text>
+<polyline points="425.00,469.00 452.00,469.00" fill="none" stroke="#007976" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="462.00" y="475.00" text-anchor="start" font-size="15" font-weight="600" fill="#007976">Delayed launch</text>
+<text x="763.00" y="159.00" text-anchor="start" font-size="14" font-weight="600" fill="#007976">Delayed</text>
+<text x="960.00" y="469.00" text-anchor="start" font-size="14" font-weight="600" fill="#132D3B">First</text>
+<text x="44.00" y="511.00" text-anchor="start" font-size="17" font-weight="400" fill="#132D3B">At nodes 20 and 81 the first height nearly repeats. The second height distinguishes the samples.</text>
+<text x="44.00" y="536.00" text-anchor="start" font-size="15" font-weight="400" fill="#465F6A">Each point comes from the exact finite example with L = 2. The second launch is delayed by six nodes.</text>
+</g></svg>

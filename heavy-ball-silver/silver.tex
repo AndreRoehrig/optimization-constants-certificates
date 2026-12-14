@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The silver exponent for deterministic Heavy-Ball with bounded momentum},pdfauthor={André Röhrig},pdfsubject={C35b},pdfkeywords={Heavy-Ball, smooth convex optimization, silver schedule, Lean 4}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ps}{p_{\rm S}}
+\newcommand{\cc}{c_{\rm eff}}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\conv}{conv}
+\allowdisplaybreaks
+\title{The silver exponent for deterministic Heavy-Ball\\with bounded momentum}
+\author{Andr\'e R\"ohrig}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For deterministic Heavy-Ball schedules with nonnegative step sizes and momentum in $[0,1]$, the minimax last-iterate exponent on smooth convex objectives is $\log_2(1+\sqrt2)$. Thus bounded momentum gives the same exponent as the silver gradient descent schedule. The main step is a discrete estimate for nonuniform impulses. If a scalar return cannot amplify velocity, a discrete Wronskian controls the change of return time. Two staggered launches then separate the sampled positions enough to permit a small increase in the forces. Smooth convex interpolation realizes the modified samples by a single objective. A complete Lean formalization accompanies the proof.
+\end{abstract}
+\section{Statement and strategy}
+Fix a horizon $T\ge 2$ and choose $\eta_t\ge0$, $0\le\beta_t\le1$ in advance for $0\le t<T$. With $v_0=0$, set
+\[
+ v_{t+1}=\beta_t v_t-\eta_t\nabla f(x_t),\qquad x_{t+1}=x_t+v_{t+1}.
+\]
+Let $\mathcal W$ be the supremum of $f(x_T)-f(x^\star)$ over all finite Euclidean dimensions, convex functions with $1$-Lipschitz gradient, minimizers $x^\star$, and initial points with $\norm{x_0-x^\star}\le1$. Write $\E(T)$ for the infimum of $\mathcal W$ over schedules.
+
+\begin{theorem}\label{thm:main}
+Let $\ps=\log_2(1+\sqrt2)$. For every $p>\ps$ and all sufficiently large $T$,
+\[
+ b_p T^{-p}\le \E(T)\le C T^{-\ps}
+\]
+for some $b_p,C>0$ independent of $T$. In particular the limit of $-\log \E(T)/\log T$ exists and equals $\ps$. This determines $C_{35b}$.
+\end{theorem}
+
+Altschuler and Parrilo's silver schedule \cite[Theorem 1]{AP} gives the upper bound on $\E(T)$ with $\beta_t=0$. Use $n=2^k-1\le T$ with $k$ maximal and append zero steps with zero momentum. Then $n\ge T/2$. The rest of the note proves the converse on the exponent. A subpolynomial loss in the objective gap is allowed.
+
+\paragraph{Prior work.}
+The retention weights and checkpoint strategy build on Ma and Zhang \cite{MZ} and Barisser \cite{Bar}. We use Barisser's asymmetric velocity transfer, planar bending and weighted checkpoint selection, including the parameter approach in his Section 5. Planar bending originated in the gradient descent setting of Ye and Liu \cite{YL}. Sections~\ref{sec:local} and~\ref{sec:blocks} give the new local estimate and its realization by a vector transfer. Sections~\ref{sec:bending} and~\ref{sec:capacity} give the parameter dependence and assembly. The formalization reproves both exponent bounds, using two attributed excerpts of Barisser's Lean code for silver gluing and a hyperbolic inequality.
+
+\section{A finite estimate for nonuniform impulses}\label{sec:local}
+
+Consider nodes $x_i$ with spacings $d_i=x_{i+1}-x_i\in[1/2,1]$ and nonnegative masses $m_i$. Here $x_i$ denotes scalar time. We can extend the grid indefinitely to the right by zero masses. A two-coordinate trajectory on nodes $a,\ldots,n$ has positions $X_i$, incoming velocities $V_i$ and gradients $g_i$, satisfying
+\[
+ X_a=0,\quad V_a=(1,1),\quad V_{i+1}=V_i-m_i g_i,\quad X_{i+1}=X_i+d_i V_{i+1}.
+\]
+Require $g_i\ge0$ componentwise, $g_a=g_n=0$, $V_n=(-b,-c)$ with $b,c>0$, and numbers $f_i$ with $f_a=0$ satisfying
+\begin{equation}\label{eq:interp}
+ f_j\ge f_i+\ip{g_i}{X_j-X_i}+2\norm{g_j-g_i}^2\qquad(a\le i,j\le n).
+\end{equation}
+A nondecreasing function $R$ is a budget on $[A,B]$ if every such table on a subinterval satisfies
+\begin{equation}\label{eq:budget}
+ \log((b+c)/2)\le R(n)-R(a).
+\end{equation}
+
+\begin{theorem}\label{thm:local}
+For an absolute constant $C_0$,
+\[
+ \sum_{A\le i<B}\min(1,m_i)\le 1+C_0(1+R(B)-R(A))\log(2+B-A).
+\]
+\end{theorem}
+
+\subsection{Two return times}
+
+Use a scalar launch at node $a$ with position $y_a=0$, incoming velocity $v_a=1$ and gradient $\mu(y_i)_+$ at node $i$, where $0<\mu\le1/4$. Extend it freely to the left with slope one. The path is concave, linearly interpolated between nodes. When it returns to zero let $e$ be that time and $n>a$ the first node with $y_n\le0$. Its velocity there is $-G<0$, and the path continues freely. Duplicating the coordinate and taking $f_i=\mu(y_i)_+^2$ satisfies \eqref{eq:interp}, by $(s)_+(t-s)\le(s)_+((t)_+-(s)_+)$. Thus $\log G\le R(n)-R(a)$ on an admissible interval. In particular a mass $m_i\ge64$ with both neighbors available costs at least $1/2$ on $[i-1,i+1]$. Indeed, with $\mu=1/4$ the slope after $i$ is at most $-7$, enough to return by $i+1$.
+
+Use the same $\mu$ for launches $y,z$ at $a$ and $a+1$. While both paths are nonnegative, $yz'-y'z=d_a$. Both a drift and a simultaneous impulse preserve the determinant. If the second returns, the first must return earlier, since otherwise the determinant at the second return would be nonpositive. At the first return $d_a=G_1 z(e_1)$, and concavity gives $z(e_1)\le G_2(e_2-e_1)$. Thus
+\[
+ e_2-e_1\ge d_a/(G_1G_2).
+\]
+This argument remains valid for returns in the same drift.
+
+Fix $\mu=10^{-12}$ from now on. For a positive integer $N$ let $H_i$ be the duration $e-x_i$ for a launch at $i$, capped at $N/4$, with that cap also used for a missing return. For $A\le i$ and $i+1+N\le B$, put
+\[
+ D_i=H_{i+1}-H_i+2(R(i+1+N)-R(i)).
+\]
+Then $D_i\ge0$. Moreover, if $H_{i+1}<N/4$, the first launch returns and $1-G_1\le2D_i$. Indeed, both return nodes are then at most $i+1+N$ by the minimum spacing. Capping the earlier duration can only increase the difference. The inequality $z-1\ge\log z$ at $z=1/(G_1G_2)$ gives
+\[
+ H_{i+1}-H_i\ge d_i(-\log G_1-\log G_2).
+\]
+Use \eqref{eq:budget} twice, or use it on the second term and $-\log G_1\ge1-G_1$ on the first when $G_1\le1$. If $H_{i+1}=N/4$, nonnegativity is immediate.
+\subsection{A window with little change}
+Write $\gamma=10^{-20}$ and $\delta=\gamma/10^5$. For $A\le i\le B-N$ define
+\[
+ J_i=H_i+2\sum_{i\le k\le i+N}R(k)+NR(i).
+\]
+Then $J_{i+1}-J_i=D_i+N(R(i+1)-R(i))\ge0$.
+Call a window starting at $u$ quiet if $N\ge10^6$, $A\le u$, $u+3N\le B$ and $J_{u+2N}-J_u<\delta$. There $N(R(u+2N)-R(u))<\delta$ and
+\[
+ \sum_{i=u}^{u+N-1}D_i<\delta,\qquad |H_i-H_u|\le1\quad (u\le i\le u+N).
+\]
+For the last assertion, the two terms of $J$ involving $R$ together increase by at most $(3N+2)\delta/N$ on this shorter interval.
+
+\begin{lemma}\label{lem:quiet}
+In a quiet window, $H_u>N/5$.
+\end{lemma}
+\begin{proof}
+Suppose $P=H_u\le N/5$. The durations on $[u,u+N]$ all lie in $[P-1,P+1]$ without clipping. All masses strictly after $u$ through $u+N$ are at most 64 by the large-mass test. Thus $P\ge10000$. Indeed, at a return before 10000 time units the incoming speed could have dropped by at most $20001\cdot64\cdot10^{-12}\cdot10000<1$, since the positive height never exceeds the elapsed time.
+
+Write time relative to $x_u$. Pick a first launch $a$ with time in $[.40P,.41P]$ and a second $b$ with time in $[.45P,.46P]$, both satisfying $P(1-G)\le\gamma/10$. Each interval contains at least $P/200$ nodes by the upper spacing bound. The estimate $1-G\le2D_i$ and the sum bound guarantee a choice in each. Denote these two paths by $y,z$ and their return times by $e_y,e_z$. Then $e_z-e_y>P/40$.
+
+\paragraph{Separation.}
+For sample times $x_a\le x_j<x_i<e_y$, put $p_i=(y_i)_+$ and $q_i=(z_i)_+$. We claim
+\begin{equation}\label{eq:sep}
+ x_i-x_j\le10^7(|p_i-p_j|+|q_i-q_j|).
+\end{equation}
+First, both paths have slope at least $1/2$ between their respective launches and time $.51P$. To see this, write $w$ for the launch at $u$ and $s$ for the time of either selected launch, with path $Y$. At time $t$ in the indicated range, the determinant gives
+\[
+ Y'(t)=\frac{w(s)}{w(t)}+\frac{w'(t)}{w(t)}Y(t)
+ \ \ge\ \frac{s}{t}-\frac{t-s}{P-t}\ \ge\ \frac12.
+\]
+We used concavity from the initial and final zeros of $w$, and $0\le Y(t)\le t-s$.
+
+For $.51P\le t<e_y$ one has $z(t)\ge P/10000$. Indeed $z(.49P)\ge .015P$, the remaining time to $e_z$ is at least $P/40$, and $e_z-.49P\le2P$. Apply concavity. This proves \eqref{eq:sep} if $j<b$, using the first slope bound if $x_i\le.51P$. For $j\ge b$ use $P/10000\le y+z\le4P$ on the overlap from $x_b$ to $e_y$. The lower bound early follows from $y(x_b)\ge P/50$. There the ratio $z/(y+z)$ has derivative
+\[
+ \frac{y(x_b)}{(y+z)^2}\ge\frac1{1000P}
+\]
+between nodes and is continuous at them. The change of this ratio is at most $(|p_i-p_j|+|q_i-q_j|)/(p_i+q_i)$, proving the claim.
+
+\paragraph{A strict gain from a delayed coordinate.}
+Set $h=\gamma/P$, and use all nodes from $a$ through the first node on or after $e_z$. Use the following table, extending $z$ freely before $b$.
+\begin{align*}
+ X_i&=((1+h)y_i-h(x_i-x_a),\ z_i+x_b-x_a),\\
+ r_i&=((1+h)p_i,q_i),\qquad g_i=\mu r_i,\qquad f_i=\tfrac{\mu}2\norm{r_i}^2 .
+\end{align*}
+The free linear terms ensure that both initial slopes are one. Linearity of the drift and kick equations gives the prescribed motion, and the gradients vanish at the two ends.
+
+For \eqref{eq:interp}, after dividing by $\mu$, the left side minus the right side is at least
+\[
+ (1/2-2\mu)\norm{r_i-r_j}^2-h(1+h)p_i(x_i-x_j).
+\]
+This follows from $p_i(y_j-y_i)\le p_i(p_j-p_i)$ and its counterpart for $q$. Only $j<i$ with $p_i>0$ needs checking. In that case $p_i\le 2P$, and \eqref{eq:sep} with $x_i-x_j\ge 1/2$ implies $x_i-x_j\le4\cdot10^{14}\norm{r_i-r_j}^2$. The error is at most $16\cdot10^{14}\gamma\norm{r_i-r_j}^2$, which suffices.
+
+The final negative slopes have magnitudes $(1+h)G_y+h$ and $G_z$. Their mean is at least $1+h/5$ by the two choices of launch. Its logarithm is at least $h/10$. Since the last node lies before $u+2N$, \eqref{eq:budget} implies $\gamma/10\le P(R(u+2N)-R(u))\le\delta$, a contradiction.
+\end{proof}
+
+\subsection{Adding the scales}
+For a positive integer $L$, let $M=10^{15}$, $N=16ML$. A quiet window at $u$ satisfies
+\begin{equation}\label{eq:sparse}
+ \sum_{i\le k<j}\min(1,m_k)\le 1/L,\qquad i=u+ML,\quad j=i+L.
+\end{equation}
+In fact the pulse $y$ at $u$ stays positive through $w=j+ML$ by Lemma~\ref{lem:quiet}. Let $v$ be its incoming velocity and $Y=\min(y_i,y_j)>0$. Each outside time gap, from $u$ to $i$ and from $j$ to $w$, is at least $10^{14}L$. Thus $10^{14}L v_i\le y_i$ and $-10^{14}L v_j\le y_j$ by concavity. Since the middle time gap is at most $L$, the same inequalities give $\max(y_i,y_j)\le 2Y$. It follows that
+\[
+ \mu Y\sum_{i\le k<j}m_k\le v_i-v_j\le \frac{4Y}{10^{14}L},
+\]
+proving \eqref{eq:sparse}.
+
+For clarity about boundary cells, put $\Delta=R(B)-R(A)$ and define the nondecreasing function
+\[
+ W(t)=\begin{cases}
+ 10N(1+\Delta)&t>B,\\
+ 0&t\le B,\ t<A+N,\\
+ 1+J_{t-N}-J_A& A+N\le t\le B .
+ \end{cases}
+\]
+The interior values lie between 1 and $10N(1+\Delta)-1$ by the cap on $H$ and monotonicity of $R$. For a cell $[i,i+L)$ with $A\le i\le B$ and clipped mass greater than $1/L$ we have $W(i+3N)-W(i)\ge\delta$. This is immediate at the two boundaries. In the interior apply \eqref{eq:sparse} contrapositively at $u=i-ML$ and use monotonicity of $J$. On any grid of consecutive cells of length $L$, summing these differences telescopes with shift $3N/L=48M$. Thus the number of such dense cells divided by $L$ is $O(1+\Delta)$.
+
+Enclose $[A,B)$ in a dyadic interval starting at $A$ of length $2^k$ with $k=O(\log(2+B-A))$, setting the counted mass outside $[A,B)$ to zero. Stop descending the dyadic tree whenever a cell has mass at most the reciprocal of its length. A stopped root costs at most one. Each dense parent of length $L$ contributes at most $4/L$ through its stopped children, and every unit cell stops. The preceding count at each scale proves Theorem~\ref{thm:local}. \hfill$\square$
+\section{From local bounces to Heavy-Ball blocks}\label{sec:blocks}
+
+For the fixed schedule use the weights of \cite{MZ,Bar}
+\[
+ m_{T-1}=1,\qquad m_i=1+\beta_{i+1}m_{i+1},\qquad
+ h_i=m_i\eta_i,\qquad H=\sum_{i<T}h_i.
+\]
+For $i\le j<T$ let $R_{i,j}=\prod_{l=i+1}^j\beta_l$ and
+$\rho_{i,j}=m_jR_{i,j}/m_i$. We have $1\le m_i\le T$ and
+\begin{equation}\label{eq:ret}
+ m_i(1-\rho_{i,j})=\sum_{l=i}^{j-1}R_{i,l}\le j-i .
+\end{equation}
+Both $R$ and $\rho$ are multiplicative over consecutive intervals and lie in $[0,1]$. Unrolling the updates, the contribution of the gradient at $i$ to $x_j$ is $-h_i(1-\rho_{i,j})\nabla f(x_i)$, and to $x_T$ it is $-h_i\nabla f(x_i)$. In particular $\Delta_j=\sum_{i<j}h_i(1-\rho_{i,j})$ is nondecreasing and at most $H$.
+
+\paragraph{Retained intervals.}
+For every $[l,h]\subseteq[0,T-1]$ with $R_{l,h}\ge1/2$ all intermediate retentions are at least $1/2$. We will show that on any such interval the sum of $\min(1,\eta_i)$ is $O(\log^2(2T))$ if $\mathcal W\le1$ and $H$ is bounded by a fixed polynomial. The $R$ in the preceding section was a logarithmic budget, distinct from the retention products $R_{i,j}$.
+
+Write $r_{s+1}=R_{l,s}$ for $l\le s\le h$ and set $\sigma_l=0$, $\sigma_{s+1}=\sigma_s+r_{s+1}$. Then $v_s/r_s$ is the incoming velocity in the rescaled time for $l<s\le h$. Its jump at $\sigma_s$ is $-(\eta_s/r_{s+1})\nabla f(x_s)$ and the drift lasts $r_{s+1}$. These are precisely the dynamics in Section~\ref{sec:local}, with node times $\sigma_s$ and masses $\eta_s/r_{s+1}$.
+
+We use the one-sided Huber function $\phi_d(0)=0$, $\phi'_d(z)=\min(d,z_+)$. It is convex, nonnegative and $1$-smooth, with $\phi_d(z)\ge dz-d^2/2$. Each objective is a sum of nonnegative terms vanishing at zero. Each term is at most $1/2$-smooth, and only consecutive terms share a coordinate. Grouping terms by parity gives two $1/2$-smooth sums by orthogonality, hence a $1$-smooth objective.
+
+\subsection{A one-coordinate start}
+Start at $-e_1$ with the term $\phi_d(-x_1)/2$ and $d=2/(2+\Delta_l)$. Through time $l$, $x_1(s)=-1+d\Delta_s/2\le-d$, by induction using the constant gradient. Equality holds at $l$. This coordinate is nondecreasing. If $x_1(t)<0$ for $l<t\le h$, write $z=-x_1(t-1)>0$. Then
+\[
+ z\ge v_{t,1}\ge \sum_{s=l}^{t-1}\eta_s R_{s,t-1}z/2
+       \ge \frac z4\sum_{s=l}^{t-1}\eta_s.
+\]
+Thus if no exit occurs through $h$, the clipped sum is at most five. Otherwise let $a\le h$ be the first time the coordinate is nonnegative. The sum before update $a$ is at most five, including the crossing step. By retention, $v_{s,1}\le2v_{a,1}$ for $l<s\le a$. Dropping the initial deficit $d$ therefore gives an outgoing speed
+\[
+ U=v_{a,1}/r_a\ge 1/((2+H)T).
+\]
+
+\subsection{A static objective for every table}
+At a launch with speed $U>0$ on coordinate $i$, assume the accumulated objective has zero gradient and the state has velocity only along $i$. This coordinate has moved nondecreasingly to a position $\ell\ge0$, and every preceding term together has a globally nonpositive gradient component along $i$. Such a state can coast freely. Increasing the current coordinate cannot raise the accumulated objective, so it remains at its minimum. Later coordinates are fresh.
+
+For a table with outgoing magnitudes $b,c$ as in Section~\ref{sec:local}, take two fresh coordinates $k,j$. Define
+\[
+ C=2+b+c,\quad B=b^2+c^2+b+c,\quad Q=\sqrt{B/C},\quad w=\sqrt{(b+c)/B}.
+\]
+Use the linear map $L$ from the three physical coordinates $(i,k,j)$ to the two table coordinates with rows
+\[
+ (1,w(1+c),-b/Q),\qquad (1,-w(1+b),-c/Q).
+\]
+Direct multiplication gives $LL^\top=C I_2$ and $Q^2\ge(b+c)/2$ by $(b-c)^2\ge0$.
+
+Here are the interpolation details. For any data $(X_i,g_i,f_i)$ satisfying \eqref{eq:interp}, put
+\[
+ K=\conv\{g_i\},\quad
+ H_0(z)=\max_i\{\ip z{X_i}-f_i+2\norm{z-g_i}^2\},\quad
+ F(x)=\max_{z\in K}\{\ip zx-H_0(z)\}.
+\]
+The maximizer $G(x)$ is unique since $H_0$ is $4$-strongly convex. The loss from the maximum at any other $z$ is at least $2\norm{z-G(x)}^2$, by applying strong convexity along the segment and letting the mixing coefficient go to zero. Applying this at each other's maximizers gives $4\norm{G(x)-G(y)}\le\norm{x-y}$. The supporting inequalities then give $\nabla F=G$. At $z=g_i$ the $i$th term is maximal by \eqref{eq:interp}. Its quadratic term gives $G(X_i)=g_i$ and $F(X_i)=f_i$. In particular $F$ is nonnegative with minimum zero, and $G$ is componentwise nonnegative.
+
+For physical coordinates $Y$, add
+\[
+ (U^2/C)\,F(L(Y-\ell e_i)/U).
+\]
+This is $1/4$-smooth and nonnegative. At all earlier states the input is componentwise nonpositive, so the term vanishes there and at the origin. Its gradient is nonnegative along $i$ and nonpositive along $j$. To check the motion, write $s$ for elapsed rescaled time, $\mathbf1=(1,1)^\top$, and $X,V$ for the tabulated position and velocity. The physical displacement and rescaled velocity are
+\[
+ U\left(se_i-C^{-1}L^\top(s\mathbf1-X)\right),\qquad
+ U\left(e_i-C^{-1}L^\top(\mathbf1-V)\right).
+\]
+The first expression projects under $L/U$ to $X$, and both formulas obey the drift and impulse equations. At the end the velocity is exactly $UQ e_j$. The $i$ component decreases to zero and the $j$ component increases from zero, so the older terms remain inactive throughout. The last gradient vanishes. The final state can therefore serve as the next launch. In Lean, the same interpolation is applied directly to the lifted data, whose affine differences and squared gradient differences both scale by $U^2/C$.
+
+\subsection{The speed budget}
+At a node $t\in[a,h]$ any attainable launch speed $V$ can be tested by adding a final term $\phi_D(x_i-\ell)/2$, where $\ell$ is the current position and $D=(V/2)/(1+H)$. It is inactive through node $t$. The next velocity along $i$ is at least $V/2$, and the total adverse displacement from later gradients is at most $DH/2$ since the old gradient along $i$ is nonpositive. The Huber affine inequality yields
+\[
+ \mathcal W\ge (V/2)^2/(4(1+H)).
+\]
+Hence $V\le4(1+H)$ if $\mathcal W\le1$. For each node use the supremum of $2\log V$ over attainable states as the budget. Free coasting makes this nondecreasing, and the table construction gives \eqref{eq:budget}. The budget difference is at most
+$2\log(4(1+H))+2\log((2+H)T)$. All constructions use at most two additional coordinates per transfer, so $2T+3$ dimensions suffice. The choices are made successively from earlier trajectories, and the proof of inactivity ensures that the final static objective realizes the whole trajectory.
+
+\begin{proposition}\label{prop:count}
+If $\mathcal W\le1$ and $H=O(T^9)$, then every interval $[l,h]$ with $R_{l,h}\ge1/2$ satisfies
+$\sum_{s=l}^h\min(1,\eta_s)=O(\log^2(2T))$.
+\end{proposition}
+\begin{proof}
+Use Theorem~\ref{thm:local} from $a$ to $h$ and $\eta_s\le\eta_s/r_{s+1}$. Add the initial cost of at most five and at most one for step $h$. The no-exit case was already covered.
+\end{proof}
+
+Consequently $\sum_i m_i\min(1,\eta_i)=O(T\log^2(2T))$. Indeed, denote the common interval bound by $D$. For fixed $j$ the sum $\sum_{i=0}^j R_{i,j}\min(1,\eta_i)$ is at most $2D$ by induction. Take the earliest $l$ with $R_{l,j}\ge1/2$. The suffix costs at most $D$. If $l>0$, the remaining terms are the preceding sum at $l-1$ times $R_{l-1,j}<1/2$. Sum over $j$ and exchange the finite sums.
+\section{Checkpoint transfers with loss tending to one}\label{sec:bending}
+
+This section adapts \cite[Section 4]{Bar} to a free small parameter. Fix $0<\varepsilon<1/10$ and take
+\[
+ c=1+\varepsilon,\quad R_*=\sqrt{c^2+\varepsilon^2},\quad
+ \cc=\frac{c}{1-\varepsilon},\qquad K=2/\varepsilon .
+\]
+Thus the three small parameters used in the bending argument are all set equal to $\varepsilon$, and $\cc\downarrow1$ as $\varepsilon\downarrow0$. Constants denoted by $C_\varepsilon$ may grow arbitrarily fast as $\varepsilon$ decreases. We fix $\varepsilon$ before taking the limit in $T$.
+
+\subsection{Geometry and response of one link}
+Use positive coordinates for the slope set
+\[
+ D=\{(p,q):p,q\ge0,\ p\ge\varepsilon q,\quad
+         p^2+(q+\varepsilon)^2\le R_*^2\}.
+\]
+It is compact convex with $p\le c$, $q\le1$, and endpoints $(c,0)$, $(\varepsilon,1)$ of its circular arc. Let $P_D(u,w)=(p,q)$ denote Euclidean projection. Given a threshold $\ell\ge0$, scale $\rho>0$ and initial offset $W\ge1$, use the term
+\begin{align}
+ u&=(x-\ell)/(2\rho)-W/\varepsilon,\qquad w=W-y/(2\rho),\nonumber\\
+ \Psi(x,y)&=2\rho^2\max_{(p,q)\in D}
+       \{pu+qw-(p^2+q^2)/2\}.\label{eq:psi}
+\end{align}
+The maximizer is $P_D(u,w)$, so $\Psi$ has gradient $\rho(p,-q)$ and is convex and $1/2$-smooth by nonexpansiveness of projection. It is nonnegative and vanishes for $x\le\ell,\ y\ge0$, since then $pu+qw\le0$. For $y\ge 2\rho W$ one has $w\le0$ and projection has $q=0$ for every $x$, as replacing $q$ by zero preserves feasibility.
+
+If $u\ge\varepsilon$, then $p\ge\varepsilon$ for every $w$ since for each feasible $q$ the horizontal slice contains $(\varepsilon,q)$. If also $w\ge1$, put $\sigma=(w+\varepsilon)/u$. Then
+\begin{equation}\label{eq:slope}
+ \frac qp=\varphi(\sigma)=
+ \begin{cases}
+ 0,&\sigma\le\varepsilon/c,\\
+ \sigma-(\varepsilon/R_*)\sqrt{1+\sigma^2},
+      &\varepsilon/c<\sigma\le c/\varepsilon,\\
+ 1/\varepsilon,&\sigma>c/\varepsilon.
+ \end{cases}
+\end{equation}
+Indeed $(u,w)$ lies on or outside the disk. In the middle range the radial projection from $(0,-\varepsilon)$ lies on the arc. Below that range the displacement from $(c,0)$ is a nonnegative combination of $(c,\varepsilon)$ and $(0,-1)$, which are outward normals there. Above the range the displacement from $(\varepsilon,1)$ is a nonnegative combination of $(\varepsilon,c)$ and $(0,1)$, again outward normals. This proves the formula and shows that $\varphi$ is continuous and nondecreasing.
+
+Consider a checkpoint $k<T$. For the first checkpoint start the link at time $s_0=0$, from rest with $u(0)=U-W/\varepsilon$, $w(0)=W$. Put $S=m=1$ and $\alpha=0$. For subsequent checkpoints, let $j<k$ be the preceding selected checkpoint, $s_0=j+1$ and set
+\[
+ S=m_j(1-\rho_{j,k})\ge1,\qquad m=m_j.
+\]
+In this case the incoming $u$ velocity at $s_0$ is $U$, the $w$ velocity is zero and
+$u(s_0)=(1-\alpha)U-W/\varepsilon,\ w(s_0)=W$, with $\alpha\in[0,\varepsilon]$ given. In both cases the update of $(u,w)$ at $s_0\le s<k$ multiplies the velocity by $\beta_s$ and subtracts $(\eta_s/2)(p_s,q_s)$, where $(p_s,q_s)=P_D(u(s),w(s))$. Define $L_s=h_s(1-\rho_{s,k})$ and $A=\tfrac12\sum_{s_0\le s<k}L_s$. The terminal equations are
+\begin{align}
+ u(k)&=(S-\alpha)U-W/\varepsilon-\tfrac12\sum_{s_0\le s<k}L_s p_s,\nonumber\\
+ w(k)&=W-\tfrac12\sum_{s_0\le s<k}L_s q_s,\qquad
+       \frac{mL_s}{S}\le h_s.\label{eq:terminal}
+\end{align}
+These follow by \eqref{eq:ret}. In the subsequent case the inequality uses $\rho_{j,k}=\rho_{j,s}\rho_{s,k}\le\rho_{s,k}$. The initial displacement $(1-\alpha)U$ accounts for the first step of the free response $SU$.
+
+\subsection{Controlling the turn}
+\begin{lemma}\label{lem:turn}
+There is a finite $W_*>1$ depending only on $\varepsilon$ such that if $W=W_*$,
+$u(s_0)\ge c(W_*+\varepsilon)/\varepsilon$ and $u(k)\ge\varepsilon$, then $w(k)>1$.
+\end{lemma}
+\begin{proof}
+Choose $M_0=R_*/\varepsilon>1$ and $W_*$ so large that
+\[
+ W_*+\varepsilon > c(c^2/\varepsilon^2)^{M_0-1}.
+\]
+Since $p_s\ge0$, the $u$ increments, once nonpositive, stay nonpositive. The minimum is at an endpoint, so $u(s)\ge\varepsilon$ throughout. While rising, $u$ is at least its initial value, $w=W_*$ and $q=0$ by \eqref{eq:slope} and induction. Let $i$ be the first index with $u(i+1)\le u(i)$, taking $i=k$ if none. Thus $w(i)=W_*$, the incoming $w$ velocity is zero there, and $q_i=0$. If $i=k$ we are done.
+
+Write $\Delta u_s=u(s)-u(s+1)$, $\Delta w_s=w(s)-w(s+1)$, both nonnegative from $i$ on, and set $\sigma_s=(w(s)+\varepsilon)/u(s)$. Suppose $l>i$ is the first index with $w(l)\le1$. For $i\le s<l$ we have
+\begin{equation}\label{eq:turnstep}
+ \Delta w_s\le\varphi(\sigma_s)\Delta u_s,\qquad
+ \sigma_{s+1}-\sigma_s\ge
+ (\sigma_s-\varphi(\sigma_s))\frac{\Delta u_s}{u(s+1)}\ge0 .
+\end{equation}
+At $i$ the first inequality follows from $\Delta w_i=0$. The second follows by subtraction. Inductively the previous ratio bound is preserved by multiplication by $\beta_s\ge0$ and addition of the new force with ratio $\varphi(\sigma_s)$, since $\varphi$ is nondecreasing. This proves both inequalities even for a zero step. As $\sigma_l\le c/\varepsilon$, none of the preceding ratios can enter the upper branch.
+
+Let $h\in[i,l-1]$ be the first index with $\sigma_h>\varepsilon/c$. It exists because $w$ decreased, and $w(h)=W_*$. For $h\le s<l$ the middle formula gives
+$\sigma_s-\varphi(\sigma_s)\ge\sigma_s/M_0$. By \eqref{eq:turnstep} and Bernoulli's inequality,
+\[
+ (\sigma_{s+1}/\sigma_s)^{M_0}\ge
+ 1+\Delta u_s/u(s+1)=u(s)/u(s+1).
+\]
+Multiplying yields
+$W_*+\varepsilon=\sigma_h u(h)\le (w(l)+\varepsilon)(\sigma_l/\sigma_h)^{M_0-1}
+\le c(c^2/\varepsilon^2)^{M_0-1}$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:root}
+For both initializations there exist $U>0$ and $W\ge1$ giving $(u(k),w(k))=(\varepsilon,1)$ and satisfying
+\begin{equation}\label{eq:cost}
+ 2mU\le\cc\left(C_\varepsilon m+\sum_{s_0\le s<k}h_s\right).
+\end{equation}
+Moreover $u(s)+W/\varepsilon>0$ from $s_0$ through $k$.
+\end{lemma}
+\begin{proof}
+Fix $U_*>0$ so large that
+$(1-\varepsilon)U_*-W_*/\varepsilon\ge c(W_*+\varepsilon)/\varepsilon$.
+Use the continuous functions $F_1=u(k)-\varepsilon$, $F_2=w(k)-1$ of $(U,W)$. If $A/S\le U_*/\varepsilon$, take a rectangle with $0\le U\le U_{\max}$ and $1\le W\le 2+A$. Otherwise take $U_*\le U\le U_{\max}$ and $1\le W\le W_*$. In either case write $W_{\max}$ for the top value and take
+\[
+ U_{\max}=U_*+\frac{\varepsilon+1+W_{\max}/\varepsilon+cA}{S-\alpha}.
+\]
+Equation \eqref{eq:terminal} gives $F_1>0$ on the right and $F_2\le0$ on the bottom. On the first rectangle the left side has $F_1<0$ and the top has $F_2>0$.
+
+On the second rectangle, if $U=U_*$ and $u(k)\ge\varepsilon$, unimodality gives $u(s)\ge\varepsilon$ throughout. Hence $p_s\ge\varepsilon$ and
+$u(k)\le SU_* -W/\varepsilon-\varepsilon A<0$, a contradiction. Thus $F_1<0$ on the left. On the top, $F_1\ge0$ implies $F_2>0$ by Lemma~\ref{lem:turn}. Replace $F_2$ by
+$F_2+\lambda(W-1)\max(0,-F_1)$ with $\lambda$ sufficiently large that this is positive on the whole top. This is possible by compactness of the top subset where $F_2\le0$ and strict negativity of $F_1$ there. The modification leaves the bottom and the zero set of $F_1$ unchanged. The rectangle sign theorem (Poincar\'e--Miranda) now gives a simultaneous zero in both cases. Equivalently, apply Brouwer's fixed point theorem to the identity minus the two functions followed by projection onto the rectangle. The face signs force both functions to vanish at a fixed point.
+
+At a zero $U>0$ and
+\[
+ 2mU\le \frac{2m}{(1-\varepsilon)S}(\varepsilon+W/\varepsilon+cA).
+\]
+In the first case $W/S\le 2+U_*/\varepsilon$, and in the second $W/S\le W_*$. The last term is at most $\cc\sum h_s$ by \eqref{eq:terminal}. This proves \eqref{eq:cost} for some fixed $C_\varepsilon\ge1$. Finally $u(s)+W/\varepsilon$ is positive at both endpoints and unimodal, which proves the last assertion.
+\end{proof}
+\subsection{Chaining the links}
+
+Choose any ordered subset of the candidate steps $\eta_k>K$. For each selected $k$ let $m,s_0$ be as above relative to its previous selected checkpoint, and put
+\[
+ P_*=\prod_{\text{selected }k}
+ \frac{h_k}{\cc\left(C_\varepsilon m+\sum_{s_0\le s<k}h_s\right)}.
+\]
+Let $H_{\rm tail}$ be the sum of $h_s$ strictly after the last selection, or $H$ for the empty selection. We claim
+\begin{equation}\label{eq:payoff}
+ \mathcal W\ge\frac{(1-\varepsilon)^2}{4}
+ \frac{P_*^2}{1+H_{\rm tail}} .
+\end{equation}
+
+Start at a unit coordinate, adjoining a fresh output coordinate at each link. In the first link take $\ell=0$ and $\rho=1/(2U)$ using Lemma~\ref{lem:root}. Thus $x=1,y=0$ realizes the first initialization. At checkpoint $k$, the projection is $(\varepsilon,1)$ and $y(k)=2\rho W-2\rho$. The new outgoing velocity $v$ after the checkpoint step is at least $\eta_k\rho$ since the outgoing velocity was nonnegative. Therefore its weighted size $m_k v$ is at least $h_k\rho$.
+
+To pass to the next link relabel this checkpoint $j$, and write its parameters as $\rho_{\rm old}, W_{\rm old}$. Set
+\[
+ \ell=2\rho_{\rm old}W_{\rm old},\qquad
+ \alpha=2\rho_{\rm old}/v<\varepsilon,\qquad \rho=v/(2U)
+\]
+where $U,W$ are obtained from Lemma~\ref{lem:root} for the next checkpoint. The shared coordinate has position $\ell+(1-\alpha)v$ and velocity $v$ at time $j+1$, realizing the prescribed initialization. It was nondecreasing through $j$ with final position $\ell-2\rho_{\rm old}$, so the new term had zero force through $j$. Throughout the new link Lemma~\ref{lem:root} places the shared coordinate strictly above $\ell$. Thus the preceding term has zero output force there regardless of its other coordinate. The fresh output increases weakly until the next checkpoint, so all these assertions hold inductively for the sum of the static links. The ratio of the next weighted velocity to the previous one is at least $h_k/(2m_j U)$. Equation \eqref{eq:cost} therefore bounds the last weighted velocity $M$ below by $P_*$.
+
+For the last link add $\tfrac12\phi_d(y-2\rho W)$ with $d=(M-2\rho)/(1+H_{\rm tail})$. It is inactive up to and including the last selected node, and $2\rho\le\varepsilon M$ by the filter. The preceding output force can only increase the terminal coordinate, so the excess over threshold at the horizon is at least $M-2\rho-dH_{\rm tail}/2$. The Huber affine bound proves \eqref{eq:payoff}. Smoothness follows from the parity argument in Section~\ref{sec:blocks}. For an empty selection the scalar objective $\tfrac12\phi_{1/(1+H)}(x)$ started at $1$ gives a gap at least $1/(4(1+H))$ by the same affine bound and the gradient cap.
+\section{Checkpoint selection and conclusion}\label{sec:capacity}
+\subsection{A weighted selection inequality}
+
+We include the capacity argument of \cite[Proposition 4.6]{Bar}, based on \cite{MZ}, to make explicit the range of the parameter. Let $b>0$, $p_b=\log_2(1+\sqrt{1+b})$ and $\nu=1/p_b\in(0,1)$. In an alternating list
+\[
+ g_0,a_1,g_1,\ldots,a_L,g_L
+\]
+let gaps $g_i$ be positive and weights $a_j$ nonnegative. A selection $S$ retains some positive weights as separators and merges all other entries by addition between separators, including both exterior pieces. With resulting gaps $s_0,\ldots,s_l$ for $l=|S|$ and $s_f=s_l$, define
+\[
+ P(S)=\frac{\prod_{j\in S}a_j}{b^l\prod_{i=0}^{l-1}s_i},\quad
+ V_S=\frac{s_f}{P(S)},\quad V=\min_S V_S,\quad
+ D_\nu(g)=\left(\sum_{i=0}^L g_i^\nu\right)^{1/\nu}.
+\]
+Empty products are one.
+\begin{lemma}\label{lem:capacity}
+One has $V\le D_\nu(g)$ and
+$\max_S P(S)^2/s_f\ge 4/(2^{2/\nu}D_\nu(g))$.
+\end{lemma}
+\begin{proof}
+Induct on $L$ for the first assertion, which is immediate for $L=0$. Condition on the empty set or the inclusion of any one $j$ with $a_j>0$. The two sides split independently, so
+\begin{equation}\label{eq:recursion}
+ V=\min\left\{\sum_i g_i+\sum_j a_j,\quad
+      \min_{j:a_j>0}(b/a_j)V_{\rm left}(j)V_{\rm right}(j)\right\}.
+\end{equation}
+For fixed gaps $V$ is continuous on the nonnegative orthant, since costs selecting a weight that tends to zero diverge locally. On the superlevel $V\ge\sum g_i$, the recursion and induction bound each $a_j$ above by $b D_\nu(g)^2/\sum g_i$. Thus $V$ attains a maximum. If any maximizing weight vanishes, merge its two adjacent gaps and use induction and subadditivity of the $\nu$ power. Otherwise take a positive maximizer and call selections attaining $V$ tight.
+
+Inserting $j$ into a gap $x+a_j+y$ multiplies its selection cost by
+$bxy/(a_j(x+a_j+y))$, strictly increasing in each of $x,y>0$. More separators shorten the available pieces. Inserting $S_1\setminus S_2$ in the same order into $S_1\cap S_2$ and into $S_2$ gives
+\[
+ V_{S_1}V_{S_2}\ge V_{S_1\cap S_2} V_{S_1\cup S_2}.
+\]
+If $S_1,S_2$ are disjoint and nonempty the first insertion already gives strict inequality. Consequently tight sets are closed under intersection and two nonempty tight sets must meet. Some nonempty set is tight since otherwise slightly increasing one weight raises the minimum. The intersection $S_*$ of all nonempty tight sets is therefore nonempty and tight. The empty selection must be tight too, since otherwise decreasing a weight in $S_*$ slightly would raise every tight cost. These perturbations use the strict slack of the finitely many nontight costs.
+
+If $S_*$ contains two weights $u\ge v>0$, replace them by $u+t,v-t+t^2/(4u)$ for small $t>0$. This increases their sum and strictly decreases their product, whose change is $(v-u)t-3t^2/4+t^3/(4u)$. Every nonempty tight selection includes both weights, so its gaps are unchanged and its cost increases. The empty cost also increases, a contradiction. Thus a singleton $\{j\}$ ties the empty selection. If $x,y$ are the empty costs on the two sides, then
+\[
+ V=x+y+a_j=bxy/a_j,\qquad
+ V=\tfrac12\left(x+y+\sqrt{(x+y)^2+4bxy}\right).
+\]
+In this display the last expression is obtained by eliminating $a_j$. Recursion forces $x,y$ to be the respective minima on the two sides, so induction will finish if $V^\nu\le x^\nu+y^\nu$.
+
+By homogeneity and symmetry set $x=e^s,y=e^{-s}$, $s\ge0$. Write $d=\sqrt{1+b}$,
+$Z=\cosh s+\sqrt{\sinh^2s+d^2}$ and $w(s)=\nu\log Z-\log(2\cosh(\nu s))$. We have $w(0)=w(\infty)=0$ in the limiting sense. For $s>0$,
+\[
+ w'(s)/\nu=\frac{\sinh s}{\sqrt{\sinh^2s+d^2}}-\tanh(\nu s).
+\]
+Its sign is the sign of $\sinh s/\sinh(\nu s)-d$. The ratio increases strictly from $1/\nu=\log_2(1+d)<d$ to infinity, since $u\coth u$ increases for $u>0$ and $2^d>1+d$ for $d>1$. Hence $w\le0$, completing the induction.
+
+Finally increase $g_L$ by $D=D_\nu(g)$. This changes only the last merged gap and the new capacity is at most $2^{1/\nu}D$ by subadditivity. Some selection therefore satisfies $(s_f+D)/P(S)\le2^{1/\nu}D$. Using $(s_f+D)^2\ge4s_f D$ proves the second assertion.
+\end{proof}
+
+\subsection{Closing the estimates}
+Take $b=\cc$, $p_b=1/\nu$. Use one slot per step, with $g_0=C_\varepsilon$ and, for $0\le s<T$,
+\[
+ a_{s+1}=h_s\,\mathbf 1_{\eta_s>2/\varepsilon},\qquad
+ g_{s+1}=C_\varepsilon(1+m_s\min(1,\eta_s)).
+\]
+Enlarge $C_\varepsilon$ if necessary so it is at least $2/\varepsilon$. Each $a_{s+1}+g_{s+1}$ dominates $h_s$, and at each selected step $s$, $g_{s+1}\ge C_\varepsilon m_s$. Thus each merged gap preceding a selection dominates the cost inside the parentheses defining $P_*$ in Section~\ref{sec:bending}. Likewise $s_f\ge1+H_{\rm tail}$. Applying \eqref{eq:payoff} to every selection and then Lemma~\ref{lem:capacity} gives
+\begin{equation}\label{eq:global}
+ \mathcal W\ge\frac{(1-\varepsilon)^2 P(S)^2}{4s_f},\qquad
+ \mathcal W\ge\frac{(1-\varepsilon)^2}{2^{2/\nu}D_\nu(g)}.
+\end{equation}
+
+Suppose $\mathcal W\le1$, since otherwise our desired lower bound is immediate. First we verify the polynomial bound on $H$ required by Proposition~\ref{prop:count}. Increase the last primitive gap by one. By the first part of \eqref{eq:global} and $s_f+1\ge2\sqrt{s_f}$,
+\[
+ V_{\rm padded}=\min_S (s_f+1)/P(S)\ge1-\varepsilon.
+\]
+The sum of all padded primitive gaps is $O_\varepsilon(T^2)$ since $m_i\le T$. All gaps are at least one. Thus either side of any selected weight in \eqref{eq:recursion} has capacity $O_\varepsilon(T^{2/\nu})$. The recursion gives $a_j=O_\varepsilon(T^{4/\nu})$ for each positive weight. Since $1/\nu=p_b\le2$, we have $H=O_\varepsilon(T^9)$, including the contribution of steps with $\eta_s\le 2/\varepsilon$.
+
+Proposition~\ref{prop:count} and its corollary now give
+\[
+ \sum_{i=0}^T g_i^\nu\le\sum_{i=0}^T g_i
+   = O_\varepsilon(T\log^2(2T)).
+\]
+Even weakening the logarithmic power to four as in the formalization, \eqref{eq:global} gives, uniformly over all schedules for sufficiently large $T$,
+\[
+ \mathcal W\ge b_\varepsilon(T\log^4 T)^{-p_b},\qquad
+ p_b=\log_2\left(1+\sqrt{1+\frac{1+\varepsilon}{1-\varepsilon}}\right)
+\]
+with $b_\varepsilon>0$. For each fixed $p>\ps$, choose $\varepsilon$ small enough that $p_b<p$. The logarithm can then be absorbed into $T^{p-p_b}$ with a constant depending on $p$. Taking the infimum proves Theorem~\ref{thm:main}. \hfill$\square$
+
+\paragraph{Formal verification.}
+The accompanying Lean theorem \texttt{C35b.exact\_exponent} proves the defining liminf equality. In the code, step $s$ is indexed by $s+1$, and state $x_s$ has the same index $s$ as here. The proof of the local estimate uses finite sums and a sliding window for the last counting step. The formal bending argument uses a one-sided slope estimate and an exponential invariant in place of the exact angle formula above. It also proves the rectangle zero lemma directly. The formal silver schedule and weighted capacity argument include MIT-licensed adaptations of Andrew Barisser's QEDCore proofs. See the accompanying replay guide for the source revisions and module map.
+\begin{thebibliography}{9}
+\bibitem{AP} J. M. Altschuler and P. A. Parrilo.
+Acceleration by stepsize hedging: Silver Stepsize Schedule for smooth convex optimization.
+\emph{Mathematical Programming} 213 (2025), 1105--1118.
+\href{https://doi.org/10.1007/s10107-024-02164-2}{doi:10.1007/s10107-024-02164-2}.
+\bibitem{Bar} A. Barisser.
+An $\widetilde\Omega(T^{-4/3})$ last-iterate lower bound for Heavy-Ball with predetermined bounded momentum.
+December 2026 preprint.
+\href{https://doi.org/10.5281/zenodo.25098281}{Zenodo 25098281}.
+\href{https://github.com/barisser/qedcore/blob/e7f8883e0b27450d49b16f82eb5abcc6f5c70e23/papers/heavy-ball-lower-bound/manuscript.pdf}{Manuscript used here}.
+\bibitem{MZ} J. Ma and J. Zhang.
+A lower bound for the Heavy-Ball method on smooth convex functions.
+\href{https://arxiv.org/abs/2609.08656}{arXiv:2609.08656}.
+\bibitem{YL} Y. Ye and K. Liu.
+Silver rate is (almost) optimal for gradient descent.
+\href{https://arxiv.org/abs/2609.09152}{arXiv:2609.09152}.
+\end{thebibliography}
+\section*{AI disclosure}
+I used DeepSeek V4.1 Flash 1017, gpt-6.3-astra, and SubQ Savant 1.4 for this project.
+\end{document}
