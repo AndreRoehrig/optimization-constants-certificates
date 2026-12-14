@@ -4,6 +4,8 @@
 
 [Lean formalization](lean/C85/Catalogue.lean) · [Reproduction instructions](lean/README.md) · [Overview](README.md)
 
+The [Zenodo preprint](https://doi.org/10.5281/zenodo.25203280) develops this proof for Popa’s prescribed error and proves that both infima agree. [PDF](Popa-commutators.pdf) · [Citation](README.md#paper-and-citation)
+
 ## Statement
 
 For an infinite-dimensional complex Hilbert space $H$, put

@@ -17,7 +17,7 @@ lake env bash replay.sh
 
 The first Lake command obtains cached dependencies for the imported Mathlib modules. A full `lake exe cache get` also works. The build compiles the local proofs. The [replay script](replay.sh) calls Lean's `leanchecker` on each of the 19 modules in [C85](C85) in sequence. For each module the kernel rechecks its declarations starting from its imports. The root [C85.lean](C85.lean) only imports the result and prints the expanded type and the axiom reports.
 
-The four reports should each list only `[propext, Classical.choice, Quot.sound]`. The [recorded run](REPLAY.txt) used a clean build of the project with cached dependencies. It is an automated local check with Lean's own kernel. Independent replay and comparison with the catalogue statement are welcome.
+The four reports should each list only `[propext, Classical.choice, Quot.sound]`. The [recorded run](REPLAY.txt) used a clean build of the project with cached dependencies. It is an automated local check with Lean's own kernel. [Will Kirschenman reported a separate replay and comparison](https://github.com/teorth/optimizationproblems/pull/803#issuecomment-7702779194) for the 19 modules at `ebea777`. The [paper and its Lean supplement](https://doi.org/10.5281/zenodo.25203280) also cover prescribed errors and arbitrary universes.
 
 ## What to inspect
 

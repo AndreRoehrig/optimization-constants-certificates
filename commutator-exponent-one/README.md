@@ -20,6 +20,16 @@ The new upper bound holds for each fixed integer $K\ge1$ and all sufficiently sm
 
 First take $\varepsilon$ to zero with $K$ fixed. Then let $K$ grow. The constants can depend on $K$, so the stronger estimate $m_H(\varepsilon)=O(\log(1/\varepsilon))$ remains open.
 
+## Paper and citation
+
+[André Röhrig](https://orcid.org/0009-0003-0553-6680). *[The sharp logarithmic exponent in Popa’s commutator problem](https://doi.org/10.5281/zenodo.25203280)*. Zenodo preprint, 14 December 2026, version 1.0.0.
+
+[Read the paper](Popa-commutators.pdf) · [BibTeX](Popa.bib) · [TeX source](https://zenodo.org/records/25203280/files/Popa-paper-source.zip) · [Lean supplement](https://zenodo.org/records/25203280/files/Popa-Lean.zip)
+
+Theorem 1 proves that prescribing the error exactly gives the same infimum as the catalogue’s inequality constraint. It then proves the limit above. The accompanying supplement treats arbitrary Hilbert-space universes. Its six statements include `Popa.equal_costs` and `Popa.exponent`.
+
+The PDF here matches the Zenodo copy. The paper and its TeX source carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The archived Lean supplement carries Apache-2.0.
+
 ## Why the upper exponent approaches one
 
 In Tao's block matrices the error can be confined to a single corner. The cost of reducing that error depends on the growth of the matrix coefficients. I control this growth by arranging that two diagonal series agree through order $K+1$ after adding the required quadratic term to one side.
@@ -30,7 +40,7 @@ Each return edge controls one new order without disturbing earlier orders. Shari
 
 ## Verification
 
-- The [Lean project](lean) proves the upper estimate, Popa's lower bound and the limit. The [expanded theorem](lean/C85/Catalogue.lean) states the catalogue equality directly in terms of bounded operators and their norms. The [local replay log](lean/REPLAY.txt) records the module checks and axiom reports. Independent confirmation is welcome.
+- The [Lean project](lean) proves the upper estimate, Popa's lower bound and the limit. The [expanded theorem](lean/C85/Catalogue.lean) states the catalogue equality directly in terms of bounded operators and their norms. The [local replay log](lean/REPLAY.txt) records the module checks and axiom reports. [Will Kirschenman](https://github.com/teorth/optimizationproblems/pull/803#issuecomment-7702779194) independently replayed the 19 modules at [`ebea777`](https://github.com/AndreRoehrig/optimization-constants-certificates/tree/ebea777ed1aff946e2c7b3fcf922447d9355e315/commutator-exponent-one/lean) and checked the catalogue statement. His report predates the six-statement supplement.
 - The [arithmetic checks](checks.py) test the cycle identities and the final block matrices over two prime fields. These finite tests keep the boundary terms. The infinite construction and its norm estimates are proved in Lean.
 - The [diagram source](draw.py) generates the SVG with no external assets. Run the following from this directory to repeat the tests and regenerate the figure. Both scripts use only the Python standard library.
 
