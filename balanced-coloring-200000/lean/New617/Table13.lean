@@ -1,0 +1,122 @@
+module
+public import New617.Config
+@[expose] public section
+noncomputable section
+namespace CaseA
+set_option maxHeartbeats 12000000 in
+def table13 : Setup where
+  N := 61
+  A := 0.3642109
+  a := 0.0128329
+  m := 0.0776447
+  w := 0.0507502
+  σ := 0.1798049
+  V := 0.4921181
+  lam := 0.1495925
+  q := 0.1356888
+  x := 0.027567
+  K := 73.879179132639
+  p := 0.01412119
+  pad := 0.007191424
+  P := 1.061505343487
+  η := 0.022400916507
+  g := 0.000169683323
+  ξ := 0.068638691923
+  θ := 0.080948808077
+  γ := 0.124377619564
+  U := 0.030377753553
+  β := 0.029636832735
+  plus := 0.030377905443
+  minus := 0.05277882195
+  G := 0.029833251845
+  W := 0.03034229696
+  base := ⟨0, 2.032032554788, 2.083387148792, 12.708661607632, 0.157776558107, 0, 2.05073645769, 73.879179132639⟩
+  single := ⟨0.1495925, 2.919489813317, 2.42174540108, 2.919489813317, 0.226682910709, 0.071298919598, 2.919489813317, 74.879179132639⟩
+  two := ⟨0.299185, 5.183143794404, 2.949309423989, 5.183143794404, 0.402443644974, 0.166172357715, 5.183143794404, 75.879179132639⟩
+  C1 := 0.047143345311
+  C2 := 0.051602375835
+  npos := by norm_num [eps]
+  ncap := by norm_num [eps]
+  AP := by norm_num [eps]
+  ap := by norm_num [eps]
+  mp := by norm_num [eps]
+  wp := by norm_num [eps]
+  sp := by norm_num [eps]
+  shalf := by norm_num [eps]
+  vp := by norm_num [eps]
+  lp := by norm_num [eps]
+  qp := by norm_num [eps]
+  xp := by norm_num [eps]
+  xp' := by norm_num [eps]
+  kp := by norm_num [eps]
+  kcap := by norm_num [eps]
+  p0 := by norm_num [eps]
+  p1 := by norm_num [eps]
+  p2 := by norm_num [eps]
+  A0 := by norm_num [eps]
+  A1 := by norm_num [eps]
+  pmin := by norm_num [eps]
+  plim := by norm_num [eps]
+  eta := by norm_num [eps]
+  ep := by norm_num [eps]
+  gl := by norm_num [eps]
+  gs := by norm_num [eps]
+  gp := by norm_num [eps]
+  qsmall := by norm_num [eps]
+  qfull := by norm_num [eps]
+  cred := by norm_num [eps]
+  xi := by norm_num [eps]
+  θp := by norm_num [eps]
+  θl := by norm_num [eps]
+  θs := by norm_num [eps]
+  gu := by norm_num [eps]
+  gp' := by norm_num [eps]
+  gain := by norm_num [eps]
+  lowPt := by norm_num [eps]
+  hiPt := by norm_num [eps]
+  mu := by norm_num [eps]
+  err := by norm_num [eps]
+  bet := by norm_num [eps]
+  pp := by norm_num [eps]
+  pp' := by norm_num [eps]
+  pm := by norm_num [eps]
+  pm' := by norm_num [eps]
+  fg := by
+    constructor <;> norm_num [eps]
+  v0 := by norm_num [eps]
+  d0 := by norm_num [eps]
+  fs := by
+    constructor <;> norm_num [eps]
+  v1 := by norm_num [eps]
+  ft := by
+    constructor <;> norm_num [eps]
+  v2 := by norm_num [eps]
+  bx := by norm_num [eps,Scale.Q,Scale.T]
+  bx' := by norm_num [eps,Scale.Q,Scale.T]
+  b1 := by norm_num [eps,Scale.Q,Scale.T]
+  b1' := by norm_num [eps,Scale.Q,Scale.T]
+  uneg := by norm_num [eps,Scale.Q,Scale.T]
+  upos := by norm_num [eps,Scale.Q,Scale.T]
+  upos' := by norm_num [eps,Scale.Q,Scale.T]
+  g0 := by norm_num [eps]
+  g1 := by norm_num [eps]
+  gs1 := by norm_num [eps,Scale.Q,Scale.T]
+  Wp := by norm_num [eps]
+  Wle := by norm_num [eps]
+  s0 := by norm_num [eps,Scale.Q,Scale.T]
+  s1 := by norm_num [eps,Scale.Q,Scale.T]
+  t0 := by norm_num [eps,Scale.Q,Scale.T]
+  t1 := by norm_num [eps,Scale.Q,Scale.T]
+  range0 := by norm_num [eps]
+  range1 := by norm_num [eps]
+  range2 := by norm_num [eps]
+  h0 := by norm_num [OneTest]
+  h1 := by norm_num [OneTest]
+  h2 := by norm_num [OneTest]
+  h3 := by norm_num [OneTest]
+  l0 := by norm_num [OneTest]
+  l1 := by norm_num [OneTest]
+  tpos := by norm_num [eps]
+  tlist := by norm_num [eps]
+  tfinal := by norm_num [eps]
+end CaseA

@@ -1,0 +1,6 @@
+/.lake/
+/Cutoff298/
+*.olean*
+*.ilean
+*.ir
+__pycache__/
