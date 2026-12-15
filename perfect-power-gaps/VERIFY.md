@@ -35,7 +35,7 @@ For clarity, the intermediate assertion is that for each natural $n$ there is a 
 w^{n+1}\le K^{n+1}d^{n+2}.
 ```
 
-Every prime dividing $uvw$ divides $d$, so the archived radical is at most $d$. Raising the archived abc estimate to power $n+1$ gives this inequality. Conversely $uvw$ divides a power of its radical. Substituting this radical and taking the positive $(n+1)$st root gives the exponent $1+1/(n+1)$, with the constant enlarged to at least one. All comparisons between the libraries use natural numbers.
+Every prime dividing $uvw$ divides $d$, so the archived radical is at most $d$. Raising the archived abc estimate to power $n+1$ gives this inequality. Conversely $uvw$ divides a power of its radical. Substituting this radical and raising both sides to the power $1/(n+1)$ gives the exponent $1+1/(n+1)$, with the constant enlarged to at least one. All comparisons between the libraries use natural numbers.
 
 ### Optional provenance check
 
