@@ -1,0 +1,10 @@
+Birch–Chowla–Hall–Schinzel identities checked = 100
+Pell term 1   x = 10,648   next = 10,816   y = 13,456
+Pell term 2   x = 6,859,000   next = 6,859,161   y = 6,864,400
+Pell term 3   x = 57,601,899,928   next = 57,601,920,016   y = 57,601,920,016
+Pell identities checked = 200
+Terms 1 through 32 with an intervening power = [1, 2]
+Distinct powers from 4 through 10,000,000,000 = 102,230
+Successors checked = 102,229, noncoprime pairs = 1,733
+Radical and spacing checks over presentations = 103,207
+All finite checks passed.

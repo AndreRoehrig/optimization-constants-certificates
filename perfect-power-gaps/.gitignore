@@ -1,0 +1,9 @@
+__pycache__/
+*.olean*
+*.ir
+*.ir.sig
+*.ilean
+*.ndjson
+lean/.lake/
+lean/vendor/
+lean/.source-archives/

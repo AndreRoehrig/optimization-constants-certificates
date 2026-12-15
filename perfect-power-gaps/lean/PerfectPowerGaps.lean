@@ -1,0 +1,48 @@
+import PerfectPowerGaps.Structure
+import PerfectPowerGaps.Sequence
+import PerfectPowerGaps.Bridge
+import Statements.AbcInequalityRationalsProved
+
+/-!
+# Exact exponent for gaps between consecutive perfect powers
+
+The proof of rational abc comes from Alpöge, Anonymous and Claude, project 11,
+as archived by Andrew Sutherland at MIT on 12 December 2026. The name below is
+the theorem identifier in the original unmodified source.
+-/
+
+open Filter
+
+namespace PerfectPowerGaps
+
+theorem abcInput : AbcInput := abc_input_of w072955.w765667
+
+/-- The lower limit of the logarithmic gap ratios is exactly one sixth. -/
+theorem exact_exponent : exponent = 1/6 := exact_of_abc abcInput
+
+/-- The same theorem, literally using adjacent entries of the increasing list. -/
+theorem exact_sequence :
+    liminf (fun n : ℕ => Real.log ((p (n+1) - p n : ℕ) : ℝ) / Real.log (p n : ℝ))
+      atTop = 1/6 := sequence_exponent.trans exact_exponent
+
+theorem pillai : Tendsto gap alongPowers atTop := pillai_of_abc abcInput
+
+theorem small_pairs {r : ℝ} (hr0 : 0 ≤ r) (hr : r < 3/10) :
+    ∀ᶠ x : ℕ in atTop, ∀ y : ℕ, x ∈ powers → y ∈ powers → x < y →
+      Real.log ((y-x : ℕ) : ℝ) < r * Real.log (x : ℝ) →
+        nextPower x = y ∧ IsSquareAndCube x y :=
+  structure_of_abc abcInput hr0 hr
+
+theorem pell_consecutive :
+    ∀ᶠ z : ℕ in atTop, ∀ w : ℕ, 0 < w → z^2 + 1 = 2*w^2 →
+      nextPower (pellCube z) = pellSquare z w ∧ gap (pellCube z) = 216*(2*z+11) :=
+  pell_consecutive_of_abc abcInput
+
+end PerfectPowerGaps
+
+#print axioms PerfectPowerGaps.exponent_le
+#print axioms PerfectPowerGaps.exact_exponent
+#print axioms PerfectPowerGaps.exact_sequence
+#print axioms PerfectPowerGaps.pillai
+#print axioms PerfectPowerGaps.small_pairs
+#print axioms PerfectPowerGaps.pell_consecutive

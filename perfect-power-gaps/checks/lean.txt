@@ -1,0 +1,28 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Upstream modules checked   2511 / 2511
+Checking PerfectPowerGaps.Definitions
+Checking PerfectPowerGaps.Sequence
+Checking PerfectPowerGaps.Upper
+Checking PerfectPowerGaps.Reduction
+Checking PerfectPowerGaps.Lower
+Checking PerfectPowerGaps.Structure
+Checking PerfectPowerGaps.Bridge
+Checking PerfectPowerGaps
+'PerfectPowerGaps.exponent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectPowerGaps.exact_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectPowerGaps.exact_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectPowerGaps.pillai' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectPowerGaps.small_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectPowerGaps.pell_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Combined export with lean4export v4.34.0 (076e8e57707e813375e8f9da8bf989799ace9680) built using Lean 4.34.1.
+The next lines give the byte count and SHA-256 followed by NanoDa 0.4.17 output.
+2009886877 .lake/gaps.ndjson
+ba96a23ccc3acfa0532af45408986b8581acc85c62007e93accfba211eb047b5  .lake/gaps.ndjson
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 135677 declarations with no errors
