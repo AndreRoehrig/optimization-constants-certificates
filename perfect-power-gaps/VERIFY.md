@@ -2,7 +2,7 @@
 
 The main statement [`PerfectPowerGaps.exact_sequence`](lean/PerfectPowerGaps.lean) takes no hypotheses. It uses `Nat.nth` to list a set of natural numbers in increasing order, starting with index zero. The [sequence lemmas](lean/PerfectPowerGaps/Sequence.lean) prove strict increase, equality of the range with the set of perfect powers, and agreement of adjacent terms with the least-successor definition. The same root file states the result for the restricted lower limit, Pillai's conclusion, the small-pair theorem and eventual Pell adjacency.
 
-The [local Lean and NanoDa transcript](checks/lean.txt) records the axiom audit. NanoDa checked all 135,677 declarations in the combined export with no errors. I ran both automated checks locally.
+The [verification transcript](checks/lean.txt) records the axiom audit and two external kernel checks. NanoDa accepted all 135,677 declarations it counted. A second checker, con-ron in verified mode, accepted the same export. The two programs count declarations differently. I ran all checks locally.
 
 ## Inputs
 
@@ -38,9 +38,9 @@ cd ..
 
 The two endpoints to inspect here are `exponent_le` in [Upper.lean](lean/PerfectPowerGaps/Upper.lean) and `exact_of_abc` in [Lower.lean](lean/PerfectPowerGaps/Lower.lean). The latter takes [`AbcInput`](lean/PerfectPowerGaps/Reduction.lean) explicitly.
 
-## Independent kernel check
+## Independent kernel checks
 
-After the full direct build, use [lean4export v4.34.0](https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680) built with Lean 4.34.1 and `nanoda_bin` 0.4.17 from [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0). Put both executables on the search path. The export includes the proofs and their transitive dependencies, including rational abc. Allow several gigabytes for the uncompressed file. The [NanoDa configuration](checks/nanoda.json) treats any axiom outside the three listed above as an error.
+After the full direct build, use [lean4export v4.34.0](https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680) built with Lean 4.34.1 and the `nanoda_bin` 0.4.17 and `con-ron` binaries from [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0). Put the three executables on the search path. Keep Lean 4.34.1 active for the export. The export includes the proofs and their transitive dependencies, including rational abc. Allow several gigabytes for the uncompressed file. The [NanoDa configuration](checks/nanoda.json) treats any axiom outside the three listed above as an error.
 
 ```sh
 cd lean
@@ -53,6 +53,7 @@ lake env bash -ec '
     > .lake/gaps.ndjson
 '
 nanoda_bin ../checks/nanoda.json < .lake/gaps.ndjson
+con-ron --verified --jobs=7 --progress=25000 .lake/gaps.ndjson
 cd ..
 ```
 

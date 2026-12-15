@@ -26,3 +26,24 @@ axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b �
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
 Checked 135677 declarations with no errors
+
+Additional checker on the same export
+con-ron --verified --jobs=7 --progress=25000 .lake/gaps.ndjson
+Binary SHA-256 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 132025 fold records — 132017 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=7.666s (parse 7.666s)
+con-ron: install 0/132025 basis t=7.666s
+con-ron: install 25000/132025 def WithBot.addMonoid t=15.038s
+con-ron: install 50000/132025 thm LinearMap.mem_submoduleImage_of_le t=24.381s
+con-ron: install 75000/132025 thm w357961.v810778.w900565.A₁ t=39.606s
+con-ron: install 100000/132025 thm Filter.limsup_bot t=59.395s
+con-ron: install 125000/132025 thm w357961.w080701.w097391.w386124 t=101.617s
+con-ron: install done: 132025/132025 declarations installed, 130250 checks pending t=111.510s (install 103.844s)
+con-ron: check 25000/130250 definition Set.rangeSplitting t=114.902s
+con-ron: check 50000/130250 theorem DirectLimit.instModule._proof_1 t=121.651s
+con-ron: check 75000/130250 theorem w357961.v810778.w459961.swap t=154.715s
+con-ron: check 100000/130250 theorem w357961.w919496.w567535 t=176.898s
+con-ron: check 125000/130250 theorem w357961.w080701.w699014.w022267._proof_2 t=205.259s
+con-ron: check done: 130250/130250 t=215.062s (check 103.552s)
+con-ron: done: parse 7.666s, install 103.844s, check 103.552s, 7 workers t=215.062s
+con-ron: accepted 131995 declarations (--verified)
