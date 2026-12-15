@@ -58,16 +58,16 @@ satisfy $B^2-A^3=(3t^6+14t^3+27)/108$. Applying the same successor comparison to
 The main input is [the rational abc theorem of Alpöge, Anonymous and Claude](https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved). I use the [proof export archived by Andrew Sutherland](https://math.mit.edu/~drew/alpoge-anon-claude/exports/project-11/AbcInequalityRationalsProved.solution.ndjson.zst) on 12 December 2026 (260 MB). For $\eta=1/(n+1)$ with $n\ge0$ integral it supplies a uniform $K\ge1$ such that
 
 ```math
-w\le K\,\operatorname{rad}(uvw)^{1+\eta}
+w\le K\,\mathrm{rad}(uvw)^{1+\eta}
 \qquad (u+v=w,\ u,v>0,\ \gcd(u,v)=1).
 ```
 
-Here $\operatorname{rad}$ multiplies the distinct prime divisors. Enlarging the published constant to at least one is harmless. I replayed the archived proof in the Lean 4.37.0 kernel. The [integer estimate](checks/origin/IntegerAbc.lean) clears the denominator of the exponent, so the [Lean bridge](lean/PerfectPowerGaps/Bridge.lean) can recover this bound using the current Mathlib’s real numbers and radical. The following reduction is the classical one in [Waldschmidt, Conjecture 3.1 and Section 3.1](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/PerfectPowers.pdf).
+Here $\mathrm{rad}$ multiplies the distinct prime divisors. Enlarging the published constant to at least one is harmless. I replayed the archived proof in the Lean 4.37.0 kernel. The [integer estimate](checks/origin/IntegerAbc.lean) clears the denominator of the exponent, so the [Lean bridge](lean/PerfectPowerGaps/Bridge.lean) can recover this bound using the current Mathlib’s real numbers and radical. The following reduction is the classical one in [Waldschmidt, Conjecture 3.1 and Section 3.1](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/PerfectPowers.pdf).
 
 Take **any** $x=a^i<y=b^j$ with $a,b,i,j\ge2$. Set $d=y-x$, $g=\gcd(x,y)$ and $(u,v,w)=(x/g,d/g,y/g)$. Then $u+v=w$ and $\gcd(u,v)=1$. Every prime of $u$ divides $a$, and every prime of $w$ divides $b$. Thus
 
 ```math
-g\,\operatorname{rad}(uvw)\le g\,avb=abd,\qquad
+g\,\mathrm{rad}(uvw)\le g\,avb=abd,\qquad
 y\le K(abd)^{1+\eta}g^{-\eta}\le K(abd)^{1+\eta}.
 ```
 
@@ -91,9 +91,9 @@ The [structural result](lean/PerfectPowerGaps/Structure.lean) explains the secon
 1. One endpoint is a square and the other a cube. In fact every choice of presentations has exponents $2,3$ in some order.
 2. The two powers are consecutive.
 
-For the first conclusion, exclude the exponent pair $\{2,3\}$. Two squares have already been handled. If both exponents are at least three, their reciprocal sum is at most $2/3$. If one is two, an exponent of four gives another square, and any remaining possibility for the other exponent is at least five. The sum is then at most $1/2+1/5=7/10$. The same estimate with $t=3/10$ and $\eta<3/10-r$ rules out all these cases once $x$ is large enough.
+For the first conclusion, exclude the exponent pair $\lbrace 2,3\rbrace$. Two squares have already been handled. If both exponents are at least three, their reciprocal sum is at most $2/3$. If one is two, an exponent of four gives another square, and any remaining possibility for the other exponent is at least five. The sum is then at most $1/2+1/5=7/10$. The same estimate with $t=3/10$ and $\eta<3/10-r$ rules out all these cases once $x$ is large enough.
 
-If an intermediate power existed, each of the three pairs would meet the same small-gap condition, since $r\ge0$. Choose one presentation of each power. Each pair would need different exponents drawn from $\{2,3\}$. Three exponents cannot be pairwise different in that set.
+If an intermediate power existed, each of the three pairs would meet the same small-gap condition, since $r\ge0$. Choose one presentation of each power. Each pair would need different exponents drawn from $\lbrace 2,3\rbrace$. Three exponents cannot be pairwise different in that set.
 
 In particular, $2808x^{1/6}<x^{1/4}$ for sufficiently large $x$, so the constructed Pell square eventually **is** the successor of the cube. The formal statement `pell_consecutive` includes the exact gap $216(2z+11)$. There is no claim here about the first index from which this holds.
 
