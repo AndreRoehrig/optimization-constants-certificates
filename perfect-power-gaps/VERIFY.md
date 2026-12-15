@@ -1,61 +1,67 @@
 # Reproducing the perfect-power gap proof
 
-The main statement [`PerfectPowerGaps.exact_sequence`](lean/PerfectPowerGaps.lean) takes no hypotheses. It uses `Nat.nth` to list a set of natural numbers in increasing order, starting with index zero. The [sequence lemmas](lean/PerfectPowerGaps/Sequence.lean) prove strict increase, equality of the range with the set of perfect powers, and agreement of adjacent terms with the least-successor definition. The same root file states the result for the restricted lower limit, Pillai's conclusion, the small-pair theorem and eventual Pell adjacency.
+[`PerfectPowerGaps.exact_sequence`](lean/PerfectPowerGaps.lean) has no hypotheses. It uses the increasing sequence of distinct perfect powers starting at 4. The [sequence lemmas](lean/PerfectPowerGaps/Sequence.lean) prove that the range is exactly this set and that each adjacent term is the least strictly larger perfect power. The root file also proves the equality for the restricted lower limit, Pillai’s conclusion, the small-pair theorem and eventual Pell adjacency.
 
-The [verification transcript](checks/lean.txt) records the axiom audit and two external kernel checks. NanoDa accepted all 135,677 declarations it counted. A second checker, con-ron in verified mode, accepted the same export. The two programs count declarations differently. I ran all checks locally.
+## Build on Lean 4.37.0
 
-## Inputs
-
-- [Lean 4.34.1](lean/lean-toolchain) and [Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). All nine package revisions are pinned in the [manifest](lean/lake-manifest.json).
-- [Project 11, archived by Andrew Sutherland](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html). The [fetch script](checks/fetch_abc.py) verifies the SHA-256 digests of parts 10 and 11 against pinned values from the [published list](https://math.mit.edu/~drew/alpoge-anon-claude/source/tarballs.sha256). It copies just the 2,511 unmodified Lean modules needed for rational abc, totaling 324,565 lines. The source archive is external to this repository.
-- The theorem imported from `Statements.AbcInequalityRationalsProved` is `w072955.w765667 : AbcInequalityRationals.Statement`. See [the original verification report and exports](https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved). The [bridge](lean/PerfectPowerGaps/Bridge.lean) uses the specific step sizes and constants in that statement. The definition of the radical is the product of the distinct prime factors in both formalizations.
-
-## Full build
-
-Use a clean checkout, Lean with Lake, Git, uv and Python 3.10 or later. Begin in the directory containing this file. Downloading Mathlib's cache and compiling the upstream proof require substantial disk space and time. The supplied [build script](checks/build.py) limits concurrency to two single-threaded upstream compiler processes by default. Use `--jobs 1` for a sequential run. Keep the `lean/vendor` directory and build products local.
+Use [stable Lean 4.37.0](https://github.com/leanprover/lean4/releases/tag/v4.37.0) including Lake, Git, uv, Python 3.10 or newer and `zstd`. The commands below start in the directory containing this file. I tested them on Linux. The [build driver](checks/build.py) defaults to two Lean threads. The first build needs network access, several GiB of memory, and space for Mathlib, a 260 MB download and its 2 GB expansion.
 
 ```sh
-uv run --no-project checks/fetch_abc.py
-cd lean
-lake exe cache get
-lake env uv run --no-project ../checks/build.py --jobs 2
-cd ..
+ulimit -s 131072
+uv run --no-project checks/build.py
 ```
 
-For an offline source fetch, add `--archives DIRECTORY` to the first command. The directory must contain `Arithmetic_part10of14.tar.gz` and `Arithmetic_part11of14.tar.gz`. Lean and its package cache must also be present locally for an offline build.
+The [project](lean/lean-toolchain) pins Lean to 4.37.0. The [manifest](lean/lake-manifest.json) fixes [Mathlib at `6111d4c`](https://github.com/leanprover-community/mathlib4/tree/6111d4cc08ee82f5ff37ea57ea1340cbbdfad446) and eight transitive dependencies. Mathlib specified 4.37.0-rc2 at that revision. This project builds the required modules from source with **stable 4.37.0**. The build deliberately skips Mathlib’s cache for the release candidate.
 
-The script runs the Lean compiler directly, first on the upstream proof and then on the files in this package. It writes to `lean/.lake/replay` and rebuilds the selected modules on each run. The root prints the axioms of all six named results. Check that only `propext`, `Classical.choice` and `Quot.sound` occur. A standard `lake build PerfectPowerGaps` in `lean/` after the fetch and cache steps builds the same sources in Lake's usual output directory.
+To reuse a local [MIT proof export](https://math.mit.edu/~drew/alpoge-anon-claude/exports/project-11/AbcInequalityRationalsProved.solution.ndjson.zst), append `--archive /path/to/AbcInequalityRationalsProved.solution.ndjson.zst`. The same digest checks apply. After a successful full build, `lake build PerfectPowerGaps` in `lean/` can reuse the locally checked dependency.
 
-## Shorter check of the reduction
-
-With the pinned Mathlib cache installed, the following command checks the upper bound, reduction from abc, passage to the sequence and structural arguments. It skips the upstream proof and the final specialization.
+For a quicker first pass, the following checks the seven source modules that prove the upper bound and the reduction, without fetching the abc proof. Here [`exact_of_abc`](lean/PerfectPowerGaps/Lower.lean) still takes [`AbcInput`](lean/PerfectPowerGaps/Reduction.lean) as a hypothesis.
 
 ```sh
-cd lean
-lake env uv run --no-project ../checks/build.py --core-only
-cd ..
+uv run --no-project checks/build.py --core-only
 ```
 
-The two endpoints to inspect here are `exponent_le` in [Upper.lean](lean/PerfectPowerGaps/Upper.lean) and `exact_of_abc` in [Lower.lean](lean/PerfectPowerGaps/Lower.lean). The latter takes [`AbcInput`](lean/PerfectPowerGaps/Reduction.lean) explicitly.
+## How the abc proof enters Lean 4.37
 
-## Independent kernel checks
+Alpöge, Anonymous and Claude’s [rational abc theorem](https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved) is `w072955.w765667` in Andrew Sutherland’s archive of 12 December 2026. It was produced with Lean 4.34.1. The archive and this project use different implementations of some core types and different versions of Mathlib.
 
-After the full direct build, use [lean4export v4.34.0](https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680) built with Lean 4.34.1 and the `nanoda_bin` 0.4.17 and `con-ron` binaries from [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0). Put the three executables on the search path. Keep Lean 4.34.1 active for the export. The export includes the proofs and their transitive dependencies, including rational abc. Allow several gigabytes for the uncompressed file. The [NanoDa configuration](checks/nanoda.json) treats any axiom outside the three listed above as an error.
+1. The [fetcher](checks/fetch_abc.py) verifies SHA-256 digests of the compressed and expanded export and the [small supplement](checks/interface.ndjson). The supplement contains 49 additional declarations, including the proof of [`integerABC`](checks/origin/IntegerAbc.lean). It references the archived theorem.
+2. The [reader](lean/ReadArchive.lean) places the archived library under `Archived`. It uses an explicit list of declarations from the current `Init`, including natural numbers, division and remainder lemmas, equality, logical conjunction (`And`) and the standard axioms. It follows the dependencies of both archived theorem statements and their proofs, stopping at declarations provided by `Init`. It expands string literals in the archived library and reduces `autoParam A stx` to `A` so that Lean regenerates the same recursion rules. It rejects new axioms and unsafe or partial declarations. Lean’s `Kernel.Environment.replay` checks each addition and compares the generated constructors and recursors before the reader writes a local `IntegerAbc.olean`.
+3. The [root theorem `integer_bound`](lean/PerfectPowerGaps.lean) transfers coprimality. The archived gcd divides both arguments, so it divides the current gcd. If the latter is one, the former must be one. The [bridge](lean/PerfectPowerGaps/Bridge.lean) instantiates the integer estimate at the current radical and recovers the real exponent.
+
+For clarity, the intermediate assertion is that for each natural $n$ there is a natural $K$ such that whenever $u,v,d$ are positive, $\gcd(u,v)=1$, $u+v=w$ and $uvw$ divides some power of $d$,
+
+```math
+w^{n+1}\le K^{n+1}d^{n+2}.
+```
+
+Every prime dividing $uvw$ divides $d$, so the archived radical is at most $d$. Raising the archived abc estimate to power $n+1$ gives this inequality. Conversely $uvw$ divides a power of its radical. Substituting this radical and taking the positive $(n+1)$st root gives the exponent $1+1/(n+1)$, with the constant enlarged to at least one. All comparisons between the libraries use natural numbers.
+
+### Optional provenance check
+
+The **normal build uses only Lean 4.37.0**. The [supplement generator](checks/origin/ExportInterface.lean) records the additional proof terms obtained by elaborating `integerABC` in the original 4.34.1 environment. It omits declarations already supplied by MIT. Their references are resolved and checked in the combined replay. No downloaded compiled Lean module is needed.
+
+To regenerate the supplement itself, run `bash checks/origin/regenerate.sh` in a full evidence repository checkout with the original toolchain available through elan. The [script](checks/origin/regenerate.sh) uses the earlier project configuration at `68325edfb66dd194c24def3ead466294dd788d74`, the [published sources](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html) and [lean4export `076e8e5`](https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680). It builds the 2,511 upstream modules and compares the regenerated file byte for byte. This optional step is substantially more expensive than checking the proof terms.
+
+## Independent checks of the complete theorem
+
+The [transcript](checks/lean.txt) records the axioms of the integer step and all six named conclusions. Only `propext`, `Classical.choice` and `Quot.sound` occur. The following commands export the transitive proof dependencies of the conclusions, including abc, from the completed build. Use the binaries bundled with the Lean 4.37.0 Linux distribution on your PATH.
 
 ```sh
 cd lean
-lake env bash -ec '
-  export LEAN_PATH="$PWD/.lake/replay:$LEAN_PATH"
-  lean4export PerfectPowerGaps -- \
-    PerfectPowerGaps.exact_sequence PerfectPowerGaps.exact_exponent \
-    PerfectPowerGaps.exponent_le PerfectPowerGaps.pillai \
-    PerfectPowerGaps.small_pairs PerfectPowerGaps.pell_consecutive \
-    > .lake/gaps.ndjson
-'
+lake env leanexport PerfectPowerGaps -- \
+  PerfectPowerGaps.exact_sequence PerfectPowerGaps.exact_exponent \
+  PerfectPowerGaps.exponent_le PerfectPowerGaps.pillai \
+  PerfectPowerGaps.small_pairs PerfectPowerGaps.pell_consecutive \
+  > .lake/gaps.ndjson
+wc -c .lake/gaps.ndjson
+sha256sum .lake/gaps.ndjson
 nanoda_bin ../checks/nanoda.json < .lake/gaps.ndjson
-con-ron --verified --jobs=7 --progress=25000 .lake/gaps.ndjson
+con-ron --verified --jobs=5 --progress=25000 .lake/gaps.ndjson
 cd ..
 ```
+
+The [NanoDa configuration](checks/nanoda.json) treats any other axiom as a hard error. Both programs checked the same export. NanoDa counted 154,382 declarations and con-ron accepted 149,467 in verified mode. The programs count declarations differently.
 
 ## Integer checks and diagram
 

@@ -1,4 +1,6 @@
-import PerfectPowerGaps.Definitions
+module
+
+public import PerfectPowerGaps.Definitions
 
 /-!
 # The upper bound
@@ -7,6 +9,8 @@ Use the Pell identity in A. Dujella, On Hall's conjecture, Acta Arith.
 147 (2011), pp. 400–401. The square gives a ceiling on the successor.
 No assumption of adjacency or of abc is used.
 -/
+
+@[expose] public section
 
 open Filter Real
 open scoped Filter

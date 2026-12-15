@@ -4,6 +4,7 @@ __pycache__/
 *.ir.sig
 *.ilean
 *.ndjson
+!checks/interface.ndjson
 lean/.lake/
 lean/vendor/
 lean/.source-archives/

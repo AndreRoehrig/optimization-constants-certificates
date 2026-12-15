@@ -13,7 +13,7 @@ List the distinct integers $a^k$ with $a,k\ge 2$ in increasing order. The sequen
 
 In other words, for every $\varepsilon>0$, every sufficiently large gap is at least $x^{1/6-\varepsilon}$ and infinitely many gaps are at most $x^{1/6+\varepsilon}$. The exponent leaves open whether there is a fixed $c>0$ such that $G(x)\ge c x^{1/6}$ for every $x$.
 
-The [Lean theorem](lean/PerfectPowerGaps.lean) `PerfectPowerGaps.exact_sequence` uses consecutive entries of the increasing list indexed from zero. The [sequence proof](lean/PerfectPowerGaps/Sequence.lean) identifies that formula with `PerfectPowerGaps.exact_exponent`, which uses the [definition](lean/PerfectPowerGaps/Definitions.lean) in terms of the least strictly larger power and the lower limit along $\mathcal P$. [Reproduction instructions and checks](VERIFY.md) include an independent integer check.
+The [Lean 4.37.0 theorem](lean/PerfectPowerGaps.lean) `PerfectPowerGaps.exact_sequence` uses consecutive entries of the increasing list indexed from zero. The [sequence proof](lean/PerfectPowerGaps/Sequence.lean) identifies that formula with `PerfectPowerGaps.exact_exponent`, which uses the [definition](lean/PerfectPowerGaps/Definitions.lean) in terms of the least strictly larger power and the lower limit along $\mathcal P$. [Reproduction instructions and checks](VERIFY.md) include an independent integer check.
 
 ## Why the upper bound works
 
@@ -55,14 +55,14 @@ satisfy $B^2-A^3=(3t^6+14t^3+27)/108$. Applying the same successor comparison to
 
 ## Why the lower bound works
 
-The main input is [the rational abc theorem of Alpöge, Anonymous and Claude](https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved). I use the [source archived by Andrew Sutherland](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html) on 12 December 2026. For $\eta=1/(n+1)$ with $n\ge0$ integral it supplies a uniform $K\ge1$ such that
+The main input is [the rational abc theorem of Alpöge, Anonymous and Claude](https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved). I use the [proof export archived by Andrew Sutherland](https://math.mit.edu/~drew/alpoge-anon-claude/exports/project-11/AbcInequalityRationalsProved.solution.ndjson.zst) on 12 December 2026 (260 MB). For $\eta=1/(n+1)$ with $n\ge0$ integral it supplies a uniform $K\ge1$ such that
 
 ```math
 w\le K\,\operatorname{rad}(uvw)^{1+\eta}
 \qquad (u+v=w,\ u,v>0,\ \gcd(u,v)=1).
 ```
 
-Here $\operatorname{rad}$ multiplies the distinct prime divisors. Enlarging the published constant to at least one is harmless. The [Lean bridge](lean/PerfectPowerGaps/Bridge.lean) does this explicitly. The following reduction is the classical one in [Waldschmidt, Conjecture 3.1 and Section 3.1](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/PerfectPowers.pdf).
+Here $\operatorname{rad}$ multiplies the distinct prime divisors. Enlarging the published constant to at least one is harmless. I replayed the archived proof in the Lean 4.37.0 kernel. The [integer estimate](checks/origin/IntegerAbc.lean) clears the denominator of the exponent, so the [Lean bridge](lean/PerfectPowerGaps/Bridge.lean) can recover this bound using the current Mathlib’s real numbers and radical. The following reduction is the classical one in [Waldschmidt, Conjecture 3.1 and Section 3.1](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/PerfectPowers.pdf).
 
 Take **any** $x=a^i<y=b^j$ with $a,b,i,j\ge2$. Set $d=y-x$, $g=\gcd(x,y)$ and $(u,v,w)=(x/g,d/g,y/g)$. Then $u+v=w$ and $\gcd(u,v)=1$. Every prime of $u$ divides $a$, and every prime of $w$ divides $b$. Thus
 

@@ -1,13 +1,16 @@
-Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-Upstream modules checked   2511 / 2511
-Checking PerfectPowerGaps.Definitions
-Checking PerfectPowerGaps.Sequence
-Checking PerfectPowerGaps.Upper
-Checking PerfectPowerGaps.Reduction
-Checking PerfectPowerGaps.Lower
-Checking PerfectPowerGaps.Structure
-Checking PerfectPowerGaps.Bridge
-Checking PerfectPowerGaps
+Checked inputs and replay of the integer abc dependency
+bb2e4ed71c50572e2ea02d0b06533f5767103ce78b1f33e972eb407874f9c4e1  abc.ndjson.zst
+ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d  abc.ndjson
+ddc01da8f9cfdc19f135acb8df6272c6575b3e1bddf8283839f1ba4f8a5d366f  interface.ndjson
+Parsed 135570 declarations
+Parsed 49 declarations
+Checking 135115 declarations outside Init
+Replay complete. Writing the checked module.
+The current Lean kernel accepted the integer abc dependency.
+
+Lean source verification
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'PerfectPowerGaps.integer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PerfectPowerGaps.exponent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PerfectPowerGaps.exact_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PerfectPowerGaps.exact_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -15,35 +18,33 @@ Checking PerfectPowerGaps
 'PerfectPowerGaps.small_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PerfectPowerGaps.pell_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Combined export with lean4export v4.34.0 (076e8e57707e813375e8f9da8bf989799ace9680) built using Lean 4.34.1.
-The next lines give the byte count and SHA-256 followed by NanoDa 0.4.17 output.
-2009886877 .lake/gaps.ndjson
-ba96a23ccc3acfa0532af45408986b8581acc85c62007e93accfba211eb047b5  .lake/gaps.ndjson
-axiom propext {a b : Prop} : Iff a b → Eq a b
+SHA-256 of the Lean 4.37.0 Linux verification tools
+4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542  leanexport
+5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe  nanoda_bin
+ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  con-ron
 
-axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+Transitive dependencies of the six named conclusions
+2107422215 .lake/gaps.ndjson
+3c820c2e4d7be369c10425b7485c98bca7a7ed7997755cd3ba38a1355d6b36b4  .lake/gaps.ndjson
+
+NanoDa with checks/nanoda.json
+axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
-Checked 135677 declarations with no errors
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
 
-Additional checker on the same export
-con-ron --verified --jobs=7 --progress=25000 .lake/gaps.ndjson
-Binary SHA-256 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef
-con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: parse done: 132025 fold records — 132017 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=7.666s (parse 7.666s)
-con-ron: install 0/132025 basis t=7.666s
-con-ron: install 25000/132025 def WithBot.addMonoid t=15.038s
-con-ron: install 50000/132025 thm LinearMap.mem_submoduleImage_of_le t=24.381s
-con-ron: install 75000/132025 thm w357961.v810778.w900565.A₁ t=39.606s
-con-ron: install 100000/132025 thm Filter.limsup_bot t=59.395s
-con-ron: install 125000/132025 thm w357961.w080701.w097391.w386124 t=101.617s
-con-ron: install done: 132025/132025 declarations installed, 130250 checks pending t=111.510s (install 103.844s)
-con-ron: check 25000/130250 definition Set.rangeSplitting t=114.902s
-con-ron: check 50000/130250 theorem DirectLimit.instModule._proof_1 t=121.651s
-con-ron: check 75000/130250 theorem w357961.v810778.w459961.swap t=154.715s
-con-ron: check 100000/130250 theorem w357961.w919496.w567535 t=176.898s
-con-ron: check 125000/130250 theorem w357961.w080701.w699014.w022267._proof_2 t=205.259s
-con-ron: check done: 130250/130250 t=215.062s (check 103.552s)
-con-ron: done: parse 7.666s, install 103.844s, check 103.552s, 7 workers t=215.062s
-con-ron: accepted 131995 declarations (--verified)
+Checked 154382 declarations with no errors
+
+con-ron --verified --jobs=5 --progress=25000 .lake/gaps.ndjson
+con-ron: reading .lake/gaps.ndjson
+con-ron: parse done: 149468 fold records — the file's 149467, 1 built-in prelude records synthesised; store 37283583 expression, 4848 level, 1010774 name nodes t=17.644s (parse 17.644s)
+con-ron: checking: 149468 declarations on 5 workers t=17.644s
+con-ron: check 25000 (16%) t=18.756s
+con-ron: check 50000 (33%) t=20.111s
+con-ron: check 75000 (50%) t=24.292s
+con-ron: check 100000 (66%) t=38.696s
+con-ron: check 125000 (83%) t=45.466s
+con-ron: check done: 149468 declarations t=56.913s (check 39.269s)
+con-ron: done: parse 17.644s, check 39.269s, 5 workers t=56.913s
+con-ron: accepted 149467 declarations (--verified)

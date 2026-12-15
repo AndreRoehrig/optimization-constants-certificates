@@ -1,27 +1,46 @@
-import PerfectPowerGaps.Reduction
-import Statements.AbcInequalityRationals
+module
+
+public import PerfectPowerGaps.Reduction
 
 /-!
-# The precise rational abc statement in the source archive
+# Return from the integer abc estimate to real exponents
 
-Only the definition of the published statement is imported in this module.
-The proof of that statement is imported at the root.
+The interface below uses only Init. The archive proves it by clearing the
+denominator of 1 + 1/(n+1). All real powers in the gap proof are then formed
+in the current Mathlib.
 -/
+
+@[expose] public section
 
 namespace PerfectPowerGaps
 
-noncomputable def abcConstant (n : ℕ) : ℝ :=
-  max 1 (AbcInequalityRationals.AbcStatement.tower 3 (12*n+90) : ℕ)
+def IntegerAbcBound : Prop :=
+  ∀ n : ℕ, ∃ K : ℕ, ∀ u v w d : ℕ, 0 < u → 0 < v → u.gcd v = 1 →
+    u + v = w → 0 < d → (∃ m : ℕ, u*v*w ∣ d^m) →
+    w^(n+1) ≤ K^(n+1)*d^(n+2)
 
-theorem abc_at (input : AbcInequalityRationals.Statement) (n : ℕ) :
-    AbcAt (1 / ((n : ℝ) + 1)) (abcConstant n) := by
-  have h : AbcInequalityRationals.AbcStatement.AbcInequality := input
+theorem abc_input_of_integers (input : IntegerAbcBound) : AbcInput := by
+  intro n
+  obtain ⟨K,hK⟩ := input n
+  refine ⟨max 1 (K : ℝ), le_max_left _ _, ?_⟩
   intro u v w hu hv hc he
-  let K : ℝ := (AbcInequalityRationals.AbcStatement.tower 3 (12*n+90) : ℕ)
-  have t : (w : ℝ) ≤ K * (rad (u*v*w) : ℝ) ^ (1 + 1 / ((n:ℝ)+1)) := h n u v w hu hv hc he
-  exact t.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))
-
-theorem abc_input_of (input : AbcInequalityRationals.Statement) : AbcInput :=
-  fun n => ⟨abcConstant n, le_max_left _ _, abc_at input n⟩
+  have hw : 0 < w := by omega
+  have hpos : u*v*w ≠ 0 := by positivity
+  let d := rad (u*v*w)
+  have hd : 0 < d := rad_pos (by positivity)
+  have h := hK u v w d hu hv hc he hd ⟨_, Nat.dvd_prod_primeFactors_pow_self hpos⟩
+  let α := 1 + 1 / ((n : ℝ) + 1)
+  have ha : α * ((n+1 : ℕ) : ℝ) = ((n+2 : ℕ) : ℝ) := by
+    unfold α
+    push_cast
+    rw [add_mul, one_mul, one_div, inv_mul_cancel₀ (by positivity)]
+    ring
+  have hp : (w : ℝ)^(n+1) ≤ ((K : ℝ) * (d : ℝ)^α)^(n+1) := by
+    rw [mul_pow, ← Real.rpow_mul_natCast (Nat.cast_nonneg d), ha, Real.rpow_natCast]
+    exact_mod_cast h
+  have hb : (w : ℝ) ≤ (K : ℝ) * (d : ℝ)^α := by
+    by_contra! lt
+    exact (pow_lt_pow_left₀ lt (by positivity) (by omega : n+1 ≠ 0)).not_ge hp
+  exact hb.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))
 
 end PerfectPowerGaps

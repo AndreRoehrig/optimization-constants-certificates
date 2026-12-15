@@ -1,9 +1,13 @@
-import PerfectPowerGaps.Reduction
-import PerfectPowerGaps.Upper
+module
+
+public import PerfectPowerGaps.Reduction
+public import PerfectPowerGaps.Upper
 
 /-!
 # Lower bound and exact exponent, parametrized by the abc inequality
 -/
+
+@[expose] public section
 
 open Filter
 open scoped Filter

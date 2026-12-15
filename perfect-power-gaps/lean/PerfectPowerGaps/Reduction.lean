@@ -1,4 +1,6 @@
-import PerfectPowerGaps.Definitions
+module
+
+public import PerfectPowerGaps.Definitions
 
 /-!
 # The rational abc inequality for a nonprimitive difference
@@ -6,6 +8,8 @@ import PerfectPowerGaps.Definitions
 The factor g in the radical estimate is essential when the two powers have
 a common factor. Here we cancel it before taking logarithms.
 -/
+
+@[expose] public section
 
 namespace PerfectPowerGaps
 

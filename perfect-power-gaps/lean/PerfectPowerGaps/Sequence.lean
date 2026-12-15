@@ -1,10 +1,14 @@
-import PerfectPowerGaps.Definitions
+module
+
+public import PerfectPowerGaps.Definitions
 
 /-!
 # The increasing sequence formulation
 
 Relate the literal sequence of adjacent differences to the filter definition.
 -/
+
+@[expose] public section
 
 open Filter
 

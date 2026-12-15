@@ -1,4 +1,14 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Data.Nat.GCD.Basic
+public import Mathlib.Order.LiminfLimsup
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Gaps between consecutive perfect powers
@@ -6,6 +16,8 @@ import Mathlib
 We count distinct values above one. At each perfect power x, the successor is
 the least perfect power strictly larger than x, even if x has several presentations.
 -/
+
+@[expose] public section
 
 open Filter
 open scoped Filter

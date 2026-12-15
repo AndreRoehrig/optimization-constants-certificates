@@ -1,10 +1,14 @@
-import PerfectPowerGaps.Lower
+module
+
+public import PerfectPowerGaps.Lower
 
 /-!
 # Small gaps determine the exponents and force adjacency
 
 This file takes the same explicit abc input as the lower-bound proof.
 -/
+
+@[expose] public section
 
 open Filter
 open scoped Filter
